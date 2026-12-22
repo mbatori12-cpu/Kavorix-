@@ -992,9 +992,8 @@
             <h3 role="button" tabindex="0">${escapeProductText(product.name)}</h3>
             <div class="product-rating">
               <div class="product-rating-main" aria-label="Sample customer rating">
-                <svg class="product-rating-stars" width="92" height="16" viewBox="0 0 100 18" role="img" aria-label="${Number(product.rating).toFixed(1)} out of 5 stars">
-                  <defs><symbol id="kavorix-star" viewBox="0 0 18 18"><path d="M9 1.2l2.35 4.76 5.25.76-3.8 3.7.9 5.23L9 13.18l-4.7 2.47.9-5.23-3.8-3.7 5.25-.76L9 1.2z" fill="currentColor"/></symbol></defs>
-                  <use href="#kavorix-star" x="0" width="18" height="18"/><use href="#kavorix-star" x="20" width="18" height="18"/><use href="#kavorix-star" x="40" width="18" height="18"/><use href="#kavorix-star" x="60" width="18" height="18"/><use href="#kavorix-star" x="80" width="18" height="18"/>
+                <svg class="product-rating-stars" width="92" height="16" viewBox="0 0 100 18" role="img" aria-label="${Number(product.rating).toFixed(1)} out of 5 stars" focusable="false">
+                  <path d="M9 1.2l2.35 4.76 5.25.76-3.8 3.7.9 5.23L9 13.18l-4.7 2.47.9-5.23-3.8-3.7 5.25-.76L9 1.2z" transform="translate(0 0)" fill="currentColor"/><path d="M9 1.2l2.35 4.76 5.25.76-3.8 3.7.9 5.23L9 13.18l-4.7 2.47.9-5.23-3.8-3.7 5.25-.76L9 1.2z" transform="translate(20 0)" fill="currentColor"/><path d="M9 1.2l2.35 4.76 5.25.76-3.8 3.7.9 5.23L9 13.18l-4.7 2.47.9-5.23-3.8-3.7 5.25-.76L9 1.2z" transform="translate(40 0)" fill="currentColor"/><path d="M9 1.2l2.35 4.76 5.25.76-3.8 3.7.9 5.23L9 13.18l-4.7 2.47.9-5.23-3.8-3.7 5.25-.76L9 1.2z" transform="translate(60 0)" fill="currentColor"/><path d="M9 1.2l2.35 4.76 5.25.76-3.8 3.7.9 5.23L9 13.18l-4.7 2.47.9-5.23-3.8-3.7 5.25-.76L9 1.2z" transform="translate(80 0)" fill="currentColor"/>
                 </svg>
                 <span class="product-rating-score">${Number(product.rating).toFixed(1)} out of 5</span>
                 <span>(${Number(product.reviewCount).toLocaleString("en-US")})</span>

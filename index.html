@@ -294,6 +294,40 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 18px;
     }
+    .product-sort {
+      display: flex;
+      justify-content: flex-end;
+      margin: 0 0 16px;
+    }
+    .product-sort select {
+      min-height: 40px;
+      max-width: 100%;
+      padding: 8px 34px 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 12px;
+    }
+    .stock-label {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 6px;
+      padding: 3px 7px;
+      border-radius: 4px;
+      background: #ecfdf3;
+      color: #167443;
+      font-size: 10px;
+      font-weight: 750;
+    }
+    .cart-item-count-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
     .product-card {
       overflow: hidden;
       border: 1px solid var(--line);
@@ -951,6 +985,14 @@
         </div>
         <p>Preview products</p>
       </div>
+      <div class="product-sort">
+        <label for="productSort" class="sr-only">Sort products</label>
+        <select id="productSort" aria-label="Sort products">
+          <option value="featured">Featured</option>
+          <option value="top-rated">Top rated</option>
+          <option value="price-low-high">Price: low to high</option>
+        </select>
+      </div>
       <div class="products" aria-live="polite"></div>
       <div class="note">Preview store: Product details, images, prices, ratings, and review counts are for demonstration only. The cart and search are not connected to checkout or a live store.</div>
     </section>
@@ -989,6 +1031,7 @@
           </div>
           <div class="product-info">
             <span class="product-type">${escapeProductText(product.category)}</span>
+            <span class="stock-label">In stock</span>
             <h3 role="button" tabindex="0">${escapeProductText(product.name)}</h3>
             <div class="product-rating">
               <div class="product-rating-main" aria-label="Sample customer rating">
@@ -1009,6 +1052,31 @@
         </article>`).join("");
     }
     renderProductCatalog();
+
+    const productSortSelect = document.getElementById("productSort");
+    if (productSortSelect && productsGridElement) {
+      productsGridElement.querySelectorAll(".product-card").forEach((card, index) => {
+        card.dataset.featuredIndex = String(index);
+      });
+      productSortSelect.addEventListener("change", () => {
+        const cards = [...productsGridElement.querySelectorAll(".product-card")];
+        const mode = productSortSelect.value;
+        cards.sort((a, b) => {
+          if (mode === "top-rated") {
+            const ratingA = Number.parseFloat(a.querySelector(".product-rating-score")?.textContent || "0");
+            const ratingB = Number.parseFloat(b.querySelector(".product-rating-score")?.textContent || "0");
+            return ratingB - ratingA || Number(a.dataset.featuredIndex) - Number(b.dataset.featuredIndex);
+          }
+          if (mode === "price-low-high") {
+            const priceA = Number(a.querySelector(".price")?.dataset.eurPrice || 0);
+            const priceB = Number(b.querySelector(".price")?.dataset.eurPrice || 0);
+            return priceA - priceB || Number(a.dataset.featuredIndex) - Number(b.dataset.featuredIndex);
+          }
+          return Number(a.dataset.featuredIndex) - Number(b.dataset.featuredIndex);
+        });
+        cards.forEach(card => productsGridElement.appendChild(card));
+      });
+    }
 
     // Region and currency are inferred from the visitor’s browser locale.
     // These fixed rates are illustrative only and are not live exchange rates.
@@ -1200,17 +1268,24 @@
       const total = [...demoCart.values()].reduce((sum, item) => sum + item.price * item.quantity, 0);
       const summary = document.createElement("div");
       summary.className = "cart-summary";
+      const itemCountLine = document.createElement("div");
+      itemCountLine.className = "cart-item-count-line";
+      const itemCountLabel = document.createElement("span");
+      itemCountLabel.textContent = "Items";
+      const itemCountValue = document.createElement("span");
+      itemCountValue.textContent = String(count);
+      itemCountLine.append(itemCountLabel, itemCountValue);
       const totalLine = document.createElement("div");
       totalLine.className = "cart-total-line";
       const totalLabel = document.createElement("span");
-      totalLabel.textContent = "Total";
+      totalLabel.textContent = "Subtotal";
       const totalValue = document.createElement("span");
       totalValue.textContent = formatCurrency(total);
       totalLine.append(totalLabel, totalValue);
       const note = document.createElement("p");
       note.className = "cart-demo-note";
       note.textContent = "Preview cart only. Checkout and payments are not available.";
-      summary.append(totalLine, note);
+      summary.append(itemCountLine, totalLine, note);
       panel.append(heading, items, summary);
     }
 

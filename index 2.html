@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Kavorix | Everyday Essentials</title>
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #6b7280;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --line: #e5e7eb;
+      --soft: #f5f7fb;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      margin: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--white);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    img { max-width: 100%; }
+    .announcement {
+      padding: 8px 16px;
+      background: var(--ink);
+      color: white;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: .06em;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,.97);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .header-main {
+      max-width: 1280px;
+      min-height: 76px;
+      margin: auto;
+      padding: 12px 28px;
+      display: grid;
+      grid-template-columns: auto minmax(180px, 1fr) auto;
+      align-items: center;
+      gap: 34px;
+    }
+    .logo {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: -.075em;
+      white-space: nowrap;
+    }
+    .logo span { color: var(--blue); }
+    .search {
+      display: flex;
+      width: 100%;
+      height: 44px;
+      border: 1px solid #d1d5db;
+      border-radius: 7px;
+      overflow: hidden;
+      background: white;
+    }
+    .search input {
+      min-width: 0;
+      flex: 1;
+      border: 0;
+      outline: 0;
+      padding: 0 15px;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .search input::placeholder { color: #9ca3af; }
+    .search button {
+      width: 50px;
+      border: 0;
+      background: var(--blue);
+      color: white;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .search button:hover { background: var(--blue-dark); }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-link {
+      padding: 10px 13px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .category-nav {
+      border-top: 1px solid #f1f2f4;
+      background: white;
+    }
+    .category-nav-inner {
+      max-width: 1280px;
+      margin: auto;
+      padding: 0 28px;
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      gap: 29px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .category-nav-inner::-webkit-scrollbar { display: none; }
+    .category-nav a {
+      flex: 0 0 auto;
+      color: #4b5563;
+      font-size: 12px;
+      font-weight: 650;
+    }
+    .category-nav a:hover { color: var(--blue); }
+    .hero-wrap {
+      max-width: 1280px;
+      margin: 26px auto 0;
+      padding: 0 28px;
+    }
+    .hero {
+      min-height: 365px;
+      overflow: hidden;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      border-radius: 13px;
+      background: linear-gradient(110deg, #eff6ff 0%, #e6efff 56%, #dbeafe 100%);
+    }
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      padding: 48px 0 48px 56px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .eyebrow:before {
+      content: "";
+      width: 21px;
+      height: 2px;
+      background: var(--blue);
+    }
+    h1 {
+      max-width: 520px;
+      margin: 17px 0 13px;
+      font-size: clamp(38px, 4.7vw, 61px);
+      line-height: 1.01;
+      letter-spacing: -.065em;
+    }
+    .hero-copy p {
+      max-width: 420px;
+      margin: 0;
+      color: #596579;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .primary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 22px;
+      padding: 13px 20px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--blue);
+      color: white;
+      font-size: 13px;
+      font-weight: 750;
+      transition: background .2s, transform .2s;
+    }
+    .primary-button:hover { background: var(--blue-dark); transform: translateY(-2px); }
+    .hero-products {
+      min-height: 365px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 25px 35px 25px 0;
+    }
+    .hero-products:before {
+      content: "";
+      position: absolute;
+      width: 330px;
+      height: 330px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.44);
+    }
+    .hero-product {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 142px;
+      height: 190px;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 13px;
+      background: rgba(255,255,255,.82);
+      box-shadow: 0 18px 38px rgba(37,99,235,.13);
+      transform: rotate(-7deg);
+    }
+    .hero-product:nth-child(2) {
+      width: 155px;
+      height: 220px;
+      transform: translateY(-13px) rotate(3deg);
+    }
+    .hero-product:nth-child(3) {
+      width: 126px;
+      height: 170px;
+      transform: rotate(9deg);
+    }
+    .product-art { width: 100px; height: 115px; }
+    .hero-product:nth-child(2) .product-art { width: 112px; height: 132px; }
+    .section {
+      max-width: 1280px;
+      margin: auto;
+      padding: 48px 28px 64px;
+    }
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .section-heading h2 {
+      margin: 7px 0 0;
+      font-size: 29px;
+      letter-spacing: -.05em;
+    }
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 17px;
+    }
+    .category-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: white;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .category-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(17,24,39,.07);
+    }
+    .category-image {
+      height: 145px;
+      display: grid;
+      place-items: center;
+      background: var(--soft);
+    }
+    .category-image svg { width: 100%; height: 100%; }
+    .category-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 14px;
+      font-size: 13px;
+      font-weight: 750;
+    }
+    .category-label span:last-child { color: var(--blue); font-size: 18px; }
+    .products-section { padding-top: 16px; }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .product-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: white;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(17,24,39,.07);
+    }
+    .product-visual {
+      min-height: 190px;
+      display: grid;
+      place-items: center;
+      background: var(--soft);
+      position: relative;
+    }
+    .product-visual svg { width: 125px; height: 125px; pointer-events: none; }
+    .product-photo {
+      display: block;
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      object-position: center;
+    }
+    /* Keep inline product SVGs visible and consistently sized. */
+    .product-visual > svg.product-photo {
+      display: block;
+      width: 100%;
+      height: 190px;
+      max-width: 100%;
+    }
+    .demo-tag {
+      pointer-events: none;
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 8px;
+      border-radius: 4px;
+      background: white;
+      color: var(--blue);
+      font-size: 9px;
+      font-weight: 850;
+      letter-spacing: .1em;
+    }
+    .product-info { padding: 14px; }
+    .product-type {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .product-info h3 { margin: 7px 0 6px; font-size: 15px; cursor: pointer; }
+    .product-rating {
+      margin-top: 7px;
+      color: #6b7280;
+      font-size: 11px;
+      line-height: 1.55;
+    }
+    .product-rating-main {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .product-rating-stars {
+      color: #e5a000;
+      font-size: 15px;
+      letter-spacing: 1px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .product-rating-score {
+      color: #111827;
+      font-weight: 750;
+    }
+    .product-rating-demo {
+      display: inline-block;
+      margin-left: 3px;
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: #fff7df;
+      color: #805b00;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .product-bought { margin-top: 2px; }
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 13px;
+    }
+    .price { font-size: 14px; font-weight: 800; }
+    .demo-button {
+      padding: 8px 10px;
+      border: 1px solid var(--blue);
+      border-radius: 5px;
+      background: white;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .demo-button:hover { background: var(--blue); color: white; }
+    .note {
+      margin-top: 22px;
+      padding: 13px 15px;
+      border-radius: 7px;
+      background: #eff6ff;
+      color: #1e40af;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 25px 28px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .footer-inner {
+      max-width: 1224px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+    }
+    .footer-shipping {
+      max-width: 1224px;
+      margin: 13px auto 0;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .cart-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 49;
+      background: rgba(17,24,39,.38);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .2s, visibility .2s;
+    }
+    .cart-backdrop.is-open { opacity: 1; visibility: visible; }
+    .cart-panel {
+      position: fixed;
+      z-index: 50;
+      top: 0;
+      right: 0;
+      width: min(420px, 100%);
+      height: 100%;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      box-shadow: -12px 0 35px rgba(17,24,39,.14);
+      transform: translateX(105%);
+      transition: transform .22s ease;
+    }
+    .cart-panel.is-open { transform: translateX(0); }
+    .cart-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .cart-heading h2 { margin: 0; font-size: 23px; letter-spacing: -.04em; }
+    .cart-close {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: white;
+      color: var(--ink);
+      font-size: 23px;
+      cursor: pointer;
+    }
+    .cart-items { flex: 1; overflow-y: auto; padding: 8px 0; }
+    .cart-empty { padding: 28px 4px; color: var(--muted); font-size: 14px; }
+    .cart-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .cart-item-name { font-size: 14px; font-weight: 750; }
+    .cart-item-price { margin-top: 5px; color: var(--muted); font-size: 12px; }
+    .cart-item-controls { display: flex; align-items: center; gap: 7px; margin-top: 10px; }
+    .cart-qty-button, .cart-remove {
+      min-width: 36px;
+      min-height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: white;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .cart-qty { min-width: 20px; text-align: center; font-size: 13px; font-weight: 700; }
+    .cart-remove { padding: 0 9px; color: var(--blue); font-size: 11px; font-weight: 700; }
+    .cart-row-total { align-self: center; white-space: nowrap; font-size: 13px; font-weight: 800; }
+    .cart-summary { padding-top: 17px; border-top: 1px solid var(--line); }
+    .cart-total-line { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 850; }
+    .cart-demo-note { margin: 10px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .product-detail-backdrop, .product-image-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 59;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(17,24,39,.48);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .2s, visibility .2s;
+    }
+    .product-detail-backdrop.is-open, .product-image-backdrop.is-open { opacity: 1; visibility: visible; }
+    .product-detail-panel {
+      position: relative;
+      width: min(760px, 100%);
+      max-height: min(90vh, 850px);
+      overflow-y: auto;
+      padding: 22px;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 18px 50px rgba(17,24,39,.2);
+    }
+    .product-detail-close, .product-image-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: white;
+      color: var(--ink);
+      font-size: 25px;
+      cursor: pointer;
+    }
+    .product-detail-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 24px;
+    }
+    .product-detail-visual {
+      min-height: 280px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 7px;
+      background: var(--soft);
+      cursor: zoom-in;
+    }
+    .product-detail-visual svg { display: block; width: 100%; height: 280px; }
+    .product-detail-info h2 { margin: 9px 0; font-size: 25px; letter-spacing: -.04em; }
+    .product-detail-info .price { display: inline-block; margin: 12px 0; font-size: 19px; }
+    .product-detail-description { color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .product-detail-panel { width: min(1040px, 100%); }
+    .product-detail-content { align-items: start; }
+    .product-detail-gallery { min-width: 0; }
+    .product-detail-thumbnails { display: flex; gap: 9px; margin-top: 10px; }
+    .product-detail-thumb { width: 66px; height: 58px; display: grid; place-items: center; padding: 3px; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); cursor: pointer; }
+    .product-detail-thumb.is-active { border: 2px solid var(--blue); }
+    .product-detail-thumb svg { width: 100%; height: 100%; }
+    .product-detail-info { min-width: 0; }
+    .product-detail-info h2 { padding-right: 36px; }
+    .detail-demo { display: inline-block; margin: 8px 0; padding: 3px 7px; border-radius: 4px; background: #fff7df; color: #805b00; font-size: 10px; font-weight: 850; letter-spacing: .04em; }
+    .detail-specs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px 14px; margin: 14px 0; padding: 13px; border: 1px solid var(--line); border-radius: 7px; font-size: 12px; }
+    .detail-specs div { min-width: 0; }
+    .detail-specs strong { display: block; margin-bottom: 3px; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .04em; }
+    .detail-features { padding-left: 18px; color: #4b5563; font-size: 12px; line-height: 1.7; }
+    .detail-quantity { display: flex; align-items: center; gap: 10px; margin: 14px 0; font-size: 12px; font-weight: 750; }
+    .detail-quantity input { width: 68px; min-height: 40px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 5px; }
+    .detail-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+    .detail-actions .demo-button, .detail-back { min-height: 44px; padding: 10px 16px; font-size: 12px; }
+    .detail-back { border: 1px solid var(--line); border-radius: 5px; background: white; color: var(--ink); font-weight: 750; cursor: pointer; }
+    .detail-policies { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; line-height: 1.65; }
+    .similar-products { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .similar-products h3 { margin: 0 0 10px; font-size: 15px; }
+    .similar-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .similar-item { padding: 8px 10px; border: 1px solid var(--line); border-radius: 5px; background: white; color: var(--blue); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .product-image-backdrop { z-index: 70; cursor: zoom-out; }
+    .product-image-view {
+      max-width: min(92vw, 1000px);
+      max-height: 86vh;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      border-radius: 9px;
+      background: white;
+      cursor: default;
+    }
+    .product-image-view svg { display: block; width: min(82vw, 900px); height: min(65vh, 600px); }
+    .product-image-view { position: relative; padding-top: 60px; }
+    .product-image-caption { margin: 10px 0 0; font-size: 16px; font-weight: 750; text-align: center; }
+    @media (max-width: 600px) {
+      .product-detail-content { grid-template-columns: 1fr; gap: 16px; }
+      .product-detail-visual { min-height: 210px; }
+      .product-detail-visual svg { height: 210px; }
+      .product-detail-panel { padding: 16px; max-height: 94vh; }
+      .detail-specs { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .product-detail-thumb { width: 58px; height: 52px; }
+    }
+    @media (min-width: 761px) and (max-width: 1100px) {
+      .header-main { gap: 20px; }
+      .hero-copy { padding-left: 35px; }
+      .hero-products { gap: 8px; padding-right: 18px; }
+      .hero-product { width: 112px; height: 165px; }
+      .hero-product:nth-child(2) { width: 130px; height: 195px; }
+      .hero-product:nth-child(3) { width: 105px; height: 150px; }
+      .category-image { height: 125px; }
+      .product-visual { min-height: 165px; }
+    }
+    @media (max-width: 760px) {
+      .announcement { font-size: 10px; }
+      .header-main {
+        min-height: 0;
+        padding: 13px 16px 11px;
+        grid-template-columns: 1fr auto;
+        gap: 11px 12px;
+      }
+      .logo { font-size: 24px; }
+      .search { grid-column: 1 / -1; grid-row: 2; height: 42px; }
+      .header-actions { grid-column: 2; grid-row: 1; }
+      .header-link { min-height: 44px; padding: 10px 10px; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
+      .header-actions { gap: 7px; }
+      .category-nav-inner { padding: 0 16px; gap: 22px; min-height: 40px; }
+      .category-nav a { font-size: 11px; }
+      .hero-wrap { margin-top: 15px; padding: 0 14px; }
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: 0;
+        border-radius: 10px;
+      }
+      .hero-copy { padding: 30px 24px 8px; }
+      h1 { margin: 13px 0 10px; font-size: clamp(36px, 10vw, 49px); }
+      .hero-copy p { font-size: 13px; }
+      .primary-button { min-height: 44px; margin-top: 16px; padding: 12px 16px; }
+      .hero-products {
+        min-height: 190px;
+        padding: 7px 12px 24px;
+        gap: 10px;
+      }
+      .hero-products:before { width: 220px; height: 180px; }
+      .hero-product { width: 92px; height: 120px; border-radius: 9px; }
+      .hero-product:nth-child(2) { width: 105px; height: 140px; }
+      .hero-product:nth-child(3) { width: 83px; height: 110px; }
+      .product-art { width: 68px; height: 78px; }
+      .hero-product:nth-child(2) .product-art { width: 76px; height: 88px; }
+      .section { padding: 34px 14px 45px; }
+      .section-heading { align-items: start; flex-direction: column; margin-bottom: 17px; }
+      .section-heading h2 { font-size: 25px; }
+      .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+      .category-image { height: 118px; }
+      .category-label { padding: 11px; font-size: 12px; }
+      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+      .product-visual { min-height: 0; }
+      .product-visual svg { width: 100px; height: 100px; }
+      .product-photo { height: 145px; }
+      .product-visual > svg.product-photo { height: 145px; }
+      .product-info { padding: 11px; }
+      .product-info h3 { font-size: 13px; min-height: 32px; }
+      .product-bottom { align-items: start; flex-direction: column; }
+      .demo-button { width: 100%; min-height: 44px; font-size: 12px; }
+      .footer { padding: 22px 16px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-links { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+      .footer-links a { min-height: 44px; display: inline-flex; align-items: center; font-size: 12px; }
+    }
+    /* Product opens as a full page */
+    .product-detail-backdrop { padding: 0; background: #fff; }
+    .product-detail-panel { width: 100%; height: 100%; max-height: 100%; border-radius: 0; box-shadow: none; padding: 66px max(16px, calc((100% - 1000px) / 2)) 40px; }
+  </style>
+</head>
+<body>
+  <div class="announcement">WELCOME TO KAVORIX · DEMO STORE</div>
+
+  <header class="site-header">
+    <div class="header-main">
+      <a class="logo" href="#home" aria-label="Kavorix home">KAVORIX<span>.</span></a>
+      <form class="search" role="search" onsubmit="event.preventDefault(); demoSearch();">
+        <input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products">
+        <button type="submit" aria-label="Search">⌕</button>
+      </form>
+      <div class="header-actions">
+        <a class="header-link" href="#cart" id="cartToggle" aria-controls="demoCart" aria-expanded="false" onclick="toggleDemoCart(event)">Cart (0)</a>
+        <a class="header-link" href="#account" onclick="demoAccountNotice(event)">Account</a>
+      </div>
+    </div>
+    <nav class="category-nav" aria-label="Product categories">
+      <div class="category-nav-inner">
+        <a href="#products">All Products</a>
+        <a href="#categories">Technology</a>
+        <a href="#categories">Home & Living</a>
+        <a href="#categories">Travel</a>
+        <a href="#categories">Accessories</a>
+        <a href="#categories">Daily Essentials</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero-wrap" id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Simple finds. Better days.</span>
+          <h1>Discover more for everyday life.</h1>
+          <p>Explore useful finds and thoughtful essentials, selected to make every day a little easier.</p>
+          <a class="primary-button" href="#products">Explore the collection</a>
+        </div>
+        <div class="hero-products" aria-label="Illustrated demo product collection">
+          <div class="hero-product">
+            <svg class="product-art" viewBox="0 0 120 140" role="img" aria-label="Blue wireless speaker illustration">
+              <rect x="22" y="12" width="76" height="116" rx="18" fill="#1d4ed8"/>
+              <rect x="29" y="20" width="62" height="100" rx="13" fill="#2563eb"/>
+              <circle cx="60" cy="69" r="25" fill="#dbeafe"/>
+              <circle cx="60" cy="69" r="15" fill="#93c5fd"/>
+              <circle cx="60" cy="69" r="5" fill="#1d4ed8"/>
+              <circle cx="60" cy="30" r="3" fill="#bfdbfe"/>
+            </svg>
+          </div>
+          <div class="hero-product">
+            <svg class="product-art" viewBox="0 0 120 140" role="img" aria-label="Modern smart device illustration">
+              <rect x="28" y="7" width="64" height="126" rx="13" fill="#111827"/>
+              <rect x="33" y="14" width="54" height="112" rx="9" fill="#eff6ff"/>
+              <rect x="39" y="26" width="42" height="62" rx="5" fill="#bfdbfe"/>
+              <circle cx="60" cy="105" r="8" fill="#2563eb"/>
+              <path d="M47 58h26M60 45v26" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="hero-product">
+            <svg class="product-art" viewBox="0 0 120 140" role="img" aria-label="Travel bottle illustration">
+              <path d="M45 15h30v18l9 12v78a9 9 0 0 1-9 9H45a9 9 0 0 1-9-9V45l9-12z" fill="#2563eb"/>
+              <rect x="47" y="7" width="26" height="12" rx="3" fill="#111827"/>
+              <rect x="42" y="58" width="36" height="42" rx="7" fill="#dbeafe"/>
+              <path d="M49 78h22" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="section" id="categories">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Browse by interest</span>
+          <h2>Shop by category</h2>
+        </div>
+        <p>Explore our demo collections</p>
+      </div>
+      <div class="category-grid">
+        <a class="category-card" href="#products">
+          <div class="category-image">
+            <svg viewBox="0 0 240 145" role="img" aria-label="Technology category illustration">
+              <rect width="240" height="145" fill="#eff6ff"/>
+              <circle cx="120" cy="72" r="55" fill="#dbeafe"/>
+              <rect x="91" y="24" width="58" height="96" rx="10" fill="#111827"/>
+              <rect x="96" y="31" width="48" height="82" rx="6" fill="#60a5fa"/>
+              <circle cx="120" cy="103" r="4" fill="#eff6ff"/>
+              <path d="M105 63h30M120 48v30" stroke="#eff6ff" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="category-label"><span>Technology</span><span>›</span></div>
+        </a>
+        <a class="category-card" href="#products">
+          <div class="category-image">
+            <svg viewBox="0 0 240 145" role="img" aria-label="Home and living category illustration">
+              <rect width="240" height="145" fill="#f5f7fb"/>
+              <circle cx="120" cy="72" r="55" fill="#e5e7eb"/>
+              <path d="M72 70 120 31l48 39v48H72z" fill="#2563eb"/>
+              <path d="M103 118V82h34v36" fill="#dbeafe"/>
+              <rect x="83" y="78" width="14" height="18" rx="2" fill="#bfdbfe"/>
+              <rect x="143" y="78" width="14" height="18" rx="2" fill="#bfdbfe"/>
+            </svg>
+          </div>
+          <div class="category-label"><span>Home & Living</span><span>›</span></div>
+        </a>
+        <a class="category-card" href="#products">
+          <div class="category-image">
+            <svg viewBox="0 0 240 145" role="img" aria-label="Travel category illustration">
+              <rect width="240" height="145" fill="#eff6ff"/>
+              <circle cx="120" cy="72" r="55" fill="#dbeafe"/>
+              <rect x="77" y="50" width="86" height="69" rx="10" fill="#2563eb"/>
+              <path d="M101 50V39a19 19 0 0 1 38 0v11" fill="none" stroke="#111827" stroke-width="8"/>
+              <path d="M120 63v43" stroke="#bfdbfe" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="89" cy="123" r="5" fill="#111827"/>
+              <circle cx="151" cy="123" r="5" fill="#111827"/>
+            </svg>
+          </div>
+          <div class="category-label"><span>Travel</span><span>›</span></div>
+        </a>
+        <a class="category-card" href="#products">
+          <div class="category-image">
+            <svg viewBox="0 0 240 145" role="img" aria-label="Accessories category illustration">
+              <rect width="240" height="145" fill="#f5f7fb"/>
+              <circle cx="120" cy="72" r="55" fill="#e5e7eb"/>
+              <path d="M83 51h74l-7 67H90z" fill="#2563eb"/>
+              <path d="M101 51V40a19 19 0 0 1 38 0v11" fill="none" stroke="#111827" stroke-width="7"/>
+              <path d="M104 79h32" stroke="#dbeafe" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="120" cy="96" r="5" fill="#dbeafe"/>
+            </svg>
+          </div>
+          <div class="category-label"><span>Accessories</span><span>›</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section products-section" id="products">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">The collection</span>
+          <h2>Featured products</h2>
+        </div>
+        <p>Sample items for preview only</p>
+      </div>
+      <div class="products">
+        <article class="product-card">
+          <div class="product-visual" role="button" tabindex="0"><span class="demo-tag">DEMO ITEM</span>
+            <svg class="product-photo" width="320" height="190" viewBox="0 0 320 190" role="img" aria-label="Wireless phone stand illustration" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><ellipse cx="160" cy="166" rx="82" ry="8" fill="#dbeafe"/><rect x="104" y="30" width="112" height="130" rx="17" fill="#dbeafe"/><path d="M145 48h30a7 7 0 0 1 7 7v63h-44V55a7 7 0 0 1 7-7z" fill="#1f2937"/><rect x="149" y="55" width="22" height="48" rx="3" fill="#93c5fd"/><path d="M160 118v18m-28 0h56l13 10h-82z" fill="#2563eb"/><circle cx="160" cy="109" r="3" fill="#bfdbfe"/></svg>
+          </div>
+          <div class="product-info"><span class="product-type">Technology</span><h3 role="button" tabindex="0">Wireless Phone Stand</h3><div class="product-rating" aria-label="Demo rating 4.7 out of 5, 128 demo reviews">
+              <div class="product-rating-main">
+                <span class="product-rating-stars" aria-hidden="true">★★★★★</span>
+                <span class="product-rating-score">4.7/5</span>
+                <span>(128)</span>
+                <span class="product-rating-demo">Demo</span>
+              </div>
+              <div class="product-bought">1K+ bought <span class="product-rating-demo">Demo data</span></div>
+            </div><div class="product-bottom"><span class="price">€19.90</span><button class="demo-button" onclick="addDemoCart(this)">Add to cart</button></div></div>
+        </article>
+        <article class="product-card">
+          <div class="product-visual" role="button" tabindex="0"><span class="demo-tag">DEMO ITEM</span>
+            <svg class="product-photo" width="320" height="190" viewBox="0 0 320 190" role="img" aria-label="Compact storage organizer illustration" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><ellipse cx="160" cy="166" rx="82" ry="8" fill="#dbeafe"/><rect x="70" y="49" width="180" height="105" rx="13" fill="#cbd5e1"/><rect x="82" y="61" width="74" height="82" rx="8" fill="#eff6ff"/><rect x="164" y="61" width="74" height="82" rx="8" fill="#eff6ff"/><path d="M82 88h74M164 88h74" stroke="#93c5fd" stroke-width="5"/><path d="M96 49v-9h130v9" fill="none" stroke="#64748b" stroke-width="6" stroke-linecap="round"/></svg>
+          </div>
+          <div class="product-info"><span class="product-type">Home & Living</span><h3 role="button" tabindex="0">Compact Storage Organizer</h3><div class="product-rating" aria-label="Demo rating 4.6 out of 5, 94 demo reviews">
+              <div class="product-rating-main">
+                <span class="product-rating-stars" aria-hidden="true">★★★★★</span>
+                <span class="product-rating-score">4.6/5</span>
+                <span>(94)</span>
+                <span class="product-rating-demo">Demo</span>
+              </div>
+              <div class="product-bought">800+ bought <span class="product-rating-demo">Demo data</span></div>
+            </div><div class="product-bottom"><span class="price">€24.90</span><button class="demo-button" onclick="addDemoCart(this)">Add to cart</button></div></div>
+        </article>
+        <article class="product-card">
+          <div class="product-visual" role="button" tabindex="0"><span class="demo-tag">DEMO ITEM</span>
+            <svg class="product-photo" width="320" height="190" viewBox="0 0 320 190" role="img" aria-label="Reusable travel bottle illustration" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><ellipse cx="160" cy="166" rx="82" ry="8" fill="#dbeafe"/><path d="M137 43h46v17h12v91a14 14 0 0 1-14 14h-42a14 14 0 0 1-14-14V60h12z" fill="#60a5fa"/><rect x="139" y="28" width="42" height="17" rx="5" fill="#1e3a8a"/><path d="M128 91h68" stroke="#dbeafe" stroke-width="6"/><path d="M147 112q13-12 26 0" fill="none" stroke="#dbeafe" stroke-width="5" stroke-linecap="round"/></svg>
+          </div>
+          <div class="product-info"><span class="product-type">Travel</span><h3 role="button" tabindex="0">Reusable Travel Bottle</h3><div class="product-rating" aria-label="Demo rating 4.8 out of 5, 216 demo reviews">
+              <div class="product-rating-main">
+                <span class="product-rating-stars" aria-hidden="true">★★★★★</span>
+                <span class="product-rating-score">4.8/5</span>
+                <span>(216)</span>
+                <span class="product-rating-demo">Demo</span>
+              </div>
+              <div class="product-bought">2K+ bought <span class="product-rating-demo">Demo data</span></div>
+            </div><div class="product-bottom"><span class="price">€14.90</span><button class="demo-button" onclick="addDemoCart(this)">Add to cart</button></div></div>
+        </article>
+        <article class="product-card">
+          <div class="product-visual" role="button" tabindex="0"><span class="demo-tag">DEMO ITEM</span>
+            <svg class="product-photo" width="320" height="190" viewBox="0 0 320 190" role="img" aria-label="Everyday mini backpack illustration" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><ellipse cx="160" cy="166" rx="82" ry="8" fill="#dbeafe"/><path d="M118 66a42 42 0 0 1 84 0v12h17a12 12 0 0 1 12 12v54a15 15 0 0 1-15 15h-112a15 15 0 0 1-15-15V90a12 12 0 0 1 12-12h17z" fill="#2563eb"/><path d="M137 66a23 23 0 0 1 46 0" fill="none" stroke="#1e3a8a" stroke-width="9"/><rect x="121" y="103" width="78" height="42" rx="9" fill="#93c5fd"/><path d="M160 104v41" stroke="#2563eb" stroke-width="4"/><path d="M107 88v45m106-45v45" stroke="#1e40af" stroke-width="7" stroke-linecap="round"/></svg>
+          </div>
+          <div class="product-info"><span class="product-type">Accessories</span><h3 role="button" tabindex="0">Everyday Mini Backpack</h3><div class="product-rating" aria-label="Demo rating 4.7 out of 5, 76 demo reviews">
+              <div class="product-rating-main">
+                <span class="product-rating-stars" aria-hidden="true">★★★★★</span>
+                <span class="product-rating-score">4.7/5</span>
+                <span>(76)</span>
+                <span class="product-rating-demo">Demo</span>
+              </div>
+              <div class="product-bought">500+ bought <span class="product-rating-demo">Demo data</span></div>
+            </div><div class="product-bottom"><span class="price">€29.90</span><button class="demo-button" onclick="addDemoCart(this)">Add to cart</button></div></div>
+        </article>
+        <article class="product-card">
+          <div class="product-visual" role="button" tabindex="0"><span class="demo-tag">DEMO ITEM</span>
+            <svg class="product-photo" width="320" height="190" viewBox="0 0 320 190" role="img" aria-label="Wireless earbuds illustration" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><ellipse cx="160" cy="166" rx="82" ry="8" fill="#dbeafe"/><rect x="78" y="111" width="164" height="51" rx="24" fill="#dbeafe" stroke="#93c5fd" stroke-width="4"/><path d="M111 45c0-15 12-27 27-27s27 12 27 27v25c0 11-8 19-18 19s-18-8-18-19V55" fill="#ffffff" stroke="#64748b" stroke-width="7" stroke-linecap="round"/><path d="M209 45c0-15-12-27-27-27s-27 12-27 27v25c0 11 8 19 18 19s18-8 18-19V55" fill="#ffffff" stroke="#64748b" stroke-width="7" stroke-linecap="round"/><path d="M126 130h68" stroke="#93c5fd" stroke-width="5" stroke-linecap="round"/></svg>
+          </div>
+          <div class="product-info"><span class="product-type">Technology</span><h3 role="button" tabindex="0">Wireless Earbuds</h3><div class="product-rating" aria-label="Demo rating 4.8 out of 5, 183 demo reviews">
+              <div class="product-rating-main">
+                <span class="product-rating-stars" aria-hidden="true">★★★★★</span>
+                <span class="product-rating-score">4.8/5</span>
+                <span>(183)</span>
+                <span class="product-rating-demo">Demo</span>
+              </div>
+              <div class="product-bought">1K+ bought <span class="product-rating-demo">Demo data</span></div>
+            </div><div class="product-bottom"><span class="price">€34.90</span><button class="demo-button" onclick="addDemoCart(this)">Add to cart</button></div></div>
+        </article>
+        <article class="product-card">
+          <div class="product-visual" role="button" tabindex="0"><span class="demo-tag">DEMO ITEM</span>
+            <svg class="product-photo" width="320" height="190" viewBox="0 0 320 190" role="img" aria-label="Modern desk lamp illustration" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><ellipse cx="160" cy="166" rx="82" ry="8" fill="#dbeafe"/><path d="M95 147h130" stroke="#64748b" stroke-width="10" stroke-linecap="round"/><path d="M160 143l-5-54 42-38" fill="none" stroke="#2563eb" stroke-width="12" stroke-linecap="round"/><path d="M178 37l52 20-18 34-52-20z" fill="#60a5fa"/><path d="M188 91l-18 48" stroke="#1e40af" stroke-width="6"/><circle cx="155" cy="88" r="9" fill="#1e3a8a"/><path d="M207 96l-9 24m21-18-3 27" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg>
+          </div>
+          <div class="product-info"><span class="product-type">Home & Living</span><h3 role="button" tabindex="0">Modern Desk Lamp</h3><div class="product-rating" aria-label="Demo rating 4.6 out of 5, 61 demo reviews">
+              <div class="product-rating-main">
+                <span class="product-rating-stars" aria-hidden="true">★★★★★</span>
+                <span class="product-rating-score">4.6/5</span>
+                <span>(61)</span>
+                <span class="product-rating-demo">Demo</span>
+              </div>
+              <div class="product-bought">400+ bought <span class="product-rating-demo">Demo data</span></div>
+            </div><div class="product-bottom"><span class="price">€27.90</span><button class="demo-button" onclick="addDemoCart(this)">Add to cart</button></div></div>
+        </article>
+        <article class="product-card">
+          <div class="product-visual" role="button" tabindex="0"><span class="demo-tag">DEMO ITEM</span>
+            <svg class="product-photo" width="320" height="190" viewBox="0 0 320 190" role="img" aria-label="Travel essentials pouch illustration" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><ellipse cx="160" cy="166" rx="82" ry="8" fill="#dbeafe"/><path d="M83 69q0-12 13-12h128q13 0 13 12v77q0 13-13 13H96q-13 0-13-13z" fill="#2563eb"/><path d="M84 82h152" stroke="#1e3a8a" stroke-width="7"/><path d="M111 57v-9h98v9" fill="none" stroke="#64748b" stroke-width="5"/><path d="M160 82v77" stroke="#93c5fd" stroke-width="4"/><circle cx="160" cy="83" r="6" fill="#dbeafe"/></svg>
+          </div>
+          <div class="product-info"><span class="product-type">Travel</span><h3 role="button" tabindex="0">Travel Essentials Pouch</h3><div class="product-rating" aria-label="Demo rating 4.9 out of 5, 142 demo reviews">
+              <div class="product-rating-main">
+                <span class="product-rating-stars" aria-hidden="true">★★★★★</span>
+                <span class="product-rating-score">4.9/5</span>
+                <span>(142)</span>
+                <span class="product-rating-demo">Demo</span>
+              </div>
+              <div class="product-bought">900+ bought <span class="product-rating-demo">Demo data</span></div>
+            </div><div class="product-bottom"><span class="price">€12.90</span><button class="demo-button" onclick="addDemoCart(this)">Add to cart</button></div></div>
+        </article>
+        <article class="product-card">
+          <div class="product-visual" role="button" tabindex="0"><span class="demo-tag">DEMO ITEM</span>
+            <svg class="product-photo" width="320" height="190" viewBox="0 0 320 190" role="img" aria-label="Everyday water bottle illustration" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><ellipse cx="160" cy="166" rx="82" ry="8" fill="#dbeafe"/><path d="M139 46h42v16h11v91a13 13 0 0 1-13 13h-38a13 13 0 0 1-13-13V62h11z" fill="#93c5fd" stroke="#2563eb" stroke-width="4"/><rect x="141" y="29" width="38" height="19" rx="5" fill="#1e3a8a"/><path d="M130 94h60" stroke="#ffffff" stroke-width="6"/><path d="M150 117q10-10 20 0" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/></svg>
+          </div>
+          <div class="product-info"><span class="product-type">Daily Essentials</span><h3 role="button" tabindex="0">Everyday Water Bottle</h3><div class="product-rating" aria-label="Demo rating 4.7 out of 5, 109 demo reviews">
+              <div class="product-rating-main">
+                <span class="product-rating-stars" aria-hidden="true">★★★★★</span>
+                <span class="product-rating-score">4.7/5</span>
+                <span>(109)</span>
+                <span class="product-rating-demo">Demo</span>
+              </div>
+              <div class="product-bought">700+ bought <span class="product-rating-demo">Demo data</span></div>
+            </div><div class="product-bottom"><span class="price">€16.90</span><button class="demo-button" onclick="addDemoCart(this)">Add to cart</button></div></div>
+        </article>
+      </div>
+      <div class="note">This is a visual demo. Product names, images and prices are examples only. The cart works as a local demo and does not place orders or accept payments. Search is not connected to a store system.</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="logo">KAVORIX<span>.</span></span>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="#contact" onclick="demoFooterLink(event, 'Contact')">Contact</a>
+        <a href="#shipping" onclick="demoFooterLink(event, 'Shipping')">Shipping</a>
+        <a href="#returns" onclick="demoFooterLink(event, 'Returns')">Returns</a>
+        <a href="#privacy" onclick="demoFooterLink(event, 'Privacy')">Privacy</a>
+      </nav>
+      <span id="localeStatus" aria-live="polite">Detecting region and currency…</span>
+      <span>© 2026 Kavorix. Demo page.</span>
+    </div>
+    <p class="footer-shipping" id="shipping">Shipping information (demo only): Shipping costs, delivery times and any applicable import duties or taxes depend on the destination country. No actual shipping estimates or charges are available on this demo page. Currency conversion uses fixed demo exchange rates (Demo).</p>
+  </footer>
+
+  <script>
+    // Region and currency are inferred from the visitor’s browser locale.
+    // These fixed rates are illustrative only and are not live exchange rates.
+    const DEMO_EUR_RATES = {
+      EUR: 1, USD: 1.08, GBP: 0.84, SEK: 11.20, NOK: 11.40, DKK: 7.46,
+      CHF: 0.96, CAD: 1.47, AUD: 1.65, NZD: 1.78, JPY: 162, CNY: 7.82,
+      INR: 90.0, SGD: 1.45, HKD: 8.45, KRW: 1480, BRL: 5.45, MXN: 18.4,
+      PLN: 4.30, CZK: 25.1, HUF: 390, RON: 4.97, BGN: 1.96, TRY: 35.0,
+      ZAR: 20.0, AED: 3.97, SAR: 4.05, THB: 39.0, IDR: 17500, MYR: 5.10,
+      PHP: 61.0, ILS: 4.00
+    };
+    const COUNTRY_CURRENCY = {
+      US: "USD", GB: "GBP", SE: "SEK", NO: "NOK", DK: "DKK", CH: "CHF",
+      CA: "CAD", AU: "AUD", NZ: "NZD", JP: "JPY", CN: "CNY", IN: "INR",
+      SG: "SGD", HK: "HKD", KR: "KRW", BR: "BRL", MX: "MXN", PL: "PLN",
+      CZ: "CZK", HU: "HUF", RO: "RON", BG: "BGN", TR: "TRY", ZA: "ZAR",
+      AE: "AED", SA: "SAR", TH: "THB", ID: "IDR", MY: "MYR", PH: "PHP",
+      IL: "ILS", DE: "EUR", FR: "EUR", NL: "EUR", ES: "EUR", IT: "EUR",
+      IE: "EUR", PT: "EUR", AT: "EUR", BE: "EUR", FI: "EUR", GR: "EUR",
+      LU: "EUR", SK: "EUR", SI: "EUR", EE: "EUR", LV: "EUR", LT: "EUR",
+      CY: "EUR", MT: "EUR", HR: "EUR"
+    };
+    const browserLocales = (navigator.languages && navigator.languages.length)
+      ? navigator.languages : [navigator.language || ""];
+    const detectedLocale = browserLocales.find(value => typeof value === "string" && /[-_]([A-Za-z]{2})(?:[-_]|$)/.test(value))
+      || browserLocales.find(value => typeof value === "string" && value) || "en";
+    const localeRegionMatch = detectedLocale.match(/[-_]([A-Za-z]{2})(?:[-_]|$)/);
+    const detectedCountry = localeRegionMatch ? localeRegionMatch[1].toUpperCase() : "";
+    const activeCurrency = COUNTRY_CURRENCY[detectedCountry] || "EUR";
+    const activeRate = DEMO_EUR_RATES[activeCurrency] || 1;
+
+    function formatCurrency(eurAmount) {
+      const converted = eurAmount * activeRate;
+      try {
+        return new Intl.NumberFormat(detectedLocale, {
+          style: "currency", currency: activeCurrency,
+          minimumFractionDigits: activeCurrency === "JPY" || activeCurrency === "KRW" || activeCurrency === "IDR" ? 0 : 2,
+          maximumFractionDigits: activeCurrency === "JPY" || activeCurrency === "KRW" || activeCurrency === "IDR" ? 0 : 2
+        }).format(converted);
+      } catch (error) {
+        return `${activeCurrency} ${converted.toFixed(2)}`;
+      }
+    }
+
+    function initializeLocalizedPrices() {
+      document.querySelectorAll(".price").forEach(priceElement => {
+        const originalText = priceElement.textContent.trim();
+        const euroAmount = Number(originalText.replace(/[^0-9.,]/g, "").replace(",", "."));
+        if (!Number.isFinite(euroAmount)) return;
+        priceElement.dataset.eurPrice = String(euroAmount);
+        priceElement.textContent = formatCurrency(euroAmount);
+      });
+      const status = document.getElementById("localeStatus");
+      if (status) {
+        let countryLabel = detectedCountry || "Not detected";
+        try {
+          if (detectedCountry && Intl.DisplayNames) {
+            countryLabel = new Intl.DisplayNames([detectedLocale], { type: "region" }).of(detectedCountry) || detectedCountry;
+          }
+        } catch (error) {}
+        status.textContent = `Auto-detected: ${countryLabel} · ${activeCurrency} (Demo)`;
+      }
+    }
+
+    initializeLocalizedPrices();
+
+    const demoCart = new Map();
+    let demoCartOpen = false;
+
+    function getCartElements() {
+      let backdrop = document.getElementById("cartBackdrop");
+      let panel = document.getElementById("demoCart");
+      if (!backdrop) {
+        backdrop = document.createElement("div");
+        backdrop.id = "cartBackdrop";
+        backdrop.className = "cart-backdrop";
+        backdrop.addEventListener("click", closeDemoCart);
+        document.body.appendChild(backdrop);
+      }
+      if (!panel) {
+        panel = document.createElement("aside");
+        panel.id = "demoCart";
+        panel.className = "cart-panel";
+        panel.setAttribute("role", "dialog");
+        panel.setAttribute("aria-modal", "true");
+        panel.setAttribute("aria-label", "Demo shopping cart");
+        document.body.appendChild(panel);
+      }
+      return { backdrop, panel };
+    }
+
+    function addDemoCart(button, quantity = 1) {
+      const card = button.closest(".product-card");
+      if (!card) return;
+      const name = card.querySelector("h3")?.textContent.trim() || "Demo product";
+      const priceElement = card.querySelector(".price");
+      const price = Number(priceElement?.dataset.eurPrice || 0);
+      if (!Number.isFinite(price)) return;
+      const key = name;
+      const existing = demoCart.get(key);
+      if (existing) existing.quantity += quantity;
+      else demoCart.set(key, { name, price, quantity });
+      renderDemoCart();
+      openDemoCart();
+    }
+
+    function changeDemoQuantity(name, change) {
+      const item = demoCart.get(name);
+      if (!item) return;
+      item.quantity += change;
+      if (item.quantity <= 0) demoCart.delete(name);
+      renderDemoCart();
+    }
+
+    function removeDemoItem(name) {
+      demoCart.delete(name);
+      renderDemoCart();
+    }
+
+    function renderDemoCart() {
+      const { panel } = getCartElements();
+      const count = [...demoCart.values()].reduce((sum, item) => sum + item.quantity, 0);
+      const cartButton = document.getElementById("cartToggle");
+      if (cartButton) cartButton.textContent = `Cart (${count})`;
+
+      panel.replaceChildren();
+      const heading = document.createElement("div");
+      heading.className = "cart-heading";
+      const title = document.createElement("h2");
+      title.textContent = `Your cart (${count})`;
+      const close = document.createElement("button");
+      close.className = "cart-close";
+      close.type = "button";
+      close.setAttribute("aria-label", "Close cart");
+      close.textContent = "×";
+      close.addEventListener("click", closeDemoCart);
+      heading.append(title, close);
+
+      const items = document.createElement("div");
+      items.className = "cart-items";
+      if (demoCart.size === 0) {
+        const empty = document.createElement("p");
+        empty.className = "cart-empty";
+        empty.textContent = "Your cart is empty.";
+        items.appendChild(empty);
+      } else {
+        for (const [name, item] of demoCart) {
+          const row = document.createElement("div");
+          row.className = "cart-row";
+          const details = document.createElement("div");
+          const itemName = document.createElement("div");
+          itemName.className = "cart-item-name";
+          itemName.textContent = name;
+          const unitPrice = document.createElement("div");
+          unitPrice.className = "cart-item-price";
+          unitPrice.textContent = `${formatCurrency(item.price)} each`;
+          const controls = document.createElement("div");
+          controls.className = "cart-item-controls";
+          const minus = document.createElement("button");
+          minus.className = "cart-qty-button";
+          minus.type = "button";
+          minus.textContent = "−";
+          minus.setAttribute("aria-label", `Decrease quantity of ${name}`);
+          minus.addEventListener("click", () => changeDemoQuantity(name, -1));
+          const quantity = document.createElement("span");
+          quantity.className = "cart-qty";
+          quantity.textContent = String(item.quantity);
+          const plus = document.createElement("button");
+          plus.className = "cart-qty-button";
+          plus.type = "button";
+          plus.textContent = "+";
+          plus.setAttribute("aria-label", `Increase quantity of ${name}`);
+          plus.addEventListener("click", () => changeDemoQuantity(name, 1));
+          const remove = document.createElement("button");
+          remove.className = "cart-remove";
+          remove.type = "button";
+          remove.textContent = "Remove";
+          remove.addEventListener("click", () => removeDemoItem(name));
+          controls.append(minus, quantity, plus, remove);
+          details.append(itemName, unitPrice, controls);
+          const rowTotal = document.createElement("div");
+          rowTotal.className = "cart-row-total";
+          rowTotal.textContent = formatCurrency(item.price * item.quantity);
+          row.append(details, rowTotal);
+          items.appendChild(row);
+        }
+      }
+
+      const total = [...demoCart.values()].reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const summary = document.createElement("div");
+      summary.className = "cart-summary";
+      const totalLine = document.createElement("div");
+      totalLine.className = "cart-total-line";
+      const totalLabel = document.createElement("span");
+      totalLabel.textContent = "Total";
+      const totalValue = document.createElement("span");
+      totalValue.textContent = formatCurrency(total);
+      totalLine.append(totalLabel, totalValue);
+      const note = document.createElement("p");
+      note.className = "cart-demo-note";
+      note.textContent = "Demo cart only. No checkout, orders or payments are available.";
+      summary.append(totalLine, note);
+      panel.append(heading, items, summary);
+    }
+
+    function openDemoCart() {
+      const { backdrop, panel } = getCartElements();
+      demoCartOpen = true;
+      backdrop.classList.add("is-open");
+      panel.classList.add("is-open");
+      document.getElementById("cartToggle")?.setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDemoCart() {
+      const backdrop = document.getElementById("cartBackdrop");
+      const panel = document.getElementById("demoCart");
+      demoCartOpen = false;
+      backdrop?.classList.remove("is-open");
+      panel?.classList.remove("is-open");
+      document.getElementById("cartToggle")?.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+    }
+
+    function toggleDemoCart(event) {
+      event.preventDefault();
+      if (demoCartOpen) closeDemoCart();
+      else { renderDemoCart(); openDemoCart(); }
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeDemoProductImage();
+        closeDemoProduct();
+        if (demoCartOpen) closeDemoCart();
+      }
+    });
+
+    let activeDemoProductCard = null;
+
+    function openDemoProduct(source) {
+      const card = source.matches?.(".product-card") ? source : source.closest(".product-card");
+      if (!card) return;
+      activeDemoProductCard = card;
+      let backdrop = document.getElementById("productDetailBackdrop");
+      if (!backdrop) {
+        backdrop = document.createElement("div");
+        backdrop.id = "productDetailBackdrop";
+        backdrop.className = "product-detail-backdrop";
+        backdrop.addEventListener("click", event => {
+          if (event.target === backdrop) closeDemoProduct();
+        });
+        document.body.appendChild(backdrop);
+      }
+
+      const title = card.querySelector("h3")?.textContent.trim() || "Demo product";
+      const category = card.querySelector(".product-type")?.textContent.trim() || "Everyday essentials";
+      const rating = card.querySelector(".product-rating")?.cloneNode(true);
+      const price = card.querySelector(".price")?.textContent.trim() || "";
+      const image = card.querySelector(".product-visual svg")?.cloneNode(true);
+      const addButton = card.querySelector(".demo-button");
+      const allCards = [...document.querySelectorAll(".product-card")];
+      const currentIndex = allCards.indexOf(card);
+      const sampleDetails = [
+        {desc:"A compact everyday stand designed to keep your phone upright on a desk or bedside table.",features:["Hands-free viewing for calls and videos","Compact foldable-style footprint","Non-slip support surface"],size:"12 × 8 × 3 cm",material:"ABS plastic and silicone",colors:"Blue, black, white",stock:"In stock (Demo)",delivery:"5–10 business days (Demo)",shipping:"From €3.90 (Demo)"},
+        {desc:"A versatile organizer for keeping small household essentials neatly arranged.",features:["Multi-purpose storage","Lightweight and easy to clean","Suitable for shelves and desks"],size:"28 × 18 × 12 cm",material:"Polypropylene (Demo)",colors:"White, grey, blue",stock:"In stock (Demo)",delivery:"5–10 business days (Demo)",shipping:"From €4.50 (Demo)"},
+        {desc:"A reusable bottle made for carrying drinks during commutes, trips and daily activities.",features:["Reusable everyday design","Easy-carry shape","Compact travel-friendly size"],size:"7 × 7 × 22 cm",material:"BPA-free plastic (Demo)",colors:"Blue, clear, pink",stock:"In stock (Demo)",delivery:"6–12 business days (Demo)",shipping:"From €3.90 (Demo)"},
+        {desc:"A lightweight mini backpack for carrying a few daily essentials.",features:["Main zip compartment","Adjustable shoulder straps","Small front storage pocket"],size:"24 × 12 × 32 cm",material:"Polyester (Demo)",colors:"Blue, black, beige",stock:"Limited stock (Demo)",delivery:"6–12 business days (Demo)",shipping:"From €5.90 (Demo)"},
+        {desc:"Wireless-style earbuds presented as a compact everyday audio accessory.",features:["Compact charging case","Portable in-ear design","Touch-style control surfaces (Demo)"],size:"6 × 5 × 3 cm case",material:"ABS plastic (Demo)",colors:"White, black",stock:"In stock (Demo)",delivery:"5–10 business days (Demo)",shipping:"From €3.90 (Demo)"},
+        {desc:"A modern desk lamp illustration for a simple home or workspace setup.",features:["Adjustable-look lamp arm","Compact desk footprint","Minimal modern appearance"],size:"15 × 15 × 38 cm",material:"Metal and ABS (Demo)",colors:"Blue, white, black",stock:"In stock (Demo)",delivery:"6–12 business days (Demo)",shipping:"From €5.90 (Demo)"},
+        {desc:"A small zip pouch for organizing travel accessories and everyday items.",features:["Zipped main compartment","Easy to pack","Useful for cables and small items"],size:"22 × 8 × 14 cm",material:"Polyester (Demo)",colors:"Blue, black, grey",stock:"In stock (Demo)",delivery:"5–10 business days (Demo)",shipping:"From €3.90 (Demo)"},
+        {desc:"A reusable water bottle for daily hydration at home, work or on the go.",features:["Reusable bottle format","Screw-top style lid","Easy-carry compact shape"],size:"7 × 7 × 23 cm",material:"BPA-free plastic (Demo)",colors:"Blue, clear, green",stock:"In stock (Demo)",delivery:"5–10 business days (Demo)",shipping:"From €3.90 (Demo)"}
+      ];
+      const details = sampleDetails[Math.max(0, currentIndex)] || sampleDetails[0];
+      backdrop.replaceChildren();
+
+      const panel = document.createElement("section");
+      panel.className = "product-detail-panel";
+      panel.setAttribute("role", "dialog");
+      panel.setAttribute("aria-modal", "true");
+      panel.setAttribute("aria-label", title + " product details");
+      const close = document.createElement("button");
+      close.className = "product-detail-close";
+      close.type = "button";
+      close.setAttribute("aria-label", "Close product page");
+      close.textContent = "×";
+      close.addEventListener("click", closeDemoProduct);
+
+      const content = document.createElement("div");
+      content.className = "product-detail-content";
+      const gallery = document.createElement("div");
+      gallery.className = "product-detail-gallery";
+      const visual = document.createElement("div");
+      visual.className = "product-detail-visual";
+      visual.setAttribute("role", "button");
+      visual.setAttribute("tabindex", "0");
+      visual.setAttribute("aria-label", "Tap to enlarge product image");
+      if (image) visual.appendChild(image);
+      const enlarge = () => openDemoProductImage(card);
+      visual.addEventListener("click", enlarge);
+      visual.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); enlarge(); } });
+      gallery.appendChild(visual);
+
+      const thumbnails = document.createElement("div");
+      thumbnails.className = "product-detail-thumbnails";
+      ["Front view", "Detail view", "Alternate view"].forEach((label, index) => {
+        const thumb = document.createElement("button");
+        thumb.type = "button";
+        thumb.className = "product-detail-thumb" + (index === 0 ? " is-active" : "");
+        thumb.setAttribute("aria-label", label + " (Demo)");
+        if (image) {
+          const clone = image.cloneNode(true);
+          clone.removeAttribute("class");
+          if (index === 1) clone.style.filter = "brightness(1.08) saturate(.8)";
+          if (index === 2) clone.style.filter = "contrast(1.08) hue-rotate(12deg)";
+          thumb.appendChild(clone);
+        }
+        thumb.addEventListener("click", () => {
+          thumbnails.querySelectorAll(".product-detail-thumb").forEach(item => item.classList.remove("is-active"));
+          thumb.classList.add("is-active");
+          const mainSvg = visual.querySelector("svg");
+          if (mainSvg) mainSvg.style.filter = index === 1 ? "brightness(1.08) saturate(.8)" : index === 2 ? "contrast(1.08) hue-rotate(12deg)" : "none";
+        });
+        thumbnails.appendChild(thumb);
+      });
+      gallery.appendChild(thumbnails);
+
+      const info = document.createElement("div");
+      info.className = "product-detail-info";
+      const type = document.createElement("span");
+      type.className = "product-type";
+      type.textContent = category;
+      const heading = document.createElement("h2");
+      heading.textContent = title;
+      const demo = document.createElement("span");
+      demo.className = "detail-demo";
+      demo.textContent = "DEMO INFORMATION ONLY";
+      const priceElement = document.createElement("span");
+      priceElement.className = "price";
+      priceElement.textContent = price;
+      const description = document.createElement("p");
+      description.className = "product-detail-description";
+      description.textContent = details.desc + " All specifications and availability are sample data (Demo).";
+      const specs = document.createElement("div");
+      specs.className = "detail-specs";
+      [["Size",details.size],["Material",details.material],["Available colors",details.colors],["Stock",details.stock],["Delivery time",details.delivery],["Shipping cost",details.shipping]].forEach(([label,value]) => {
+        const cell = document.createElement("div");
+        const strong = document.createElement("strong"); strong.textContent = label;
+        const span = document.createElement("span"); span.textContent = value;
+        cell.append(strong,span); specs.appendChild(cell);
+      });
+      const featureTitle = document.createElement("strong");
+      featureTitle.textContent = "Key features (Demo)";
+      const features = document.createElement("ul");
+      features.className = "detail-features";
+      details.features.forEach(feature => { const li=document.createElement("li"); li.textContent=feature; features.appendChild(li); });
+      const quantityLabel = document.createElement("label");
+      quantityLabel.className = "detail-quantity";
+      quantityLabel.textContent = "Quantity";
+      const quantity = document.createElement("input");
+      quantity.type = "number"; quantity.min = "1"; quantity.max = "99"; quantity.value = "1"; quantity.inputMode = "numeric";
+      quantity.setAttribute("aria-label", "Product quantity");
+      quantityLabel.appendChild(quantity);
+      const actions = document.createElement("div");
+      actions.className = "detail-actions";
+      const add = document.createElement("button");
+      add.className = "demo-button"; add.type = "button"; add.textContent = "Add to cart";
+      add.addEventListener("click", () => {
+        const count = Math.max(1, Math.min(99, Number.parseInt(quantity.value,10) || 1));
+        closeDemoProduct();
+        if (addButton) addDemoCart(addButton, count);
+      });
+      const back = document.createElement("button");
+      back.className = "detail-back"; back.type = "button"; back.textContent = "Back";
+      back.addEventListener("click", closeDemoProduct);
+      actions.append(add,back);
+      const policies = document.createElement("div");
+      policies.className = "detail-policies";
+      policies.textContent = "Returns: 30-day return window (Demo). Delivery estimates, shipping charges, stock and return terms are examples only and are not actual offers.";
+      info.append(type,heading);
+      if (rating) info.appendChild(rating);
+      info.append(demo,priceElement,description,featureTitle,features,specs,quantityLabel,actions,policies);
+      content.append(gallery,info);
+
+      const similar = document.createElement("section");
+      similar.className = "similar-products";
+      const similarHeading = document.createElement("h3"); similarHeading.textContent = "Similar products (Demo)";
+      const similarList = document.createElement("div"); similarList.className = "similar-list";
+      allCards.filter((item,index) => item !== card && (item.querySelector(".product-type")?.textContent.trim() === category || Math.abs(index-currentIndex) <= 2)).slice(0,3).forEach(item => {
+        const link = document.createElement("button"); link.type="button"; link.className="similar-item";
+        link.textContent = item.querySelector("h3")?.textContent.trim() || "Demo product";
+        link.addEventListener("click", () => openDemoProduct(item));
+        similarList.appendChild(link);
+      });
+      similar.append(similarHeading,similarList);
+      panel.append(close,content,similar);
+      backdrop.appendChild(panel);
+      requestAnimationFrame(() => backdrop.classList.add("is-open"));
+      document.body.style.overflow = "hidden";
+    }
+
+    // Bind directly to each product image area and name. This avoids missed
+    // delegated taps on some mobile browsers and ensures all eight cards work.
+    const productsGrid = document.querySelector(".products");
+    if (productsGrid) {
+      productsGrid.querySelectorAll(".product-card").forEach(card => {
+        const imageArea = card.querySelector(".product-visual");
+        const productName = card.querySelector(".product-info h3");
+        [imageArea, productName].filter(Boolean).forEach(trigger => {
+          trigger.style.cursor = "pointer";
+          trigger.addEventListener("click", event => {
+            event.preventDefault();
+            event.stopPropagation();
+            openDemoProduct(card);
+          });
+          trigger.addEventListener("keydown", event => {
+            if (event.key !== "Enter" && event.key !== " ") return;
+            event.preventDefault();
+            event.stopPropagation();
+            openDemoProduct(card);
+          });
+        });
+      });
+    }
+
+    function closeDemoProduct() {
+      const backdrop = document.getElementById("productDetailBackdrop");
+      backdrop?.classList.remove("is-open");
+      if (!demoCartOpen) document.body.style.overflow = "";
+      activeDemoProductCard = null;
+    }
+
+    function openDemoProductImage(card) {
+      const original = card?.querySelector(".product-visual svg");
+      if (!original) return;
+      let backdrop = document.getElementById("productImageBackdrop");
+      if (!backdrop) {
+        backdrop = document.createElement("div");
+        backdrop.id = "productImageBackdrop";
+        backdrop.className = "product-image-backdrop";
+        backdrop.addEventListener("click", event => {
+          if (event.target === backdrop) closeDemoProductImage();
+        });
+        document.body.appendChild(backdrop);
+      }
+      backdrop.replaceChildren();
+      const view = document.createElement("div");
+      view.className = "product-image-view";
+      const image = original.cloneNode(true);
+      image.removeAttribute("class");
+      view.appendChild(image);
+      const close = document.createElement("button");
+      close.className = "product-image-close";
+      close.type = "button";
+      close.setAttribute("aria-label", "Close enlarged image");
+      close.textContent = "×";
+      close.addEventListener("click", closeDemoProductImage);
+      const caption = document.createElement("p");
+      caption.className = "product-image-caption";
+      caption.textContent = `${card.querySelector("h3").textContent.trim()} · ${card.querySelector(".price").textContent.trim()}`;
+      view.append(caption, close);
+      backdrop.appendChild(view);
+      requestAnimationFrame(() => backdrop.classList.add("is-open"));
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDemoProductImage() {
+      document.getElementById("productImageBackdrop")?.classList.remove("is-open");
+      if (!demoCartOpen && !activeDemoProductCard) document.body.style.overflow = "";
+    }
+
+    function demoNotice() {
+      alert("This is a demo item. Shopping features are not active yet.");
+    }
+    function demoSearch() {
+      const term = document.getElementById("searchInput").value.trim();
+      alert(term ? "Search is a demo feature. No products are connected yet." : "Enter a product name to try the demo search.");
+    }
+    function demoAccountNotice(event) {
+      event.preventDefault();
+      alert("Account access is a demo feature and is not connected yet.");
+    }
+    function demoFooterLink(event, section) {
+      event.preventDefault();
+      alert(section + " information is not available on this demo page yet.");
+    }
+  </script>
+</body>
+</html>

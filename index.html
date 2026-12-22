@@ -616,6 +616,16 @@
       .category-image { height: 125px; }
       .product-visual { min-height: 165px; }
     }
+    /* Keep the category bar aligned with mobile on touch iPads in both orientations. */
+    @media (min-width: 761px) and (max-width: 1366px) and (hover: none) and (pointer: coarse) {
+      .category-nav-inner {
+        max-width: none;
+        margin: 0;
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+
     @media (max-width: 760px) {
       .announcement { font-size: 10px; }
       .header-main {

@@ -556,7 +556,7 @@
       background: var(--soft);
       cursor: zoom-in;
     }
-    .product-detail-visual svg { display: block; width: 100%; height: 280px; }
+    .product-detail-visual svg, .product-detail-visual img { display: block; width: 100%; height: 280px; object-fit: contain; }
     .product-detail-info h2 { margin: 9px 0; font-size: 25px; letter-spacing: -.04em; }
     .product-detail-info .price { display: inline-block; margin: 12px 0; font-size: 19px; }
     .product-detail-description { color: var(--muted); font-size: 13px; line-height: 1.65; }
@@ -566,7 +566,7 @@
     .product-detail-thumbnails { display: flex; gap: 9px; margin-top: 10px; }
     .product-detail-thumb { width: 66px; height: 58px; display: grid; place-items: center; padding: 3px; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); cursor: pointer; }
     .product-detail-thumb.is-active { border: 2px solid var(--blue); }
-    .product-detail-thumb svg { width: 100%; height: 100%; }
+    .product-detail-thumb svg, .product-detail-thumb img { width: 100%; height: 100%; object-fit: contain; }
     .product-detail-info { min-width: 0; }
     .product-detail-info h2 { padding-right: 36px; }
     .detail-demo { display: inline-block; margin: 8px 0; padding: 3px 7px; border-radius: 4px; background: #fff7df; color: #805b00; font-size: 10px; font-weight: 850; letter-spacing: .04em; }
@@ -595,13 +595,13 @@
       background: white;
       cursor: default;
     }
-    .product-image-view svg { display: block; width: min(82vw, 900px); height: min(65vh, 600px); }
+    .product-image-view svg, .product-image-view img { display: block; width: min(82vw, 900px); height: min(65vh, 600px); object-fit: contain; }
     .product-image-view { position: relative; padding-top: 60px; }
     .product-image-caption { margin: 10px 0 0; font-size: 16px; font-weight: 750; text-align: center; }
     @media (max-width: 600px) {
       .product-detail-content { grid-template-columns: 1fr; gap: 16px; }
       .product-detail-visual { min-height: 210px; }
-      .product-detail-visual svg { height: 210px; }
+      .product-detail-visual svg, .product-detail-visual img { height: 210px; }
       .product-detail-panel { padding: 16px; max-height: 94vh; }
       .detail-specs { grid-template-columns: 1fr 1fr; gap: 8px; }
       .product-detail-thumb { width: 58px; height: 52px; }
@@ -818,120 +818,7 @@
         </div>
         <p>Sample items for preview only</p>
       </div>
-      <div class="products">
-        <article class="product-card">
-          <div class="product-visual" role="button" tabindex="0"><span class="demo-tag">DEMO ITEM</span>
-            <svg class="product-photo" width="320" height="190" viewBox="0 0 320 190" role="img" aria-label="Wireless phone stand illustration" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><ellipse cx="160" cy="166" rx="82" ry="8" fill="#dbeafe"/><rect x="104" y="30" width="112" height="130" rx="17" fill="#dbeafe"/><path d="M145 48h30a7 7 0 0 1 7 7v63h-44V55a7 7 0 0 1 7-7z" fill="#1f2937"/><rect x="149" y="55" width="22" height="48" rx="3" fill="#93c5fd"/><path d="M160 118v18m-28 0h56l13 10h-82z" fill="#2563eb"/><circle cx="160" cy="109" r="3" fill="#bfdbfe"/></svg>
-          </div>
-          <div class="product-info"><span class="product-type">Technology</span><h3 role="button" tabindex="0">Wireless Phone Stand</h3><div class="product-rating" aria-label="Demo rating 4.7 out of 5, 128 demo reviews">
-              <div class="product-rating-main">
-                <span class="product-rating-stars" aria-hidden="true">★★★★★</span>
-                <span class="product-rating-score">4.7/5</span>
-                <span>(128)</span>
-                <span class="product-rating-demo">Demo</span>
-              </div>
-              <div class="product-bought">1K+ bought <span class="product-rating-demo">Demo data</span></div>
-            </div><div class="product-bottom"><span class="price">€19.90</span><button class="demo-button" onclick="addDemoCart(this)">Add to cart</button></div></div>
-        </article>
-        <article class="product-card">
-          <div class="product-visual" role="button" tabindex="0"><span class="demo-tag">DEMO ITEM</span>
-            <svg class="product-photo" width="320" height="190" viewBox="0 0 320 190" role="img" aria-label="Compact storage organizer illustration" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><ellipse cx="160" cy="166" rx="82" ry="8" fill="#dbeafe"/><rect x="70" y="49" width="180" height="105" rx="13" fill="#cbd5e1"/><rect x="82" y="61" width="74" height="82" rx="8" fill="#eff6ff"/><rect x="164" y="61" width="74" height="82" rx="8" fill="#eff6ff"/><path d="M82 88h74M164 88h74" stroke="#93c5fd" stroke-width="5"/><path d="M96 49v-9h130v9" fill="none" stroke="#64748b" stroke-width="6" stroke-linecap="round"/></svg>
-          </div>
-          <div class="product-info"><span class="product-type">Home & Living</span><h3 role="button" tabindex="0">Compact Storage Organizer</h3><div class="product-rating" aria-label="Demo rating 4.6 out of 5, 94 demo reviews">
-              <div class="product-rating-main">
-                <span class="product-rating-stars" aria-hidden="true">★★★★★</span>
-                <span class="product-rating-score">4.6/5</span>
-                <span>(94)</span>
-                <span class="product-rating-demo">Demo</span>
-              </div>
-              <div class="product-bought">800+ bought <span class="product-rating-demo">Demo data</span></div>
-            </div><div class="product-bottom"><span class="price">€24.90</span><button class="demo-button" onclick="addDemoCart(this)">Add to cart</button></div></div>
-        </article>
-        <article class="product-card">
-          <div class="product-visual" role="button" tabindex="0"><span class="demo-tag">DEMO ITEM</span>
-            <svg class="product-photo" width="320" height="190" viewBox="0 0 320 190" role="img" aria-label="Reusable travel bottle illustration" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><ellipse cx="160" cy="166" rx="82" ry="8" fill="#dbeafe"/><path d="M137 43h46v17h12v91a14 14 0 0 1-14 14h-42a14 14 0 0 1-14-14V60h12z" fill="#60a5fa"/><rect x="139" y="28" width="42" height="17" rx="5" fill="#1e3a8a"/><path d="M128 91h68" stroke="#dbeafe" stroke-width="6"/><path d="M147 112q13-12 26 0" fill="none" stroke="#dbeafe" stroke-width="5" stroke-linecap="round"/></svg>
-          </div>
-          <div class="product-info"><span class="product-type">Travel</span><h3 role="button" tabindex="0">Reusable Travel Bottle</h3><div class="product-rating" aria-label="Demo rating 4.8 out of 5, 216 demo reviews">
-              <div class="product-rating-main">
-                <span class="product-rating-stars" aria-hidden="true">★★★★★</span>
-                <span class="product-rating-score">4.8/5</span>
-                <span>(216)</span>
-                <span class="product-rating-demo">Demo</span>
-              </div>
-              <div class="product-bought">2K+ bought <span class="product-rating-demo">Demo data</span></div>
-            </div><div class="product-bottom"><span class="price">€14.90</span><button class="demo-button" onclick="addDemoCart(this)">Add to cart</button></div></div>
-        </article>
-        <article class="product-card">
-          <div class="product-visual" role="button" tabindex="0"><span class="demo-tag">DEMO ITEM</span>
-            <svg class="product-photo" width="320" height="190" viewBox="0 0 320 190" role="img" aria-label="Everyday mini backpack illustration" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><ellipse cx="160" cy="166" rx="82" ry="8" fill="#dbeafe"/><path d="M118 66a42 42 0 0 1 84 0v12h17a12 12 0 0 1 12 12v54a15 15 0 0 1-15 15h-112a15 15 0 0 1-15-15V90a12 12 0 0 1 12-12h17z" fill="#2563eb"/><path d="M137 66a23 23 0 0 1 46 0" fill="none" stroke="#1e3a8a" stroke-width="9"/><rect x="121" y="103" width="78" height="42" rx="9" fill="#93c5fd"/><path d="M160 104v41" stroke="#2563eb" stroke-width="4"/><path d="M107 88v45m106-45v45" stroke="#1e40af" stroke-width="7" stroke-linecap="round"/></svg>
-          </div>
-          <div class="product-info"><span class="product-type">Accessories</span><h3 role="button" tabindex="0">Everyday Mini Backpack</h3><div class="product-rating" aria-label="Demo rating 4.7 out of 5, 76 demo reviews">
-              <div class="product-rating-main">
-                <span class="product-rating-stars" aria-hidden="true">★★★★★</span>
-                <span class="product-rating-score">4.7/5</span>
-                <span>(76)</span>
-                <span class="product-rating-demo">Demo</span>
-              </div>
-              <div class="product-bought">500+ bought <span class="product-rating-demo">Demo data</span></div>
-            </div><div class="product-bottom"><span class="price">€29.90</span><button class="demo-button" onclick="addDemoCart(this)">Add to cart</button></div></div>
-        </article>
-        <article class="product-card">
-          <div class="product-visual" role="button" tabindex="0"><span class="demo-tag">DEMO ITEM</span>
-            <svg class="product-photo" width="320" height="190" viewBox="0 0 320 190" role="img" aria-label="Wireless earbuds illustration" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><ellipse cx="160" cy="166" rx="82" ry="8" fill="#dbeafe"/><rect x="78" y="111" width="164" height="51" rx="24" fill="#dbeafe" stroke="#93c5fd" stroke-width="4"/><path d="M111 45c0-15 12-27 27-27s27 12 27 27v25c0 11-8 19-18 19s-18-8-18-19V55" fill="#ffffff" stroke="#64748b" stroke-width="7" stroke-linecap="round"/><path d="M209 45c0-15-12-27-27-27s-27 12-27 27v25c0 11 8 19 18 19s18-8 18-19V55" fill="#ffffff" stroke="#64748b" stroke-width="7" stroke-linecap="round"/><path d="M126 130h68" stroke="#93c5fd" stroke-width="5" stroke-linecap="round"/></svg>
-          </div>
-          <div class="product-info"><span class="product-type">Technology</span><h3 role="button" tabindex="0">Wireless Earbuds</h3><div class="product-rating" aria-label="Demo rating 4.8 out of 5, 183 demo reviews">
-              <div class="product-rating-main">
-                <span class="product-rating-stars" aria-hidden="true">★★★★★</span>
-                <span class="product-rating-score">4.8/5</span>
-                <span>(183)</span>
-                <span class="product-rating-demo">Demo</span>
-              </div>
-              <div class="product-bought">1K+ bought <span class="product-rating-demo">Demo data</span></div>
-            </div><div class="product-bottom"><span class="price">€34.90</span><button class="demo-button" onclick="addDemoCart(this)">Add to cart</button></div></div>
-        </article>
-        <article class="product-card">
-          <div class="product-visual" role="button" tabindex="0"><span class="demo-tag">DEMO ITEM</span>
-            <svg class="product-photo" width="320" height="190" viewBox="0 0 320 190" role="img" aria-label="Modern desk lamp illustration" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><ellipse cx="160" cy="166" rx="82" ry="8" fill="#dbeafe"/><path d="M95 147h130" stroke="#64748b" stroke-width="10" stroke-linecap="round"/><path d="M160 143l-5-54 42-38" fill="none" stroke="#2563eb" stroke-width="12" stroke-linecap="round"/><path d="M178 37l52 20-18 34-52-20z" fill="#60a5fa"/><path d="M188 91l-18 48" stroke="#1e40af" stroke-width="6"/><circle cx="155" cy="88" r="9" fill="#1e3a8a"/><path d="M207 96l-9 24m21-18-3 27" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg>
-          </div>
-          <div class="product-info"><span class="product-type">Home & Living</span><h3 role="button" tabindex="0">Modern Desk Lamp</h3><div class="product-rating" aria-label="Demo rating 4.6 out of 5, 61 demo reviews">
-              <div class="product-rating-main">
-                <span class="product-rating-stars" aria-hidden="true">★★★★★</span>
-                <span class="product-rating-score">4.6/5</span>
-                <span>(61)</span>
-                <span class="product-rating-demo">Demo</span>
-              </div>
-              <div class="product-bought">400+ bought <span class="product-rating-demo">Demo data</span></div>
-            </div><div class="product-bottom"><span class="price">€27.90</span><button class="demo-button" onclick="addDemoCart(this)">Add to cart</button></div></div>
-        </article>
-        <article class="product-card">
-          <div class="product-visual" role="button" tabindex="0"><span class="demo-tag">DEMO ITEM</span>
-            <svg class="product-photo" width="320" height="190" viewBox="0 0 320 190" role="img" aria-label="Travel essentials pouch illustration" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><ellipse cx="160" cy="166" rx="82" ry="8" fill="#dbeafe"/><path d="M83 69q0-12 13-12h128q13 0 13 12v77q0 13-13 13H96q-13 0-13-13z" fill="#2563eb"/><path d="M84 82h152" stroke="#1e3a8a" stroke-width="7"/><path d="M111 57v-9h98v9" fill="none" stroke="#64748b" stroke-width="5"/><path d="M160 82v77" stroke="#93c5fd" stroke-width="4"/><circle cx="160" cy="83" r="6" fill="#dbeafe"/></svg>
-          </div>
-          <div class="product-info"><span class="product-type">Travel</span><h3 role="button" tabindex="0">Travel Essentials Pouch</h3><div class="product-rating" aria-label="Demo rating 4.9 out of 5, 142 demo reviews">
-              <div class="product-rating-main">
-                <span class="product-rating-stars" aria-hidden="true">★★★★★</span>
-                <span class="product-rating-score">4.9/5</span>
-                <span>(142)</span>
-                <span class="product-rating-demo">Demo</span>
-              </div>
-              <div class="product-bought">900+ bought <span class="product-rating-demo">Demo data</span></div>
-            </div><div class="product-bottom"><span class="price">€12.90</span><button class="demo-button" onclick="addDemoCart(this)">Add to cart</button></div></div>
-        </article>
-        <article class="product-card">
-          <div class="product-visual" role="button" tabindex="0"><span class="demo-tag">DEMO ITEM</span>
-            <svg class="product-photo" width="320" height="190" viewBox="0 0 320 190" role="img" aria-label="Everyday water bottle illustration" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><ellipse cx="160" cy="166" rx="82" ry="8" fill="#dbeafe"/><path d="M139 46h42v16h11v91a13 13 0 0 1-13 13h-38a13 13 0 0 1-13-13V62h11z" fill="#93c5fd" stroke="#2563eb" stroke-width="4"/><rect x="141" y="29" width="38" height="19" rx="5" fill="#1e3a8a"/><path d="M130 94h60" stroke="#ffffff" stroke-width="6"/><path d="M150 117q10-10 20 0" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/></svg>
-          </div>
-          <div class="product-info"><span class="product-type">Daily Essentials</span><h3 role="button" tabindex="0">Everyday Water Bottle</h3><div class="product-rating" aria-label="Demo rating 4.7 out of 5, 109 demo reviews">
-              <div class="product-rating-main">
-                <span class="product-rating-stars" aria-hidden="true">★★★★★</span>
-                <span class="product-rating-score">4.7/5</span>
-                <span>(109)</span>
-                <span class="product-rating-demo">Demo</span>
-              </div>
-              <div class="product-bought">700+ bought <span class="product-rating-demo">Demo data</span></div>
-            </div><div class="product-bottom"><span class="price">€16.90</span><button class="demo-button" onclick="addDemoCart(this)">Add to cart</button></div></div>
-        </article>
-      </div>
+      <div class="products" aria-live="polite"></div>
       <div class="note">This is a visual demo. Product names, images and prices are examples only. The cart works as a local demo and does not place orders or accept payments. Search is not connected to a store system.</div>
     </section>
   </main>
@@ -951,7 +838,35 @@
     <p class="footer-shipping" id="shipping">Shipping information (demo only): Shipping costs, delivery times and any applicable import duties or taxes depend on the destination country. No actual shipping estimates or charges are available on this demo page. Currency conversion uses fixed demo exchange rates (Demo).</p>
   </footer>
 
+  <script src="./products.js"></script>
   <script>
+    // Render the catalog exclusively from products.js.
+    const KAVORIX_PRODUCTS = window.KAVORIX_PRODUCTS || [];
+    const productsGridElement = document.querySelector(".products");
+    const escapeProductText = value => String(value).replace(/[&<>"']/g, char => ({
+      "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    })[char]);
+    function renderProductCatalog() {
+      if (!productsGridElement) return;
+      productsGridElement.innerHTML = KAVORIX_PRODUCTS.map(product => `
+        <article class="product-card" data-product-id="${escapeProductText(product.id)}">
+          <div class="product-visual" role="button" tabindex="0" aria-label="View ${escapeProductText(product.name)}">
+            <span class="demo-tag">DEMO ITEM</span>
+            <img class="product-photo" src="${escapeProductText(product.image)}" alt="${escapeProductText(product.name)}" loading="lazy">
+          </div>
+          <div class="product-info">
+            <span class="product-type">${escapeProductText(product.category)}</span>
+            <h3 role="button" tabindex="0">${escapeProductText(product.name)}</h3>
+            <p class="product-rating product-data-description">${escapeProductText(product.description)}</p>
+            <div class="product-bottom">
+              <span class="price" data-eur-price="${Number(product.price).toFixed(2)}">€${Number(product.price).toFixed(2)}</span>
+              <button class="demo-button" type="button" onclick="addDemoCart(this)">Add to cart</button>
+            </div>
+          </div>
+        </article>`).join("");
+    }
+    renderProductCatalog();
+
     // Region and currency are inferred from the visitor’s browser locale.
     // These fixed rates are illustrative only and are not live exchange rates.
     const DEMO_EUR_RATES = {
@@ -1206,25 +1121,26 @@
         document.body.appendChild(backdrop);
       }
 
-      const title = card.querySelector("h3")?.textContent.trim() || "Demo product";
-      const category = card.querySelector(".product-type")?.textContent.trim() || "Everyday essentials";
+      const product = KAVORIX_PRODUCTS.find(item => item.id === card.dataset.productId);
+      if (!product) return;
+      const title = product.name;
+      const category = product.category;
       const rating = card.querySelector(".product-rating")?.cloneNode(true);
       const price = card.querySelector(".price")?.textContent.trim() || "";
-      const image = card.querySelector(".product-visual svg")?.cloneNode(true);
+      const image = card.querySelector(".product-photo")?.cloneNode(true);
       const addButton = card.querySelector(".demo-button");
       const allCards = [...document.querySelectorAll(".product-card")];
       const currentIndex = allCards.indexOf(card);
-      const sampleDetails = [
-        {desc:"A compact everyday stand designed to keep your phone upright on a desk or bedside table.",features:["Hands-free viewing for calls and videos","Compact foldable-style footprint","Non-slip support surface"],size:"12 × 8 × 3 cm",material:"ABS plastic and silicone",colors:"Blue, black, white",stock:"In stock (Demo)",delivery:"5–10 business days (Demo)",shipping:"From €3.90 (Demo)"},
-        {desc:"A versatile organizer for keeping small household essentials neatly arranged.",features:["Multi-purpose storage","Lightweight and easy to clean","Suitable for shelves and desks"],size:"28 × 18 × 12 cm",material:"Polypropylene (Demo)",colors:"White, grey, blue",stock:"In stock (Demo)",delivery:"5–10 business days (Demo)",shipping:"From €4.50 (Demo)"},
-        {desc:"A reusable bottle made for carrying drinks during commutes, trips and daily activities.",features:["Reusable everyday design","Easy-carry shape","Compact travel-friendly size"],size:"7 × 7 × 22 cm",material:"BPA-free plastic (Demo)",colors:"Blue, clear, pink",stock:"In stock (Demo)",delivery:"6–12 business days (Demo)",shipping:"From €3.90 (Demo)"},
-        {desc:"A lightweight mini backpack for carrying a few daily essentials.",features:["Main zip compartment","Adjustable shoulder straps","Small front storage pocket"],size:"24 × 12 × 32 cm",material:"Polyester (Demo)",colors:"Blue, black, beige",stock:"Limited stock (Demo)",delivery:"6–12 business days (Demo)",shipping:"From €5.90 (Demo)"},
-        {desc:"Wireless-style earbuds presented as a compact everyday audio accessory.",features:["Compact charging case","Portable in-ear design","Touch-style control surfaces (Demo)"],size:"6 × 5 × 3 cm case",material:"ABS plastic (Demo)",colors:"White, black",stock:"In stock (Demo)",delivery:"5–10 business days (Demo)",shipping:"From €3.90 (Demo)"},
-        {desc:"A modern desk lamp illustration for a simple home or workspace setup.",features:["Adjustable-look lamp arm","Compact desk footprint","Minimal modern appearance"],size:"15 × 15 × 38 cm",material:"Metal and ABS (Demo)",colors:"Blue, white, black",stock:"In stock (Demo)",delivery:"6–12 business days (Demo)",shipping:"From €5.90 (Demo)"},
-        {desc:"A small zip pouch for organizing travel accessories and everyday items.",features:["Zipped main compartment","Easy to pack","Useful for cables and small items"],size:"22 × 8 × 14 cm",material:"Polyester (Demo)",colors:"Blue, black, grey",stock:"In stock (Demo)",delivery:"5–10 business days (Demo)",shipping:"From €3.90 (Demo)"},
-        {desc:"A reusable water bottle for daily hydration at home, work or on the go.",features:["Reusable bottle format","Screw-top style lid","Easy-carry compact shape"],size:"7 × 7 × 23 cm",material:"BPA-free plastic (Demo)",colors:"Blue, clear, green",stock:"In stock (Demo)",delivery:"5–10 business days (Demo)",shipping:"From €3.90 (Demo)"}
-      ];
-      const details = sampleDetails[Math.max(0, currentIndex)] || sampleDetails[0];
+      const details = {
+        desc: product.description,
+        features: [product.description, "Sample product information only"],
+        size: "Demo sample",
+        material: "See supplier specifications",
+        colors: "See product options",
+        stock: "Demo availability",
+        delivery: "Not yet connected",
+        shipping: "Calculated when supplier is connected"
+      };
       backdrop.replaceChildren();
 
       const panel = document.createElement("section");
@@ -1384,7 +1300,7 @@
     }
 
     function openDemoProductImage(card) {
-      const original = card?.querySelector(".product-visual svg");
+      const original = card?.querySelector(".product-visual img.product-photo");
       if (!original) return;
       let backdrop = document.getElementById("productImageBackdrop");
       if (!backdrop) {
@@ -1401,6 +1317,9 @@
       view.className = "product-image-view";
       const image = original.cloneNode(true);
       image.removeAttribute("class");
+      image.style.maxWidth = "min(82vw, 900px)";
+      image.style.maxHeight = "65vh";
+      image.style.objectFit = "contain";
       view.appendChild(image);
       const close = document.createElement("button");
       close.className = "product-image-close";

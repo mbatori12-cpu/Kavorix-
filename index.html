@@ -694,12 +694,12 @@
     </div>
     <nav class="category-nav" aria-label="Product categories">
       <div class="category-nav-inner">
-        <a href="#products">All Products</a>
-        <a href="#categories">Technology</a>
-        <a href="#categories">Home & Living</a>
-        <a href="#categories">Travel</a>
-        <a href="#categories">Accessories</a>
-        <a href="#categories">Daily Essentials</a>
+        <a href="#products" data-filter-category="all">All Products</a>
+        <a href="#products" data-filter-category="Technology">Technology</a>
+        <a href="#products" data-filter-category="Home & Living">Home & Living</a>
+        <a href="#products" data-filter-category="Travel">Travel</a>
+        <a href="#products" data-filter-category="Accessories">Accessories</a>
+        <a href="#products" data-filter-category="Daily Essentials">Daily Essentials</a>
       </div>
     </nav>
   </header>
@@ -754,7 +754,7 @@
         <p>Explore our demo collections</p>
       </div>
       <div class="category-grid">
-        <a class="category-card" href="#products">
+        <a class="category-card" href="#products" data-filter-category="Technology">
           <div class="category-image">
             <svg viewBox="0 0 240 145" role="img" aria-label="Technology category illustration">
               <rect width="240" height="145" fill="#eff6ff"/>
@@ -767,7 +767,7 @@
           </div>
           <div class="category-label"><span>Technology</span><span>›</span></div>
         </a>
-        <a class="category-card" href="#products">
+        <a class="category-card" href="#products" data-filter-category="Home & Living">
           <div class="category-image">
             <svg viewBox="0 0 240 145" role="img" aria-label="Home and living category illustration">
               <rect width="240" height="145" fill="#f5f7fb"/>
@@ -780,7 +780,7 @@
           </div>
           <div class="category-label"><span>Home & Living</span><span>›</span></div>
         </a>
-        <a class="category-card" href="#products">
+        <a class="category-card" href="#products" data-filter-category="Travel">
           <div class="category-image">
             <svg viewBox="0 0 240 145" role="img" aria-label="Travel category illustration">
               <rect width="240" height="145" fill="#eff6ff"/>
@@ -794,7 +794,7 @@
           </div>
           <div class="category-label"><span>Travel</span><span>›</span></div>
         </a>
-        <a class="category-card" href="#products">
+        <a class="category-card" href="#products" data-filter-category="Accessories">
           <div class="category-image">
             <svg viewBox="0 0 240 145" role="img" aria-label="Accessories category illustration">
               <rect width="240" height="145" fill="#f5f7fb"/>
@@ -1425,9 +1425,34 @@
     function demoNotice() {
       alert("This is a demo item. Shopping features are not active yet.");
     }
+    let activeProductCategory = "all";
+
+    function applyDemoProductFilters() {
+      const input = document.getElementById("searchInput");
+      const term = (input?.value || "").trim().toLocaleLowerCase();
+      document.querySelectorAll(".product-card").forEach(card => {
+        const name = card.querySelector("h3")?.textContent.trim().toLocaleLowerCase() || "";
+        const category = card.querySelector(".product-type")?.textContent.trim() || "";
+        const matchesCategory = activeProductCategory === "all" || category === activeProductCategory;
+        const matchesSearch = !term || name.includes(term) || category.toLocaleLowerCase().includes(term);
+        card.style.display = matchesCategory && matchesSearch ? "" : "none";
+      });
+    }
+
+    document.querySelectorAll("[data-filter-category]").forEach(link => {
+      link.addEventListener("click", event => {
+        event.preventDefault();
+        activeProductCategory = link.dataset.filterCategory || "all";
+        applyDemoProductFilters();
+        document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    document.getElementById("searchInput")?.addEventListener("input", applyDemoProductFilters);
+
     function demoSearch() {
-      const term = document.getElementById("searchInput").value.trim();
-      alert(term ? "Search is a demo feature. No products are connected yet." : "Enter a product name to try the demo search.");
+      applyDemoProductFilters();
+      document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
     function demoAccountNotice(event) {
       event.preventDefault();

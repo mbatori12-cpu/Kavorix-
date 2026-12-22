@@ -105,8 +105,8 @@
       white-space: nowrap;
     }
     .category-nav {
-      border-top: 1px solid #f1f2f4;
-      background: white;
+      border-top: 1px solid #37475a;
+      background: #232f3e;
     }
     .category-nav-inner {
       max-width: 1280px;
@@ -122,7 +122,7 @@
     .category-nav-inner::-webkit-scrollbar { display: none; }
     .category-nav a {
       flex: 0 0 auto;
-      color: #4b5563;
+      color: #fff;
       font-size: 12px;
       font-weight: 650;
     }
@@ -690,6 +690,9 @@
     .all-drawer-trigger {
       flex: 0 0 auto;
       min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       padding: 0 14px;
       border: 0;
       border-radius: 6px;
@@ -804,7 +807,7 @@
     </div>
     <nav class="category-nav" aria-label="Product categories">
       <div class="category-nav-inner">
-        <button class="all-drawer-trigger" type="button" aria-controls="categoryDrawer" aria-expanded="false">All</button>
+        <button class="all-drawer-trigger" type="button" aria-controls="categoryDrawer" aria-expanded="false"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>All</span></button>
         <a href="#products" data-filter-category="Technology">Technology</a>
         <a href="#products" data-filter-category="Home & Living">Home & Living</a>
         <a href="#products" data-filter-category="Travel">Travel</a>
@@ -823,7 +826,7 @@
       </div>
       <div class="category-drawer-body">
         <nav class="category-drawer-list" aria-label="All product categories">
-          <a href="#products" data-filter-category="all">All products</a>
+          <a href="#products" data-filter-category="all">All</a>
           <a href="#products" data-filter-category="Technology">Technology</a>
           <a href="#products" data-filter-category="Home & Living">Home & Living</a>
           <a href="#products" data-filter-category="Travel">Travel</a>

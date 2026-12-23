@@ -294,6 +294,40 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 18px;
     }
+    .product-sort {
+      display: flex;
+      justify-content: flex-end;
+      margin: 0 0 16px;
+    }
+    .product-sort select {
+      min-height: 40px;
+      max-width: 100%;
+      padding: 8px 34px 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 12px;
+    }
+    .stock-label {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 6px;
+      padding: 3px 7px;
+      border-radius: 4px;
+      background: #ecfdf3;
+      color: #167443;
+      font-size: 10px;
+      font-weight: 750;
+    }
+    .cart-item-count-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
     .product-card {
       overflow: hidden;
       border: 1px solid var(--line);
@@ -362,11 +396,21 @@
       gap: 5px;
     }
     .product-rating-stars {
+      display: block;
+      flex: 0 0 92px;
+      width: 92px;
+      min-width: 92px;
+      height: 16px;
+      min-height: 16px;
+      overflow: visible;
+      visibility: visible;
+      opacity: 1;
       color: #e5a000;
       font-size: 15px;
       letter-spacing: 1px;
       line-height: 1;
       white-space: nowrap;
+      vertical-align: middle;
     }
     .product-rating-score {
       color: #111827;
@@ -791,13 +835,13 @@
   </style>
 </head>
 <body>
-  <div class="announcement">WELCOME TO KAVORIX · DEMO STORE</div>
+  <div class="announcement">Welcome to Kavorix</div>
 
   <header class="site-header">
     <div class="header-main">
       <a class="logo" href="#home" aria-label="Kavorix home">KAVORIX<span>.</span></a>
       <form class="search" role="search" onsubmit="event.preventDefault(); demoSearch();">
-        <input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products">
+        <input id="searchInput" type="search" placeholder="Search all products" aria-label="Search products">
         <button type="submit" aria-label="Search">⌕</button>
       </form>
       <div class="header-actions">
@@ -841,10 +885,10 @@
     <div class="hero-wrap" id="home">
       <section class="hero">
         <div class="hero-copy">
-          <span class="eyebrow">Simple finds. Better days.</span>
-          <h1>Discover more for everyday life.</h1>
-          <p>Explore useful finds and thoughtful essentials, selected to make every day a little easier.</p>
-          <a class="primary-button" href="#products">Explore the collection</a>
+          <span class="eyebrow">Everyday essentials, made simple.</span>
+          <h1>Find something useful for every day.</h1>
+          <p>Shop practical finds and everyday essentials picked to make life a little easier.</p>
+          <a class="primary-button" href="#products">Shop now</a>
         </div>
         <div class="hero-products" aria-label="Illustrated demo product collection">
           <div class="hero-product">
@@ -881,10 +925,10 @@
     <section class="section" id="categories">
       <div class="section-heading">
         <div>
-          <span class="eyebrow">Browse by interest</span>
+          <span class="eyebrow">Shop your way</span>
           <h2>Shop by category</h2>
         </div>
-        <p>Explore our demo collections</p>
+        <p>Explore popular categories</p>
       </div>
       <div class="category-grid">
         <a class="category-card" href="#products" data-filter-category="Technology">
@@ -946,13 +990,21 @@
     <section class="section products-section" id="products">
       <div class="section-heading">
         <div>
-          <span class="eyebrow">The collection</span>
+          <span class="eyebrow">Shop our selection</span>
           <h2>Featured products</h2>
         </div>
-        <p>Sample items for preview only</p>
+        <p>Preview products</p>
+      </div>
+      <div class="product-sort">
+        <label for="productSort" class="sr-only">Sort products</label>
+        <select id="productSort" aria-label="Sort products">
+          <option value="featured">Featured</option>
+          <option value="top-rated">Top rated</option>
+          <option value="price-low-high">Price: low to high</option>
+        </select>
       </div>
       <div class="products" aria-live="polite"></div>
-      <div class="note">This is a visual demo. Product names, images and prices are examples only. The cart works as a local demo and does not place orders or accept payments. Search is not connected to a store system.</div>
+      <div class="note">Preview store: Product details, images, prices, ratings, and review counts are for demonstration only. The cart and search are not connected to checkout or a live store.</div>
     </section>
   </main>
 
@@ -968,7 +1020,7 @@
       <span id="localeStatus" aria-live="polite">Detecting region and currency…</span>
       <span>© 2026 Kavorix. Demo page.</span>
     </div>
-    <p class="footer-shipping" id="shipping">Shipping information (demo only): Shipping costs, delivery times and any applicable import duties or taxes depend on the destination country. No actual shipping estimates or charges are available on this demo page. Currency conversion uses fixed demo exchange rates (Demo).</p>
+    <p class="footer-shipping" id="shipping">Shipping details: Costs, delivery times, and any applicable duties or taxes depend on the destination. Live shipping estimates and charges are not available in this preview. Currency conversions use sample exchange rates.</p>
   </footer>
 
   <script src="./products.js"></script>
@@ -984,12 +1036,23 @@
       productsGridElement.innerHTML = KAVORIX_PRODUCTS.map(product => `
         <article class="product-card" data-product-id="${escapeProductText(product.id)}">
           <div class="product-visual" role="button" tabindex="0" aria-label="View ${escapeProductText(product.name)}">
-            <span class="demo-tag">DEMO ITEM</span>
+            <span class="demo-tag">PREVIEW ITEM</span>
             <img class="product-photo" src="${escapeProductText(product.image)}" alt="${escapeProductText(product.name)}" loading="lazy">
           </div>
           <div class="product-info">
             <span class="product-type">${escapeProductText(product.category)}</span>
+            <span class="stock-label">In stock</span>
             <h3 role="button" tabindex="0">${escapeProductText(product.name)}</h3>
+            <div class="product-rating">
+              <div class="product-rating-main" aria-label="Sample customer rating">
+                <svg class="product-rating-stars" width="92" height="16" viewBox="0 0 100 18" role="img" aria-label="${Number(product.rating).toFixed(1)} out of 5 stars" focusable="false">
+                  <path d="M9 1.2l2.35 4.76 5.25.76-3.8 3.7.9 5.23L9 13.18l-4.7 2.47.9-5.23-3.8-3.7 5.25-.76L9 1.2z" transform="translate(0 0)" fill="#e5a000"/><path d="M9 1.2l2.35 4.76 5.25.76-3.8 3.7.9 5.23L9 13.18l-4.7 2.47.9-5.23-3.8-3.7 5.25-.76L9 1.2z" transform="translate(20 0)" fill="#e5a000"/><path d="M9 1.2l2.35 4.76 5.25.76-3.8 3.7.9 5.23L9 13.18l-4.7 2.47.9-5.23-3.8-3.7 5.25-.76L9 1.2z" transform="translate(40 0)" fill="#e5a000"/><path d="M9 1.2l2.35 4.76 5.25.76-3.8 3.7.9 5.23L9 13.18l-4.7 2.47.9-5.23-3.8-3.7 5.25-.76L9 1.2z" transform="translate(60 0)" fill="#e5a000"/><path d="M9 1.2l2.35 4.76 5.25.76-3.8 3.7.9 5.23L9 13.18l-4.7 2.47.9-5.23-3.8-3.7 5.25-.76L9 1.2z" transform="translate(80 0)" fill="#e5a000"/>
+                </svg>
+                <span class="product-rating-score">${Number(product.rating).toFixed(1)} out of 5</span>
+                <span>(${Number(product.reviewCount).toLocaleString("en-US")})</span>
+              </div>
+              <span class="product-rating-demo">Sample rating</span>
+            </div>
             <p class="product-rating product-data-description">${escapeProductText(product.description)}</p>
             <div class="product-bottom">
               <span class="price" data-eur-price="${Number(product.price).toFixed(2)}">€${Number(product.price).toFixed(2)}</span>
@@ -999,6 +1062,31 @@
         </article>`).join("");
     }
     renderProductCatalog();
+
+    const productSortSelect = document.getElementById("productSort");
+    if (productSortSelect && productsGridElement) {
+      productsGridElement.querySelectorAll(".product-card").forEach((card, index) => {
+        card.dataset.featuredIndex = String(index);
+      });
+      productSortSelect.addEventListener("change", () => {
+        const cards = [...productsGridElement.querySelectorAll(".product-card")];
+        const mode = productSortSelect.value;
+        cards.sort((a, b) => {
+          if (mode === "top-rated") {
+            const ratingA = Number.parseFloat(a.querySelector(".product-rating-score")?.textContent || "0");
+            const ratingB = Number.parseFloat(b.querySelector(".product-rating-score")?.textContent || "0");
+            return ratingB - ratingA || Number(a.dataset.featuredIndex) - Number(b.dataset.featuredIndex);
+          }
+          if (mode === "price-low-high") {
+            const priceA = Number(a.querySelector(".price")?.dataset.eurPrice || 0);
+            const priceB = Number(b.querySelector(".price")?.dataset.eurPrice || 0);
+            return priceA - priceB || Number(a.dataset.featuredIndex) - Number(b.dataset.featuredIndex);
+          }
+          return Number(a.dataset.featuredIndex) - Number(b.dataset.featuredIndex);
+        });
+        cards.forEach(card => productsGridElement.appendChild(card));
+      });
+    }
 
     // Region and currency are inferred from the visitor’s browser locale.
     // These fixed rates are illustrative only and are not live exchange rates.
@@ -1236,17 +1324,24 @@
       const total = [...demoCart.values()].reduce((sum, item) => sum + item.price * item.quantity, 0);
       const summary = document.createElement("div");
       summary.className = "cart-summary";
+      const itemCountLine = document.createElement("div");
+      itemCountLine.className = "cart-item-count-line";
+      const itemCountLabel = document.createElement("span");
+      itemCountLabel.textContent = "Items";
+      const itemCountValue = document.createElement("span");
+      itemCountValue.textContent = String(count);
+      itemCountLine.append(itemCountLabel, itemCountValue);
       const totalLine = document.createElement("div");
       totalLine.className = "cart-total-line";
       const totalLabel = document.createElement("span");
-      totalLabel.textContent = "Total";
+      totalLabel.textContent = "Subtotal";
       const totalValue = document.createElement("span");
       totalValue.textContent = formatCurrency(total);
       totalLine.append(totalLabel, totalValue);
       const note = document.createElement("p");
       note.className = "cart-demo-note";
-      note.textContent = "Demo cart only. No checkout, orders or payments are available.";
-      summary.append(totalLine, note);
+      note.textContent = "Preview cart only. Checkout and payments are not available.";
+      summary.append(itemCountLine, totalLine, note);
       panel.append(heading, items, summary);
     }
 
@@ -1317,13 +1412,13 @@
       const currentIndex = allCards.indexOf(card);
       const details = {
         desc: product.description,
-        features: [product.description, "Sample product information only"],
+        features: [product.description, "Sample product information"],
         size: "Demo sample",
-        material: "See supplier specifications",
-        colors: "See product options",
-        stock: "Demo availability",
-        delivery: "Not yet connected",
-        shipping: "Calculated when supplier is connected"
+        material: "See product specifications",
+        colors: "See available options",
+        stock: "Sample availability",
+        delivery: "Not connected",
+        shipping: "Shown when shipping is configured"
       };
       backdrop.replaceChildren();
 
@@ -1387,13 +1482,13 @@
       heading.textContent = title;
       const demo = document.createElement("span");
       demo.className = "detail-demo";
-      demo.textContent = "DEMO INFORMATION ONLY";
+      demo.textContent = "PREVIEW INFORMATION";
       const priceElement = document.createElement("span");
       priceElement.className = "price";
       priceElement.textContent = price;
       const description = document.createElement("p");
       description.className = "product-detail-description";
-      description.textContent = details.desc + " All specifications and availability are sample data (Demo).";
+      description.textContent = details.desc + " Specifications and availability shown here are for preview purposes only.";
       const specs = document.createElement("div");
       specs.className = "detail-specs";
       [["Size",details.size],["Material",details.material],["Available colors",details.colors],["Stock",details.stock],["Delivery time",details.delivery],["Shipping cost",details.shipping]].forEach(([label,value]) => {
@@ -1403,7 +1498,7 @@
         cell.append(strong,span); specs.appendChild(cell);
       });
       const featureTitle = document.createElement("strong");
-      featureTitle.textContent = "Key features (Demo)";
+      featureTitle.textContent = "Key features";
       const features = document.createElement("ul");
       features.className = "detail-features";
       details.features.forEach(feature => { const li=document.createElement("li"); li.textContent=feature; features.appendChild(li); });
@@ -1437,7 +1532,7 @@
 
       const similar = document.createElement("section");
       similar.className = "similar-products";
-      const similarHeading = document.createElement("h3"); similarHeading.textContent = "Similar products (Demo)";
+      const similarHeading = document.createElement("h3"); similarHeading.textContent = "You may also like";
       const similarList = document.createElement("div"); similarList.className = "similar-list";
       allCards.filter((item,index) => item !== card && (item.querySelector(".product-type")?.textContent.trim() === category || Math.abs(index-currentIndex) <= 2)).slice(0,3).forEach(item => {
         const link = document.createElement("button"); link.type="button"; link.className="similar-item";
@@ -1531,7 +1626,7 @@
     }
 
     function demoNotice() {
-      alert("This is a demo item. Shopping features are not active yet.");
+      alert("This item is part of the store preview. Checkout is not available yet.");
     }
     let activeProductCategory = "all";
 
@@ -1585,11 +1680,11 @@
     }
     function demoAccountNotice(event) {
       event.preventDefault();
-      alert("Account access is a demo feature and is not connected yet.");
+      alert("Account features are not available in this preview yet.");
     }
     function demoFooterLink(event, section) {
       event.preventDefault();
-      alert(section + " information is not available on this demo page yet.");
+      alert(section + " information is not available in this preview yet.");
     }
   </script>
 </body>

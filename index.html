@@ -1066,21 +1066,27 @@
     initializeLocalizedPrices();
 
     const DEMO_CART_STORAGE_KEY = "kavorix-demo-cart-v1";
+    const productsById = new Map(KAVORIX_PRODUCTS.map(product => [String(product.id), product]));
+
     function loadDemoCart() {
       const restored = new Map();
       try {
         const saved = JSON.parse(localStorage.getItem(DEMO_CART_STORAGE_KEY) || "[]");
         if (Array.isArray(saved)) {
           saved.forEach(item => {
-            if (item && typeof item.name === "string" && Number.isFinite(Number(item.price)) &&
-                Number(item.price) >= 0 && Number.isInteger(Number(item.quantity)) &&
-                Number(item.quantity) > 0 && Number(item.quantity) <= 999) {
-              restored.set(item.name, {
-                name: item.name,
-                price: Number(item.price),
-                quantity: Number(item.quantity)
-              });
-            }
+            if (!item || typeof item !== "object") return;
+            // Accept the previous name-based format once, then save the stable product ID.
+            const product = item.id
+              ? productsById.get(String(item.id))
+              : KAVORIX_PRODUCTS.find(candidate => candidate.name === item.name);
+            const quantity = Number(item.quantity);
+            if (!product || !Number.isInteger(quantity) || quantity < 1 || quantity > 999) return;
+            restored.set(String(product.id), {
+              id: String(product.id),
+              name: product.name,
+              price: Number(product.price),
+              quantity
+            });
           });
         }
       } catch (error) {
@@ -1123,31 +1129,35 @@
 
     function addDemoCart(button, quantity = 1) {
       const card = button.closest(".product-card");
-      if (!card) return;
-      const name = card.querySelector("h3")?.textContent.trim() || "Demo product";
-      const priceElement = card.querySelector(".price");
-      const price = Number(priceElement?.dataset.eurPrice || 0);
-      if (!Number.isFinite(price)) return;
-      const key = name;
+      const product = card && productsById.get(String(card.dataset.productId));
+      if (!product) return;
+      const requested = Number(quantity);
+      const amount = Number.isInteger(requested) ? Math.max(1, Math.min(999, requested)) : 1;
+      const key = String(product.id);
       const existing = demoCart.get(key);
-      if (existing) existing.quantity = Math.min(999, existing.quantity + quantity);
-      else demoCart.set(key, { name, price, quantity: Math.min(999, quantity) });
+      if (existing) existing.quantity = Math.min(999, existing.quantity + amount);
+      else demoCart.set(key, {
+        id: key,
+        name: product.name,
+        price: Number(product.price),
+        quantity: amount
+      });
       saveDemoCart();
       renderDemoCart();
       openDemoCart();
     }
 
-    function changeDemoQuantity(name, change) {
-      const item = demoCart.get(name);
+    function changeDemoQuantity(productId, change) {
+      const item = demoCart.get(String(productId));
       if (!item) return;
-      item.quantity += change;
-      if (item.quantity <= 0) demoCart.delete(name);
+      item.quantity = Math.min(999, item.quantity + change);
+      if (item.quantity <= 0) demoCart.delete(String(productId));
       saveDemoCart();
       renderDemoCart();
     }
 
-    function removeDemoItem(name) {
-      demoCart.delete(name);
+    function removeDemoItem(productId) {
+      demoCart.delete(String(productId));
       saveDemoCart();
       renderDemoCart();
     }
@@ -1179,7 +1189,7 @@
         empty.textContent = "Your cart is empty.";
         items.appendChild(empty);
       } else {
-        for (const [name, item] of demoCart) {
+        for (const [productId, item] of demoCart) {
           const row = document.createElement("div");
           row.className = "cart-row";
           const details = document.createElement("div");
@@ -1195,8 +1205,8 @@
           minus.className = "cart-qty-button";
           minus.type = "button";
           minus.textContent = "−";
-          minus.setAttribute("aria-label", `Decrease quantity of ${name}`);
-          minus.addEventListener("click", () => changeDemoQuantity(name, -1));
+          minus.setAttribute("aria-label", `Decrease quantity of ${item.name}`);
+          minus.addEventListener("click", () => changeDemoQuantity(productId, -1));
           const quantity = document.createElement("span");
           quantity.className = "cart-qty";
           quantity.textContent = String(item.quantity);
@@ -1204,13 +1214,15 @@
           plus.className = "cart-qty-button";
           plus.type = "button";
           plus.textContent = "+";
-          plus.setAttribute("aria-label", `Increase quantity of ${name}`);
-          plus.addEventListener("click", () => changeDemoQuantity(name, 1));
+          plus.setAttribute("aria-label", `Increase quantity of ${item.name}`);
+          plus.disabled = item.quantity >= 999;
+          plus.addEventListener("click", () => changeDemoQuantity(productId, 1));
           const remove = document.createElement("button");
           remove.className = "cart-remove";
           remove.type = "button";
           remove.textContent = "Remove";
-          remove.addEventListener("click", () => removeDemoItem(name));
+          remove.setAttribute("aria-label", `Remove ${item.name} from cart`);
+          remove.addEventListener("click", () => removeDemoItem(productId));
           controls.append(minus, quantity, plus, remove);
           details.append(itemName, unitPrice, controls);
           const rowTotal = document.createElement("div");
@@ -1248,6 +1260,7 @@
       panel.classList.add("is-open");
       document.getElementById("cartToggle")?.setAttribute("aria-expanded", "true");
       document.body.style.overflow = "hidden";
+      panel.querySelector(".cart-close")?.focus();
     }
 
     function closeDemoCart() {
@@ -1258,6 +1271,7 @@
       panel?.classList.remove("is-open");
       document.getElementById("cartToggle")?.setAttribute("aria-expanded", "false");
       document.body.style.overflow = "";
+      document.getElementById("cartToggle")?.focus();
     }
 
     function toggleDemoCart(event) {
@@ -1434,7 +1448,10 @@
       similar.append(similarHeading,similarList);
       panel.append(close,content,similar);
       backdrop.appendChild(panel);
-      requestAnimationFrame(() => backdrop.classList.add("is-open"));
+      requestAnimationFrame(() => {
+        backdrop.classList.add("is-open");
+        close.focus();
+      });
       document.body.style.overflow = "hidden";
     }
 
@@ -1464,9 +1481,11 @@
 
     function closeDemoProduct() {
       const backdrop = document.getElementById("productDetailBackdrop");
+      const returnTarget = activeDemoProductCard?.querySelector("h3");
       backdrop?.classList.remove("is-open");
       if (!demoCartOpen) document.body.style.overflow = "";
       activeDemoProductCard = null;
+      returnTarget?.focus();
     }
 
     function openDemoProductImage(card) {

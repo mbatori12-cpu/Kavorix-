@@ -353,7 +353,12 @@
       height: 190px;
       object-fit: cover;
       object-position: center;
+      touch-action: manipulation;
+      -webkit-user-drag: none;
+      user-select: none;
     }
+    .product-visual, .product-info h3 { touch-action: manipulation; }
+    .product-visual img { pointer-events: auto; }
     /* Keep inline product SVGs visible and consistently sized. */
     .product-visual > svg.product-photo {
       display: block;
@@ -1349,8 +1354,6 @@
       visual.className = "product-detail-visual";
       if (image) {
         visual.appendChild(image);
-        visual.style.cursor = "zoom-in";
-        visual.addEventListener("click", () => openDemoProductImage(card));
       }
       gallery.appendChild(visual);
 
@@ -1510,7 +1513,15 @@
     if (productsGrid) {
       productsGrid.querySelectorAll(".product-card").forEach(card => {
         const imageArea = card.querySelector(".product-visual");
+        const productImage = card.querySelector(".product-visual img.product-photo");
         const productName = card.querySelector(".product-info h3");
+        if (productImage) {
+          productImage.addEventListener("click", event => {
+            event.preventDefault();
+            event.stopPropagation();
+            openDemoProduct(card);
+          });
+        }
         [imageArea, productName].filter(Boolean).forEach(trigger => {
           trigger.style.cursor = "pointer";
           trigger.addEventListener("click", event => {

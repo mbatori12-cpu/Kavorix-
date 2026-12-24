@@ -3,7 +3,7 @@
   "use strict";
 
   const css = document.createElement("style");
-  css.textContent = \`
+  css.textContent = `
     #productDetailBackdrop { z-index:18; }
     #productDetailBackdrop .product-detail-panel { padding-top:16px; }
     #productDetailBackdrop .product-detail-close { display:none; }
@@ -29,7 +29,7 @@
     .pp-buy input { width:70px; min-height:40px; margin-left:8px; }
     @media (max-width:760px) { .pp { grid-template-columns:1fr; } }
     @media (hover:none) { .product-card:hover { transform:none; box-shadow:none; } }
-  \`;
+  `;
   document.head.appendChild(css);
 
   function el(tag, text, className) {
@@ -168,7 +168,7 @@
 /* Compact type, and keep the store header on screen while a product is open. */
 (function () {
   const css = document.createElement("style");
-  css.textContent = \`
+  css.textContent = `
     .pp { gap:18px; }
     .pp h2 { font-size:20px; font-weight:600; }
     .pp h3 { margin:10px 0 2px; font-size:13px; }
@@ -179,7 +179,7 @@
     .pp-buy button { min-height:40px; font-size:13px; }
     .pp-crumb { margin-bottom:8px; }
     .site-header.pp-fixed { position:fixed; left:0; right:0; top:0; }
-  \`;
+  `;
   document.head.appendChild(css);
 
   const header = document.querySelector(".site-header");
@@ -201,7 +201,7 @@
 /* "Read more", section dividers and a tighter buy box. */
 (function () {
   const css = document.createElement("style");
-  css.textContent = \`
+  css.textContent = `
     .pp > div:nth-child(2) h2 { padding-bottom:10px; border-bottom:1px solid var(--line); }
     .pp > div:nth-child(2) table { margin-top:6px; }
     .pp-clamp { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
@@ -210,7 +210,7 @@
     .pp-buy p { margin:0; }
     .pp-buy .pp-back { border:0; min-height:32px; }
     @media (min-width:761px) { .pp { grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 220px; } }
-  \`;
+  `;
   document.head.appendChild(css);
 
   const open = window.openDemoProduct;

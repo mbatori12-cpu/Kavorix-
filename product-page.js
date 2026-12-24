@@ -164,3 +164,36 @@
     window.openDemoProduct(hit);
   }, true);
 })();
+
+/* Compact type, and keep the store header on screen while a product is open. */
+(function () {
+  const css = document.createElement("style");
+  css.textContent = `
+    .pp { gap:18px; }
+    .pp h2 { font-size:20px; font-weight:600; }
+    .pp h3 { margin:10px 0 2px; font-size:13px; }
+    .pp p, .pp li, .pp td, .pp label { font-size:13px; line-height:1.45; }
+    .pp p, .pp ul { margin:4px 0; }
+    .pp-buy { padding:12px; gap:6px; }
+    .pp-price { font-size:22px; font-weight:600; }
+    .pp-buy button { min-height:40px; font-size:13px; }
+    .pp-crumb { margin-bottom:8px; }
+    .site-header.pp-fixed { position:fixed; left:0; right:0; top:0; }
+  `;
+  document.head.appendChild(css);
+
+  const header = document.querySelector(".site-header");
+  const open = window.openDemoProduct;
+  const close = window.closeDemoProduct;
+  window.openDemoProduct = function (source) {
+    open(source);
+    const backdrop = document.getElementById("productDetailBackdrop");
+    if (!backdrop) return;
+    header.classList.add("pp-fixed");
+    backdrop.style.top = header.offsetHeight + "px";
+  };
+  window.closeDemoProduct = function () {
+    header.classList.remove("pp-fixed");
+    close();
+  };
+})();

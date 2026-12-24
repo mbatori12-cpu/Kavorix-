@@ -23,5 +23,16 @@
  */
 (function () {
   "use strict";
-  window.KAVORIX_PRODUCTS = [];
+  window.KAVORIX_PRODUCTS = [
+    {
+      id: "cj-5735615B-F049-4B1A-A409-A79B5A61A67D",
+      name: "7-inch Car Radio (Test product)",
+      price: 1,
+      image: "https://cf.cjdropshipping.com/20200511/951151260688.jpg",
+      description: "Test product. Not for sale.",
+      category: "Car Electronics",
+      rating: null,
+      reviewCount: 0
+    }
+  ];
 })();

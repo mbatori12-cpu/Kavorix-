@@ -3,7 +3,7 @@
   "use strict";
 
   const css = document.createElement("style");
-  css.textContent = `
+  css.textContent = \`
     #productDetailBackdrop { z-index:18; }
     #productDetailBackdrop .product-detail-panel { padding-top:16px; }
     #productDetailBackdrop .product-detail-close { display:none; }
@@ -29,7 +29,7 @@
     .pp-buy input { width:70px; min-height:40px; margin-left:8px; }
     @media (max-width:760px) { .pp { grid-template-columns:1fr; } }
     @media (hover:none) { .product-card:hover { transform:none; box-shadow:none; } }
-  `;
+  \`;
   document.head.appendChild(css);
 
   function el(tag, text, className) {
@@ -168,7 +168,7 @@
 /* Compact type, and keep the store header on screen while a product is open. */
 (function () {
   const css = document.createElement("style");
-  css.textContent = `
+  css.textContent = \`
     .pp { gap:18px; }
     .pp h2 { font-size:20px; font-weight:600; }
     .pp h3 { margin:10px 0 2px; font-size:13px; }
@@ -179,7 +179,7 @@
     .pp-buy button { min-height:40px; font-size:13px; }
     .pp-crumb { margin-bottom:8px; }
     .site-header.pp-fixed { position:fixed; left:0; right:0; top:0; }
-  `;
+  \`;
   document.head.appendChild(css);
 
   const header = document.querySelector(".site-header");
@@ -195,5 +195,40 @@
   window.closeDemoProduct = function () {
     header.classList.remove("pp-fixed");
     close();
+  };
+})();
+
+/* "Read more", section dividers and a tighter buy box. */
+(function () {
+  const css = document.createElement("style");
+  css.textContent = \`
+    .pp > div:nth-child(2) h2 { padding-bottom:10px; border-bottom:1px solid var(--line); }
+    .pp > div:nth-child(2) table { margin-top:6px; }
+    .pp-clamp { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+    .pp-more { background:none; border:0; padding:6px 0; color:var(--blue); font-size:13px; cursor:pointer; }
+    .pp-buy h3 { margin:4px 0 0; font-size:12px; color:var(--muted); font-weight:600; }
+    .pp-buy p { margin:0; }
+    .pp-buy .pp-back { border:0; min-height:32px; }
+    @media (min-width:761px) { .pp { grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 220px; } }
+  \`;
+  document.head.appendChild(css);
+
+  const open = window.openDemoProduct;
+  window.openDemoProduct = function (source) {
+    open(source);
+    const info = document.querySelector("#productDetailBackdrop .pp > div:nth-child(2)");
+    const title = info && [...info.querySelectorAll("h3")].find(h => h.textContent === "Description");
+    const text = title && title.nextElementSibling;
+    if (!text || text.textContent.length < 160) return;
+    text.classList.add("pp-clamp");
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "pp-more";
+    more.textContent = "Read more";
+    more.onclick = () => {
+      const closed = text.classList.toggle("pp-clamp");
+      more.textContent = closed ? "Read more" : "Read less";
+    };
+    text.after(more);
   };
 })();

@@ -4,6 +4,15 @@
 
   const css = document.createElement("style");
   css.textContent = `
+    #productDetailBackdrop { z-index:18; }
+    #productDetailBackdrop .product-detail-panel { padding-top:16px; }
+    #productDetailBackdrop .product-detail-close { display:none; }
+    .pp-buy button:disabled { opacity:.55; cursor:default; }
+    .pp-buy .pp-cart { background:#ffd814; border-color:#e8c200; color:#111; }
+    .pp-buy .pp-now { background:#ffa41c; border-color:#e8900c; color:#111; }
+    .pp-buy select { min-height:40px; border-radius:8px; padding:0 10px; }
+    .pp-thumbs { display:flex; gap:8px; margin-top:10px; justify-content:center; }
+    .pp .pp-thumbs img { width:52px; height:52px; border:2px solid var(--blue); border-radius:6px; }
     .pp { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 250px; gap:24px; align-items:start; }
     .pp img { display:block; width:100%; height:auto; max-height:420px; object-fit:contain; }
     .pp h2 { margin:0 0 8px; font-size:24px; line-height:1.3; }
@@ -73,15 +82,24 @@
       image.src = product.image;
       image.alt = product.name;
       gallery.appendChild(image);
+      const thumbs = el("div", "", "pp-thumbs");
+      [...new Set(product.images || [product.image])].forEach(url => {
+        const thumb = el("img");
+        thumb.src = url;
+        thumb.alt = "";
+        thumb.onclick = () => { image.src = url; };
+        thumbs.appendChild(thumb);
+      });
+      gallery.appendChild(thumbs);
     }
 
     const info = el("div");
     info.appendChild(el("h2", product.name));
-    section(info, "About this item", product.aboutThisItem);
-    section(info, "Description", product.description);
-    const specs = product.specifications;
-    if (specs && !Array.isArray(specs) && Object.keys(specs).length) {
-      info.appendChild(el("h3", "Specifications"));
+    section(info, "About this item", [].concat(product.aboutThisItem || product.description || []));
+    if (product.aboutThisItem) section(info, "Description", product.description);
+    const specs = Object.assign({ Category: product.category }, product.specifications);
+    if (specs.Category) {
+      info.appendChild(el("h3", "Product details"));
       const table = el("table");
       Object.entries(specs).forEach(([label, value]) => {
         const row = table.insertRow();
@@ -95,30 +113,28 @@
     const buy = el("aside", "", "pp-buy");
     const hasPrice = Number.isFinite(Number(product.price));
     if (hasPrice) buy.appendChild(el("div", formatCurrency(Number(product.price)), "pp-price"));
-    section(buy, "Availability", product.stockStatus);
-    section(buy, "Shipping", product.shippingInfo);
-    section(buy, "Returns", product.returnsInfo);
+    section(buy, "Delivery to Sweden", product.shippingInfo || "Delivery time and cost not confirmed yet.");
+    section(buy, "Availability", product.stockStatus || "Not confirmed yet.");
 
     const notForSale = product.notForSale === true || /not for sale/i.test(product.description || "");
-    if (notForSale) {
-      buy.appendChild(el("p", "This test product is not for sale.", "not-for-sale"));
-    } else {
-      const label = el("label", "Quantity");
-      const quantity = el("input");
-      quantity.type = "number";
-      quantity.min = "1";
-      quantity.max = "99";
-      quantity.value = "1";
-      label.appendChild(quantity);
-      const add = el("button", "Add to cart", "pp-add");
-      add.type = "button";
-      add.onclick = () => {
-        const button = card.querySelector(".demo-button");
-        closeDemoProduct();
-        if (button) addDemoCart(button, Math.min(99, parseInt(quantity.value, 10) || 1));
-      };
-      buy.append(label, add);
-    }
+    const label = el("label", "Quantity: ");
+    const quantity = el("select");
+    for (let n = 1; n <= 10; n++) quantity.appendChild(el("option", String(n)));
+    label.appendChild(quantity);
+    const add = el("button", "Add to cart", "pp-cart");
+    add.type = "button";
+    add.disabled = notForSale;
+    add.onclick = () => {
+      const button = card.querySelector(".demo-button");
+      closeDemoProduct();
+      if (button) addDemoCart(button, Number(quantity.value));
+    };
+    const now = el("button", "Buy now", "pp-now");
+    now.type = "button";
+    now.disabled = true;
+    buy.append(label, add, now);
+    buy.appendChild(el("p", notForSale ? "This test product is not for sale." : "Checkout is not available yet.", "not-for-sale"));
+    section(buy, "Returns", product.returnsInfo);
     const back = el("button", "Continue shopping", "pp-back");
     back.type = "button";
     back.onclick = closeDemoProduct;
@@ -127,9 +143,17 @@
     layout.append(gallery, info, buy);
     panel.append(close, crumb, layout);
     backdrop.replaceChildren(panel);
+    const header = document.querySelector(".site-header");
+    backdrop.style.top = Math.max(0, header.getBoundingClientRect().bottom) + "px";
     backdrop.classList.add("is-open");
     document.body.style.overflow = "hidden";
   };
+
+  // The store header stays visible; using it leaves the product page.
+  document.querySelector(".site-header").addEventListener("click", event => {
+    const open = document.getElementById("productDetailBackdrop")?.classList.contains("is-open");
+    if (open && event.target.closest("[data-filter-category], .logo, .search button, .all-drawer-trigger")) closeDemoProduct();
+  }, true);
 
   // One capture-phase listener handles every tap on a product image or name.
   document.querySelector(".products").addEventListener("click", event => {

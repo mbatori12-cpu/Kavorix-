@@ -492,8 +492,10 @@
       top: 0;
       right: 0;
       width: min(420px, 100%);
-      height: 100%;
-      padding: 22px;
+      height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
+      padding: max(16px, env(safe-area-inset-top)) 22px max(16px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       background: #fff;
@@ -863,7 +865,7 @@
 
   <div id="categoryDrawerRoot">
     <div class="category-drawer-backdrop" data-drawer-close aria-hidden="true"></div>
-    <aside class="category-drawer-panel" id="categoryDrawer" role="dialog" aria-modal="true" aria-labelledby="categoryDrawerTitle" aria-hidden="true">
+    <aside class="category-drawer-panel" id="categoryDrawer" role="dialog" aria-modal="true" aria-labelledby="categoryDrawerTitle" aria-hidden="true" inert>
       <div class="category-drawer-header">
         <h2 id="categoryDrawerTitle">All categories</h2>
         <button class="category-drawer-close" type="button" aria-label="Close categories" data-drawer-close>✕</button>
@@ -1210,6 +1212,8 @@
         panel.setAttribute("role", "dialog");
         panel.setAttribute("aria-modal", "true");
         panel.setAttribute("aria-label", "Demo shopping cart");
+        panel.setAttribute("aria-hidden", "true");
+        panel.inert = true;
         document.body.appendChild(panel);
       }
       return { backdrop, panel };
@@ -1351,6 +1355,8 @@
     function openDemoCart() {
       const { backdrop, panel } = getCartElements();
       demoCartOpen = true;
+      panel.inert = false;
+      panel.setAttribute("aria-hidden", "false");
       backdrop.classList.add("is-open");
       panel.classList.add("is-open");
       document.getElementById("cartToggle")?.setAttribute("aria-expanded", "true");
@@ -1362,6 +1368,10 @@
       const backdrop = document.getElementById("cartBackdrop");
       const panel = document.getElementById("demoCart");
       demoCartOpen = false;
+      if (panel) {
+        panel.inert = true;
+        panel.setAttribute("aria-hidden", "true");
+      }
       backdrop?.classList.remove("is-open");
       panel?.classList.remove("is-open");
       document.getElementById("cartToggle")?.setAttribute("aria-expanded", "false");
@@ -1646,12 +1656,32 @@
     const categoryDrawerPanel = document.getElementById("categoryDrawer");
     const categoryDrawerTrigger = document.querySelector(".all-drawer-trigger");
 
+    let categoryDrawerReturnFocus = null;
+    let categoryDrawerPreviousOverflow = "";
+
     function setCategoryDrawer(open) {
-      categoryDrawerRoot?.classList.toggle("is-open", open);
+      if (!categoryDrawerRoot || !categoryDrawerPanel) return;
+      const isOpen = categoryDrawerRoot.classList.contains("is-open");
+      if (isOpen === open) return;
+      if (open) {
+        categoryDrawerReturnFocus = document.activeElement;
+        categoryDrawerPreviousOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+      } else {
+        document.body.style.overflow = categoryDrawerPreviousOverflow;
+      }
+      categoryDrawerRoot.classList.toggle("is-open", open);
       categoryDrawerTrigger?.setAttribute("aria-expanded", String(open));
-      categoryDrawerPanel?.setAttribute("aria-hidden", String(!open));
-      const backdrop = categoryDrawerRoot?.querySelector(".category-drawer-backdrop");
+      categoryDrawerPanel.setAttribute("aria-hidden", String(!open));
+      categoryDrawerPanel.inert = !open;
+      const backdrop = categoryDrawerRoot.querySelector(".category-drawer-backdrop");
       backdrop?.setAttribute("aria-hidden", String(!open));
+      if (open) {
+        requestAnimationFrame(() => categoryDrawerPanel.querySelector(".category-drawer-close")?.focus());
+      } else {
+        categoryDrawerReturnFocus?.focus?.();
+        categoryDrawerReturnFocus = null;
+      }
     }
 
     categoryDrawerTrigger?.addEventListener("click", () => setCategoryDrawer(true));
@@ -1659,7 +1689,27 @@
       control.addEventListener("click", () => setCategoryDrawer(false));
     });
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && categoryDrawerRoot?.classList.contains("is-open")) setCategoryDrawer(false);
+      if (!categoryDrawerRoot?.classList.contains("is-open")) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setCategoryDrawer(false);
+        return;
+      }
+      if (event.key !== "Tab" || !categoryDrawerPanel) return;
+      const focusable = [...categoryDrawerPanel.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')];
+      if (!focusable.length) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !categoryDrawerPanel.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !categoryDrawerPanel.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
     });
 
     document.querySelectorAll("[data-filter-category]").forEach(link => {

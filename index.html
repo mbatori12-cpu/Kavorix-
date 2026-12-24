@@ -383,12 +383,10 @@
       text-transform: uppercase;
     }
     .product-info h3 { margin: 7px 0 6px; font-size: 15px; cursor: pointer; }
-    .product-rating {
-      margin-top: 7px;
-      color: #6b7280;
-      font-size: 11px;
-      line-height: 1.55;
-    }
+    .product-data-description { margin: 7px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .not-for-sale { color: #6b7280; font-size: 12px; font-weight: 700; }
+    .product-reviews { margin-top: 8px; color: var(--muted); font-size: 12px; }
+    .product-reviews p { margin: 5px 0; }
     .product-rating-main {
       display: flex;
       align-items: center;
@@ -531,7 +529,10 @@
       padding: 15px 0;
       border-bottom: 1px solid var(--line);
     }
+    .cart-row { grid-template-columns: 76px minmax(0,1fr) auto; align-items: center; }
+    .cart-item-image { width: 76px; height: 76px; object-fit: contain; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); }
     .cart-item-name { font-size: 14px; font-weight: 750; }
+    .cart-continue { width: 100%; min-height: 44px; margin-top: 14px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); font-weight: 750; cursor: pointer; }
     .cart-item-price { margin-top: 5px; color: var(--muted); font-size: 12px; }
     .cart-item-controls { display: flex; align-items: center; gap: 7px; margin-top: 10px; }
     .cart-qty-button, .cart-remove {
@@ -626,10 +627,6 @@
     .detail-actions .demo-button, .detail-back { min-height: 44px; padding: 10px 16px; font-size: 12px; }
     .detail-back { border: 1px solid var(--line); border-radius: 5px; background: white; color: var(--ink); font-weight: 750; cursor: pointer; }
     .detail-policies { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; line-height: 1.65; }
-    .similar-products { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
-    .similar-products h3 { margin: 0 0 10px; font-size: 15px; }
-    .similar-list { display: flex; flex-wrap: wrap; gap: 8px; }
-    .similar-item { padding: 8px 10px; border: 1px solid var(--line); border-radius: 5px; background: white; color: var(--blue); font-size: 11px; font-weight: 700; cursor: pointer; }
     .product-image-backdrop { z-index: 70; cursor: zoom-out; }
     .product-image-view {
       max-width: min(92vw, 1000px);
@@ -1001,12 +998,11 @@
         <label for="productSort" class="sr-only">Sort products</label>
         <select id="productSort" aria-label="Sort products">
           <option value="featured">Featured</option>
-          <option value="top-rated">Top rated</option>
           <option value="price-low-high">Price: low to high</option>
         </select>
       </div>
       <div class="products" aria-live="polite"></div>
-      <div class="note">Preview store: Product details, images, prices, ratings, and review counts are for demonstration only. The cart and search are not connected to checkout or a live store.</div>
+      <div class="note">Store preview. Checkout and payments are not available.</div>
     </section>
   </main>
 
@@ -1019,8 +1015,7 @@
         <a href="#returns" onclick="demoFooterLink(event, 'Returns')">Returns</a>
         <a href="#privacy" onclick="demoFooterLink(event, 'Privacy')">Privacy</a>
       </nav>
-      <span id="localeStatus" aria-live="polite">Detecting region and currency…</span>
-      <span>© 2026 Kavorix. Demo page.</span>
+      <span>© 2026 Kavorix.</span>
     </div>
     <p class="footer-shipping" id="shipping">Shipping details: Costs, delivery times, and any applicable duties or taxes depend on the destination. Live shipping estimates and charges are not available in this preview. Currency conversions use sample exchange rates.</p>
   </footer>
@@ -1035,33 +1030,34 @@
     })[char]);
     function renderProductCatalog() {
       if (!productsGridElement) return;
-      productsGridElement.innerHTML = KAVORIX_PRODUCTS.map(product => `
-        <article class="product-card" data-product-id="${escapeProductText(product.id)}">
-          <div class="product-visual" role="button" tabindex="0" aria-label="View ${escapeProductText(product.name)}">
-            <span class="demo-tag">PREVIEW ITEM</span>
-            <img class="product-photo" src="${escapeProductText(product.image)}" alt="${escapeProductText(product.name)}" loading="lazy">
-          </div>
-          <div class="product-info">
-            <span class="product-type">${escapeProductText(product.category)}</span>
-            <span class="stock-label">In stock</span>
-            <h3 role="button" tabindex="0">${escapeProductText(product.name)}</h3>
-            <div class="product-rating">
-              <div class="product-rating-main" aria-label="Sample customer rating">
-                <svg class="product-rating-stars" width="92" height="16" viewBox="0 0 100 18" role="img" aria-label="${Number(product.rating).toFixed(1)} out of 5 stars" focusable="false">
-                  <path d="M9 1.2l2.35 4.76 5.25.76-3.8 3.7.9 5.23L9 13.18l-4.7 2.47.9-5.23-3.8-3.7 5.25-.76L9 1.2z" transform="translate(0 0)" fill="#e5a000"/><path d="M9 1.2l2.35 4.76 5.25.76-3.8 3.7.9 5.23L9 13.18l-4.7 2.47.9-5.23-3.8-3.7 5.25-.76L9 1.2z" transform="translate(20 0)" fill="#e5a000"/><path d="M9 1.2l2.35 4.76 5.25.76-3.8 3.7.9 5.23L9 13.18l-4.7 2.47.9-5.23-3.8-3.7 5.25-.76L9 1.2z" transform="translate(40 0)" fill="#e5a000"/><path d="M9 1.2l2.35 4.76 5.25.76-3.8 3.7.9 5.23L9 13.18l-4.7 2.47.9-5.23-3.8-3.7 5.25-.76L9 1.2z" transform="translate(60 0)" fill="#e5a000"/><path d="M9 1.2l2.35 4.76 5.25.76-3.8 3.7.9 5.23L9 13.18l-4.7 2.47.9-5.23-3.8-3.7 5.25-.76L9 1.2z" transform="translate(80 0)" fill="#e5a000"/>
-                </svg>
-                <span class="product-rating-score">${Number(product.rating).toFixed(1)} out of 5</span>
-                <span>(${Number(product.reviewCount).toLocaleString("en-US")})</span>
+      productsGridElement.innerHTML = KAVORIX_PRODUCTS.map(product => {
+        const priceKnown = Number.isFinite(Number(product.price));
+        const stockKnown = Boolean(product.stockStatus);
+        const notForSale = product.notForSale === true || /not for sale/i.test(product.description || "");
+        const reviewCount = Number.isInteger(Number(product.reviewCount)) ? Number(product.reviewCount) : 0;
+        const reviews = Array.isArray(product.reviews) ? product.reviews.filter(review => review && review.text) : [];
+        const reviewMarkup = reviews.length
+          ? `<div class="product-reviews">${reviews.map(review => `<p>${escapeProductText(review.text)}</p>`).join("")}</div>`
+          : "";
+        return `
+          <article class="product-card" data-product-id="${escapeProductText(product.id)}">
+            <div class="product-visual" role="button" tabindex="0" aria-label="View ${escapeProductText(product.name)}">
+              <span class="demo-tag">PREVIEW ITEM</span>
+              ${product.image ? `<img class="product-photo" src="${escapeProductText(product.image)}" alt="${escapeProductText(product.name)}" loading="lazy">` : ""}
+            </div>
+            <div class="product-info">
+              ${product.category ? `<span class="product-type">${escapeProductText(product.category)}</span>` : ""}
+              ${stockKnown ? `<span class="stock-label">${escapeProductText(product.stockStatus)}</span>` : ""}
+              <h3 role="button" tabindex="0">${escapeProductText(product.name)}</h3>
+              ${reviewMarkup}
+              ${product.description ? `<p class="product-data-description">${escapeProductText(product.description)}</p>` : ""}
+              <div class="product-bottom">
+                ${priceKnown ? `<span class="price" data-eur-price="${Number(product.price).toFixed(2)}">${formatCurrency(Number(product.price))}</span>` : ""}
+                ${notForSale ? `<span class="not-for-sale">Not for sale</span>` : `<button class="demo-button" type="button" onclick="addDemoCart(this)">Add to cart</button>`}
               </div>
-              <span class="product-rating-demo">Sample rating</span>
             </div>
-            <p class="product-rating product-data-description">${escapeProductText(product.description)}</p>
-            <div class="product-bottom">
-              <span class="price" data-eur-price="${Number(product.price).toFixed(2)}">€${Number(product.price).toFixed(2)}</span>
-              <button class="demo-button" type="button" onclick="addDemoCart(this)">Add to cart</button>
-            </div>
-          </div>
-        </article>`).join("");
+          </article>`;
+      }).join("");
     }
     renderProductCatalog();
 
@@ -1074,11 +1070,6 @@
         const cards = [...productsGridElement.querySelectorAll(".product-card")];
         const mode = productSortSelect.value;
         cards.sort((a, b) => {
-          if (mode === "top-rated") {
-            const ratingA = Number.parseFloat(a.querySelector(".product-rating-score")?.textContent || "0");
-            const ratingB = Number.parseFloat(b.querySelector(".product-rating-score")?.textContent || "0");
-            return ratingB - ratingA || Number(a.dataset.featuredIndex) - Number(b.dataset.featuredIndex);
-          }
           if (mode === "price-low-high") {
             const priceA = Number(a.querySelector(".price")?.dataset.eurPrice || 0);
             const priceB = Number(b.querySelector(".price")?.dataset.eurPrice || 0);
@@ -1090,70 +1081,13 @@
       });
     }
 
-    // Region and currency are inferred from the visitor’s browser locale.
-    // These fixed rates are illustrative only and are not live exchange rates.
-    const DEMO_EUR_RATES = {
-      EUR: 1, USD: 1.08, GBP: 0.84, SEK: 11.20, NOK: 11.40, DKK: 7.46,
-      CHF: 0.96, CAD: 1.47, AUD: 1.65, NZD: 1.78, JPY: 162, CNY: 7.82,
-      INR: 90.0, SGD: 1.45, HKD: 8.45, KRW: 1480, BRL: 5.45, MXN: 18.4,
-      PLN: 4.30, CZK: 25.1, HUF: 390, RON: 4.97, BGN: 1.96, TRY: 35.0,
-      ZAR: 20.0, AED: 3.97, SAR: 4.05, THB: 39.0, IDR: 17500, MYR: 5.10,
-      PHP: 61.0, ILS: 4.00
-    };
-    const COUNTRY_CURRENCY = {
-      US: "USD", GB: "GBP", SE: "SEK", NO: "NOK", DK: "DKK", CH: "CHF",
-      CA: "CAD", AU: "AUD", NZ: "NZD", JP: "JPY", CN: "CNY", IN: "INR",
-      SG: "SGD", HK: "HKD", KR: "KRW", BR: "BRL", MX: "MXN", PL: "PLN",
-      CZ: "CZK", HU: "HUF", RO: "RON", BG: "BGN", TR: "TRY", ZA: "ZAR",
-      AE: "AED", SA: "SAR", TH: "THB", ID: "IDR", MY: "MYR", PH: "PHP",
-      IL: "ILS", DE: "EUR", FR: "EUR", NL: "EUR", ES: "EUR", IT: "EUR",
-      IE: "EUR", PT: "EUR", AT: "EUR", BE: "EUR", FI: "EUR", GR: "EUR",
-      LU: "EUR", SK: "EUR", SI: "EUR", EE: "EUR", LV: "EUR", LT: "EUR",
-      CY: "EUR", MT: "EUR", HR: "EUR"
-    };
-    const browserLocales = (navigator.languages && navigator.languages.length)
-      ? navigator.languages : [navigator.language || ""];
-    const detectedLocale = browserLocales.find(value => typeof value === "string" && /[-_]([A-Za-z]{2})(?:[-_]|$)/.test(value))
-      || browserLocales.find(value => typeof value === "string" && value) || "en";
-    const localeRegionMatch = detectedLocale.match(/[-_]([A-Za-z]{2})(?:[-_]|$)/);
-    const detectedCountry = localeRegionMatch ? localeRegionMatch[1].toUpperCase() : "";
-    const activeCurrency = COUNTRY_CURRENCY[detectedCountry] || "EUR";
-    const activeRate = DEMO_EUR_RATES[activeCurrency] || 1;
-
+    // Product prices are stored and displayed in EUR. No sample exchange rates are used.
     function formatCurrency(eurAmount) {
-      const converted = eurAmount * activeRate;
-      try {
-        return new Intl.NumberFormat(detectedLocale, {
-          style: "currency", currency: activeCurrency,
-          minimumFractionDigits: activeCurrency === "JPY" || activeCurrency === "KRW" || activeCurrency === "IDR" ? 0 : 2,
-          maximumFractionDigits: activeCurrency === "JPY" || activeCurrency === "KRW" || activeCurrency === "IDR" ? 0 : 2
-        }).format(converted);
-      } catch (error) {
-        return `${activeCurrency} ${converted.toFixed(2)}`;
-      }
+      return new Intl.NumberFormat("en-US", { style: "currency", currency: "EUR" }).format(eurAmount);
     }
-
-    function initializeLocalizedPrices() {
-      document.querySelectorAll(".price").forEach(priceElement => {
-        const originalText = priceElement.textContent.trim();
-        const euroAmount = Number(originalText.replace(/[^0-9.,]/g, "").replace(",", "."));
-        if (!Number.isFinite(euroAmount)) return;
-        priceElement.dataset.eurPrice = String(euroAmount);
-        priceElement.textContent = formatCurrency(euroAmount);
-      });
-      const status = document.getElementById("localeStatus");
-      if (status) {
-        let countryLabel = detectedCountry || "Not detected";
-        try {
-          if (detectedCountry && Intl.DisplayNames) {
-            countryLabel = new Intl.DisplayNames([detectedLocale], { type: "region" }).of(detectedCountry) || detectedCountry;
-          }
-        } catch (error) {}
-        status.textContent = `Auto-detected: ${countryLabel} · ${activeCurrency} (Demo)`;
-      }
-    }
-
-    initializeLocalizedPrices();
+    document.querySelectorAll(".price[data-eur-price]").forEach(priceElement => {
+      priceElement.textContent = formatCurrency(Number(priceElement.dataset.eurPrice));
+    });
 
     const DEMO_CART_STORAGE_KEY = "kavorix-demo-cart-v1";
     const productsById = new Map(KAVORIX_PRODUCTS.map(product => [String(product.id), product]));
@@ -1175,6 +1109,7 @@
               id: String(product.id),
               name: product.name,
               price: Number(product.price),
+              image: product.image || "",
               quantity
             });
           });
@@ -1222,7 +1157,7 @@
     function addDemoCart(button, quantity = 1) {
       const card = button.closest(".product-card");
       const product = card && productsById.get(String(card.dataset.productId));
-      if (!product) return;
+      if (!product || product.notForSale === true || /not for sale/i.test(product.description || "")) return;
       const requested = Number(quantity);
       const amount = Number.isInteger(requested) ? Math.max(1, Math.min(999, requested)) : 1;
       const key = String(product.id);
@@ -1232,6 +1167,7 @@
         id: key,
         name: product.name,
         price: Number(product.price),
+        image: product.image || "",
         quantity: amount
       });
       saveDemoCart();
@@ -1285,6 +1221,14 @@
           const row = document.createElement("div");
           row.className = "cart-row";
           const details = document.createElement("div");
+          if (item.image) {
+            const itemImage = document.createElement("img");
+            itemImage.className = "cart-item-image";
+            itemImage.src = item.image;
+            itemImage.alt = item.name;
+            itemImage.loading = "lazy";
+            row.appendChild(itemImage);
+          }
           const itemName = document.createElement("div");
           itemName.className = "cart-item-name";
           itemName.textContent = item.name;
@@ -1345,7 +1289,12 @@
       const note = document.createElement("p");
       note.className = "cart-demo-note";
       note.textContent = "Preview cart only. Checkout and payments are not available.";
-      summary.append(itemCountLine, totalLine, note);
+      const continueShopping = document.createElement("button");
+      continueShopping.className = "cart-continue";
+      continueShopping.type = "button";
+      continueShopping.textContent = "Continue shopping";
+      continueShopping.addEventListener("click", closeDemoCart);
+      summary.append(itemCountLine, totalLine, note, continueShopping);
       panel.append(heading, items, summary);
     }
 
@@ -1414,22 +1363,9 @@
       if (!product) return;
       const title = product.name;
       const category = product.category;
-      const rating = card.querySelector(".product-rating")?.cloneNode(true);
-      const price = card.querySelector(".price")?.textContent.trim() || "";
-      const image = card.querySelector(".product-photo")?.cloneNode(true);
-      const addButton = card.querySelector(".demo-button");
-      const allCards = [...document.querySelectorAll(".product-card")];
-      const currentIndex = allCards.indexOf(card);
-      const details = {
-        desc: product.description,
-        features: [product.description, "Sample product information"],
-        size: "Demo sample",
-        material: "See product specifications",
-        colors: "See available options",
-        stock: "Sample availability",
-        delivery: "Not connected",
-        shipping: "Shown when shipping is configured"
-      };
+      const price = Number.isFinite(Number(product.price)) ? formatCurrency(Number(product.price)) : "";
+      const image = product.image ? card.querySelector(".product-photo")?.cloneNode(true) : null;
+      const notForSale = product.notForSale === true || /not for sale/i.test(product.description || "");
       backdrop.replaceChildren();
 
       const panel = document.createElement("section");
@@ -1450,108 +1386,155 @@
       gallery.className = "product-detail-gallery";
       const visual = document.createElement("div");
       visual.className = "product-detail-visual";
-      visual.setAttribute("role", "button");
-      visual.setAttribute("tabindex", "0");
-      visual.setAttribute("aria-label", "Tap to enlarge product image");
-      if (image) visual.appendChild(image);
-      const enlarge = () => openDemoProductImage(card);
-      visual.addEventListener("click", enlarge);
-      visual.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); enlarge(); } });
+      if (image) {
+        visual.appendChild(image);
+        visual.style.cursor = "zoom-in";
+        visual.addEventListener("click", () => openDemoProductImage(card));
+      }
       gallery.appendChild(visual);
-
-      const thumbnails = document.createElement("div");
-      thumbnails.className = "product-detail-thumbnails";
-      ["Front view", "Detail view", "Alternate view"].forEach((label, index) => {
-        const thumb = document.createElement("button");
-        thumb.type = "button";
-        thumb.className = "product-detail-thumb" + (index === 0 ? " is-active" : "");
-        thumb.setAttribute("aria-label", label + " (Demo)");
-        if (image) {
-          const clone = image.cloneNode(true);
-          clone.removeAttribute("class");
-          if (index === 1) clone.style.filter = "brightness(1.08) saturate(.8)";
-          if (index === 2) clone.style.filter = "contrast(1.08) hue-rotate(12deg)";
-          thumb.appendChild(clone);
-        }
-        thumb.addEventListener("click", () => {
-          thumbnails.querySelectorAll(".product-detail-thumb").forEach(item => item.classList.remove("is-active"));
-          thumb.classList.add("is-active");
-          const mainSvg = visual.querySelector("svg");
-          if (mainSvg) mainSvg.style.filter = index === 1 ? "brightness(1.08) saturate(.8)" : index === 2 ? "contrast(1.08) hue-rotate(12deg)" : "none";
-        });
-        thumbnails.appendChild(thumb);
-      });
-      gallery.appendChild(thumbnails);
 
       const info = document.createElement("div");
       info.className = "product-detail-info";
-      const type = document.createElement("span");
-      type.className = "product-type";
-      type.textContent = category;
+      if (category) {
+        const type = document.createElement("span");
+        type.className = "product-type";
+        type.textContent = category;
+        info.appendChild(type);
+      }
       const heading = document.createElement("h2");
       heading.textContent = title;
-      const demo = document.createElement("span");
-      demo.className = "detail-demo";
-      demo.textContent = "PREVIEW INFORMATION";
-      const priceElement = document.createElement("span");
-      priceElement.className = "price";
-      priceElement.textContent = price;
-      const description = document.createElement("p");
-      description.className = "product-detail-description";
-      description.textContent = details.desc + " Specifications and availability shown here are for preview purposes only.";
-      const specs = document.createElement("div");
-      specs.className = "detail-specs";
-      [["Size",details.size],["Material",details.material],["Available colors",details.colors],["Stock",details.stock],["Delivery time",details.delivery],["Shipping cost",details.shipping]].forEach(([label,value]) => {
-        const cell = document.createElement("div");
-        const strong = document.createElement("strong"); strong.textContent = label;
-        const span = document.createElement("span"); span.textContent = value;
-        cell.append(strong,span); specs.appendChild(cell);
-      });
-      const featureTitle = document.createElement("strong");
-      featureTitle.textContent = "Key features";
-      const features = document.createElement("ul");
-      features.className = "detail-features";
-      details.features.forEach(feature => { const li=document.createElement("li"); li.textContent=feature; features.appendChild(li); });
-      const quantityLabel = document.createElement("label");
-      quantityLabel.className = "detail-quantity";
-      quantityLabel.textContent = "Quantity";
-      const quantity = document.createElement("input");
-      quantity.type = "number"; quantity.min = "1"; quantity.max = "99"; quantity.value = "1"; quantity.inputMode = "numeric";
-      quantity.setAttribute("aria-label", "Product quantity");
-      quantityLabel.appendChild(quantity);
+      info.appendChild(heading);
+
+      if (price) {
+        const priceElement = document.createElement("span");
+        priceElement.className = "price";
+        priceElement.textContent = price;
+        info.appendChild(priceElement);
+      }
+      if (product.stockStatus) {
+        const stock = document.createElement("p");
+        stock.className = "stock-label";
+        stock.textContent = product.stockStatus;
+        info.appendChild(stock);
+      }
+      if (product.aboutThisItem) {
+        const aboutTitle = document.createElement("h3");
+        aboutTitle.textContent = "About this item";
+        const about = document.createElement("p");
+        about.className = "product-detail-description";
+        about.textContent = Array.isArray(product.aboutThisItem) ? product.aboutThisItem.join(" · ") : product.aboutThisItem;
+        info.append(aboutTitle, about);
+      }
+      if (product.description) {
+        const descriptionTitle = document.createElement("h3");
+        descriptionTitle.textContent = "Description";
+        const description = document.createElement("p");
+        description.className = "product-detail-description";
+        description.textContent = product.description;
+        info.append(descriptionTitle, description);
+      }
+      if (product.specifications && typeof product.specifications === "object") {
+        const entries = Array.isArray(product.specifications)
+          ? product.specifications.map(item => [item.name, item.value]).filter(([key,value]) => key && value)
+          : Object.entries(product.specifications).filter(([key,value]) => key && value !== null && value !== undefined && value !== "");
+        if (entries.length) {
+          const specsTitle = document.createElement("h3");
+          specsTitle.textContent = "Specifications";
+          const specs = document.createElement("div");
+          specs.className = "detail-specs";
+          entries.forEach(([label,value]) => {
+            const cell = document.createElement("div");
+            const strong = document.createElement("strong");
+            strong.textContent = label;
+            const span = document.createElement("span");
+            span.textContent = String(value);
+            cell.append(strong,span);
+            specs.appendChild(cell);
+          });
+          info.append(specsTitle, specs);
+        }
+      }
+      if (Array.isArray(product.packageContents) && product.packageContents.length) {
+        const packageTitle = document.createElement("h3");
+        packageTitle.textContent = "What's in the box";
+        const packageList = document.createElement("ul");
+        packageList.className = "detail-features";
+        product.packageContents.forEach(value => {
+          const li = document.createElement("li");
+          li.textContent = String(value);
+          packageList.appendChild(li);
+        });
+        info.append(packageTitle, packageList);
+      }
+      if (product.shippingInfo) {
+        const shippingTitle = document.createElement("h3");
+        shippingTitle.textContent = "Shipping";
+        const shipping = document.createElement("p");
+        shipping.className = "detail-policies";
+        shipping.textContent = product.shippingInfo;
+        info.append(shippingTitle, shipping);
+      }
+      if (product.returnsInfo) {
+        const returnsTitle = document.createElement("h3");
+        returnsTitle.textContent = "Returns";
+        const returns = document.createElement("p");
+        returns.className = "detail-policies";
+        returns.textContent = product.returnsInfo;
+        info.append(returnsTitle, returns);
+      }
+      if (Array.isArray(product.reviews) && product.reviews.some(review => review && review.text)) {
+        const reviewsTitle = document.createElement("h3");
+        reviewsTitle.textContent = "Customer reviews";
+        const reviews = document.createElement("div");
+        reviews.className = "product-reviews";
+        product.reviews.filter(review => review && review.text).forEach(review => {
+          const reviewText = document.createElement("p");
+          reviewText.textContent = review.text;
+          reviews.appendChild(reviewText);
+        });
+        info.append(reviewsTitle, reviews);
+      }
+
       const actions = document.createElement("div");
       actions.className = "detail-actions";
-      const add = document.createElement("button");
-      add.className = "demo-button"; add.type = "button"; add.textContent = "Add to cart";
-      add.addEventListener("click", () => {
-        const count = Math.max(1, Math.min(99, Number.parseInt(quantity.value,10) || 1));
-        closeDemoProduct();
-        if (addButton) addDemoCart(addButton, count);
-      });
+      if (!notForSale) {
+        const quantityLabel = document.createElement("label");
+        quantityLabel.className = "detail-quantity";
+        quantityLabel.textContent = "Quantity";
+        const quantity = document.createElement("input");
+        quantity.type = "number";
+        quantity.min = "1";
+        quantity.max = "99";
+        quantity.value = "1";
+        quantity.inputMode = "numeric";
+        quantity.setAttribute("aria-label", "Product quantity");
+        quantityLabel.appendChild(quantity);
+        const add = document.createElement("button");
+        add.className = "demo-button";
+        add.type = "button";
+        add.textContent = "Add to cart";
+        add.addEventListener("click", () => {
+          const count = Math.max(1, Math.min(99, Number.parseInt(quantity.value,10) || 1));
+          closeDemoProduct();
+          const addButton = card.querySelector(".demo-button");
+          if (addButton) addDemoCart(addButton, count);
+        });
+        actions.append(quantityLabel, add);
+      } else {
+        const notice = document.createElement("p");
+        notice.className = "not-for-sale";
+        notice.textContent = "This test product is not for sale.";
+        actions.appendChild(notice);
+      }
       const back = document.createElement("button");
-      back.className = "detail-back"; back.type = "button"; back.textContent = "Back";
+      back.className = "detail-back";
+      back.type = "button";
+      back.textContent = "Continue shopping";
       back.addEventListener("click", closeDemoProduct);
-      actions.append(add,back);
-      const policies = document.createElement("div");
-      policies.className = "detail-policies";
-      policies.textContent = "Returns: 30-day return window (Demo). Delivery estimates, shipping charges, stock and return terms are examples only and are not actual offers.";
-      info.append(type,heading);
-      if (rating) info.appendChild(rating);
-      info.append(demo,priceElement,description,featureTitle,features,specs,quantityLabel,actions,policies);
+      actions.appendChild(back);
+      info.appendChild(actions);
       content.append(gallery,info);
-
-      const similar = document.createElement("section");
-      similar.className = "similar-products";
-      const similarHeading = document.createElement("h3"); similarHeading.textContent = "You may also like";
-      const similarList = document.createElement("div"); similarList.className = "similar-list";
-      allCards.filter((item,index) => item !== card && (item.querySelector(".product-type")?.textContent.trim() === category || Math.abs(index-currentIndex) <= 2)).slice(0,3).forEach(item => {
-        const link = document.createElement("button"); link.type="button"; link.className="similar-item";
-        link.textContent = item.querySelector("h3")?.textContent.trim() || "Demo product";
-        link.addEventListener("click", () => openDemoProduct(item));
-        similarList.appendChild(link);
-      });
-      similar.append(similarHeading,similarList);
-      panel.append(close,content,similar);
+      panel.append(close,content);
       backdrop.appendChild(panel);
       requestAnimationFrame(() => {
         backdrop.classList.add("is-open");

@@ -387,45 +387,6 @@
     .not-for-sale { color: #6b7280; font-size: 12px; font-weight: 700; }
     .product-reviews { margin-top: 8px; color: var(--muted); font-size: 12px; }
     .product-reviews p { margin: 5px 0; }
-    .product-rating-main {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-    .product-rating-stars {
-      display: block;
-      flex: 0 0 92px;
-      width: 92px;
-      min-width: 92px;
-      height: 16px;
-      min-height: 16px;
-      overflow: visible;
-      visibility: visible;
-      opacity: 1;
-      color: #e5a000;
-      font-size: 15px;
-      letter-spacing: 1px;
-      line-height: 1;
-      white-space: nowrap;
-      vertical-align: middle;
-    }
-    .product-rating-score {
-      color: #111827;
-      font-weight: 750;
-    }
-    .product-rating-demo {
-      display: inline-block;
-      margin-left: 3px;
-      padding: 1px 4px;
-      border-radius: 3px;
-      background: #fff7df;
-      color: #805b00;
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-    }
     .product-bought { margin-top: 2px; }
     .product-bottom {
       display: flex;
@@ -1629,7 +1590,7 @@
       document.querySelectorAll(".product-card").forEach(card => {
         const name = card.querySelector("h3")?.textContent.trim().toLocaleLowerCase() || "";
         const category = card.querySelector(".product-type")?.textContent.trim() || "";
-        const matchesCategory = activeProductCategory === "all" || category === activeProductCategory;
+        const matchesCategory = activeProductCategory === "all" || category === activeProductCategory || (activeProductCategory === "Technology" && /electronics/i.test(category));
         const matchesSearch = !term || name.includes(term) || category.toLocaleLowerCase().includes(term);
         card.style.display = matchesCategory && matchesSearch ? "" : "none";
       });

@@ -1317,7 +1317,7 @@
       const { panel } = getCartElements();
       const count = [...demoCart.values()].reduce((sum, item) => sum + item.quantity, 0);
       const cartButton = document.getElementById("cartToggle");
-      if (cartButton) cartButton.textContent = `Cart (${count})`;
+      if (cartButton) cartButton.textContent = window.KavorixLocale?.language === "sv" ? "Varukorg (" + count + ")" : "Cart (" + count + ")";
 
       panel.replaceChildren();
       const heading = document.createElement("div");
@@ -1770,16 +1770,27 @@
       const input = document.getElementById("searchInput");
       const term = (input?.value || "").trim().toLocaleLowerCase();
       let categoryHasProducts = false;
+      let matchingProducts = 0;
       document.querySelectorAll(".product-card").forEach(card => {
         const name = card.querySelector("h3")?.textContent.trim().toLocaleLowerCase() || "";
         const category = card.dataset.productCategory || card.querySelector(".product-type")?.textContent.trim() || "";
+        const searchableText = card.textContent.toLocaleLowerCase();
         const matchesCategory = categoryMatchesProduct(activeProductCategory, category);
-        const matchesSearch = !term || name.includes(term) || category.toLocaleLowerCase().includes(term);
+        const matchesSearch = !term || searchableText.includes(term) || name.includes(term) || category.toLocaleLowerCase().includes(term);
         if (matchesCategory) categoryHasProducts = true;
+        if (matchesCategory && matchesSearch) matchingProducts++;
         card.style.display = matchesCategory && matchesSearch ? "" : "none";
       });
       const emptyState = document.getElementById("categoryEmptyState");
-      if (emptyState) emptyState.classList.toggle("is-visible", activeProductCategory !== "all" && !categoryHasProducts);
+      if (emptyState) {
+        const noSearchResults = Boolean(term) && matchingProducts === 0;
+        const noCategoryProducts = activeProductCategory !== "all" && !categoryHasProducts;
+        const isSwedish = window.KavorixLocale?.language === "sv";
+        emptyState.textContent = noSearchResults
+          ? (isSwedish ? "Inga produkter hittades. Prova en annan sökning." : "No products found. Try a different search.")
+          : (isSwedish ? "Produkter kommer snart" : "Products coming soon");
+        emptyState.classList.toggle("is-visible", noSearchResults || noCategoryProducts);
+      }
     }
 
     const categoryDrawerRoot = document.getElementById("categoryDrawerRoot");

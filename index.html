@@ -735,6 +735,103 @@
       .footer-links a { min-height: 44px; display: inline-flex; align-items: center; font-size: 12px; }
     }
 
+    /* Product cards: clean light panels over the dark catalog background. */
+    .products {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      background: #111;
+    }
+    .product-card {
+      border: 0;
+      border-radius: 10px;
+      background: #fff;
+      color: #222;
+      box-shadow: 0 1px 3px rgba(0,0,0,.12);
+    }
+    .product-card:hover { box-shadow: 0 5px 16px rgba(0,0,0,.2); }
+    .product-visual {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      min-height: 0;
+      margin: 0;
+      border-radius: 10px;
+      background: #f0f1f2;
+    }
+    .product-visual .product-photo {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .product-visual > svg.product-photo { object-fit: contain; }
+    .demo-tag {
+      top: 12px;
+      left: 0;
+      padding: 6px 10px;
+      border-radius: 0 4px 4px 0;
+      background: #173b45;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .product-info {
+      min-width: 0;
+      padding: 9px 0 2px;
+      color: #222;
+    }
+    .product-info h3 {
+      display: -webkit-box;
+      min-height: 2.55em;
+      margin: 0 0 7px;
+      overflow: hidden;
+      color: #262626;
+      font-size: 16px;
+      line-height: 1.28;
+      font-weight: 450;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+    .product-rating-row {
+      min-height: 19px;
+      margin: 0 0 7px;
+      gap: 8px;
+      color: #666;
+      font-size: 12px;
+    }
+    .product-rating-stars { gap: 1px; color: #f2a900; }
+    .product-rating-stars svg { width: 17px; height: 17px; }
+    .product-bottom {
+      display: flex;
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: flex-start;
+      flex-wrap: nowrap;
+      gap: 7px;
+      margin: 0;
+      white-space: nowrap;
+    }
+    .product-price-old { color: #999; font-size: 12px; }
+    .price { color: #222; font-size: 19px; font-weight: 500; }
+    .product-bottom .demo-button { display: none; }
+    .not-for-sale { color: #555; font-size: 11px; }
+
+    @media (max-width: 760px) {
+      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+      .product-visual { height: auto; aspect-ratio: 1 / 1; }
+      .product-visual .product-photo { height: 100%; }
+      .product-info { padding: 8px 0 2px; }
+      .product-info h3 { min-height: 2.55em; font-size: 14px; }
+      .product-rating-row { gap: 5px; font-size: 11px; }
+      .product-rating-stars svg { width: 15px; height: 15px; }
+      .product-bottom { flex-direction: row; align-items: baseline; gap: 5px; }
+      .price { font-size: 17px; }
+      .product-price-old { font-size: 11px; }
+    }
+
     /* Compact SearchBar on narrow phones; tablet and desktop sizing stays unchanged. */
     @media (max-width: 640px) {
       .search {
@@ -1083,7 +1180,7 @@
           ? `<div class="product-reviews">${reviews.map(review => `<p>${escapeProductText(review.text)}</p>`).join("")}</div>`
           : "";
         const ratingMarkup = rating > 0 && reviewCount > 0
-          ? `<div class="product-rating-row" aria-label="${rating} out of 5 stars, ${reviewCount} reviews"><span class="product-rating-stars" aria-hidden="true">${Array.from({length:5},(_,i)=>`<svg viewBox="0 0 20 20"><path d="M10 1.5l2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.52l-5.1 2.68.97-5.68L1.75 7.5l5.7-.83L10 1.5z" opacity="${i < Math.round(rating) ? 1 : .28}"/></svg>`).join("")}</span><span>${reviewCount.toLocaleString("en-US")} reviews</span></div>`
+          ? `<div class="product-rating-row" aria-label="${rating} out of 5 stars, ${reviewCount} reviews"><span class="product-rating-stars" aria-hidden="true">${Array.from({length:5},(_,i)=>`<svg viewBox="0 0 20 20"><path d="M10 1.5l2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.52l-5.1 2.68.97-5.68L1.75 7.5l5.7-.83L10 1.5z" opacity="${i < Math.round(rating) ? 1 : .28}"/></svg>`).join("")}</span><span>${reviewCount.toLocaleString("en-US")}</span></div>`
           : "";
         const oldPrice = Number.isFinite(Number(product.oldPrice)) && Number(product.oldPrice) > Number(product.price) ? Number(product.oldPrice) : null;
         return `

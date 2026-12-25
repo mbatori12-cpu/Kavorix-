@@ -860,106 +860,74 @@
     .product-detail-backdrop { padding: 0; background: #fff; }
     .product-detail-panel { width: 100%; height: 100%; max-height: 100%; border-radius: 0; box-shadow: none; padding: 66px max(16px, calc((100% - 1000px) / 2)) 40px; }
 
-    /* Root-mounted category drawer. Keep these rules outside all media queries. */
+    /* All menu: grouped navigation, independent from the storefront sections. */
     .all-drawer-trigger {
-      flex: 0 0 auto;
-      min-height: 34px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 0 14px;
-      border: 0;
-      border-radius: 6px;
-      background: #111827;
-      color: #fff;
-      font: inherit;
-      font-size: 12px;
-      font-weight: 750;
-      cursor: pointer;
+      flex: 0 0 auto; min-height: 34px; display: inline-flex; align-items: center;
+      gap: 8px; padding: 0 14px; border: 0; border-radius: 6px;
+      background: #111827; color: #fff; font: inherit; font-size: 12px;
+      font-weight: 750; cursor: pointer;
     }
     #categoryDrawerRoot { position: static; }
     .category-drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 40;
-      background: rgba(0,0,0,.6);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
+      position: fixed; inset: 0; z-index: 40; background: rgba(17,24,39,.48);
+      opacity: 0; visibility: hidden; pointer-events: none;
       transition: opacity .2s ease, visibility .2s ease;
     }
     .category-drawer-panel {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 100vh;
-      height: 100dvh;
-      max-height: 100dvh;
-      width: 20rem;
-      max-width: 85vw;
-      z-index: 50;
-      display: flex;
-      flex-direction: column;
-      background: #fff;
-      box-shadow: 12px 0 32px rgba(0,0,0,.2);
-      transform: translateX(-100%);
-      transition: transform .22s ease;
+      position: fixed; top: 0; left: 0; height: 100vh; height: 100dvh;
+      max-height: 100dvh; width: min(430px, 100%); max-width: 100%;
+      z-index: 50; display: flex; flex-direction: column; background: #fff;
+      box-shadow: 12px 0 32px rgba(0,0,0,.16);
+      transform: translateX(-100%); transition: transform .22s ease;
+      padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);
     }
     .category-drawer-header {
-      flex: 0 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 64px;
-      padding: 12px 18px;
-      border-bottom: 1px solid #e5e7eb;
-      background: #fff;
+      flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; padding: 17px 20px; border-bottom: 1px solid var(--line); background: #fff;
     }
-    .category-drawer-header h2 {
-      margin: 0;
-      color: #111827;
-      font-size: 18px;
-      font-weight: 750;
-    }
+    .category-drawer-welcome { min-width: 0; }
+    .category-drawer-welcome strong { display: block; color: #111827; font-size: 19px; }
+    .category-drawer-welcome span { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
     .category-drawer-close {
-      flex: 0 0 auto;
-      width: 40px;
-      height: 40px;
-      border: 0;
-      border-radius: 6px;
-      background: #f3f4f6;
-      color: #111827;
-      font-size: 20px;
-      cursor: pointer;
+      flex: 0 0 auto; width: 42px; height: 42px; border: 1px solid var(--line);
+      border-radius: 7px; background: #fff; color: #111827; font-size: 23px; cursor: pointer;
     }
     .category-drawer-body {
-      flex: 1 1 auto;
-      min-height: 0;
-      overflow-y: auto;
-      overscroll-behavior: contain;
+      flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
     }
-    .category-drawer-list {
-      display: flex;
-      flex-direction: column;
-      padding: 8px 0;
+    .category-drawer-section { padding: 19px 0 12px; border-bottom: 1px solid var(--line); }
+    .category-drawer-section h3 {
+      margin: 0 20px 8px; color: #111827; font-size: 17px; font-weight: 800;
     }
-    .category-drawer-list a {
-      display: flex;
-      align-items: center;
-      min-height: 52px;
-      padding: 0 20px;
-      border-bottom: 1px solid #f1f2f4;
-      color: #1f2937;
-      font-size: 14px;
-      font-weight: 650;
+    .category-drawer-list { display: flex; flex-direction: column; padding: 0; }
+    .category-drawer-list a, .category-drawer-action {
+      position: relative; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; width: 100%; min-height: 48px; padding: 0 22px 0 20px;
+      border: 0; background: #fff; color: #202733; text-align: left;
+      font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer;
     }
-    .category-drawer-list a:hover { background: #f8fafc; color: var(--blue); }
+    .category-drawer-list a::after {
+      content: ""; width: 9px; height: 9px; flex: 0 0 9px;
+      border-top: 2px solid #87909a; border-right: 2px solid #87909a;
+      transform: rotate(45deg); margin-right: 2px;
+    }
+    .category-drawer-list a:hover, .category-drawer-action:hover { background: #f7f8fa; color: var(--blue); }
+    .category-drawer-action::after {
+      content: ""; width: 9px; height: 9px; border-right: 2px solid #87909a;
+      border-bottom: 2px solid #87909a; transform: rotate(45deg); margin: -5px 3px 0 0;
+    }
+    .category-drawer-action[aria-expanded="true"]::after { transform: rotate(225deg); margin-top: 5px; }
+    .category-drawer-help .category-drawer-list a::after { display: none; }
+    .category-drawer-help .category-drawer-list a { min-height: 50px; }
+    .category-drawer-empty {
+      display: none; margin: 12px 0 0; padding: 22px 16px;
+      border: 1px solid var(--line); border-radius: 8px; color: var(--muted);
+      background: #fff; text-align: center; font-size: 14px;
+    }
+    .category-drawer-empty.is-visible { display: block; }
     #categoryDrawerRoot.is-open .category-drawer-backdrop {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
+      opacity: 1; visibility: visible; pointer-events: auto;
     }
     #categoryDrawerRoot.is-open .category-drawer-panel { transform: translateX(0); }
   </style>
@@ -995,20 +963,39 @@
 
   <div id="categoryDrawerRoot">
     <div class="category-drawer-backdrop" data-drawer-close aria-hidden="true"></div>
-    <aside class="category-drawer-panel" id="categoryDrawer" role="dialog" aria-modal="true" aria-labelledby="categoryDrawerTitle" aria-hidden="true" inert>
+    <aside class="category-drawer-panel" id="categoryDrawer" role="dialog" aria-modal="true" aria-label="Kavorix menu" aria-hidden="true" inert>
       <div class="category-drawer-header">
-        <h2 id="categoryDrawerTitle">All categories</h2>
-        <button class="category-drawer-close" type="button" aria-label="Close categories" data-drawer-close>✕</button>
+        <div class="category-drawer-welcome">
+          <strong>Hello, sign in</strong>
+          <span>Coming soon</span>
+        </div>
+        <button class="category-drawer-close" type="button" aria-label="Close menu" data-drawer-close>×</button>
       </div>
       <div class="category-drawer-body">
-        <nav class="category-drawer-list" aria-label="All product categories">
-          <a href="#products" data-filter-category="all">All</a>
-          <a href="#products" data-filter-category="Technology">Electronics</a>
-          <a href="#products" data-filter-category="Home & Living">Home &amp; Kitchen</a>
-          <a href="#products" data-filter-category="Travel">Luggage &amp; Travel Gear</a>
-          <a href="#products" data-filter-category="Accessories">Accessories</a>
-          <a href="#products" data-filter-category="Daily Essentials">Everyday Essentials</a>
-        </nav>
+        <section class="category-drawer-section">
+          <h3>Shop by Department</h3>
+          <nav class="category-drawer-list" aria-label="Shop by department">
+            <a href="#products" data-filter-category="all">All</a>
+            <a href="#products" data-filter-category="Car Electronics">Car Electronics</a>
+            <a href="#products" data-filter-category="Electronics">Electronics</a>
+            <a href="#products" data-filter-category="Home & Kitchen">Home &amp; Kitchen</a>
+            <button class="category-drawer-action" id="categorySeeAll" type="button" aria-expanded="false" aria-controls="categoryMore">See all</button>
+            <div class="category-drawer-list" id="categoryMore" hidden>
+              <a href="#products" data-filter-category="Luggage & Travel Gear">Luggage &amp; Travel Gear</a>
+              <a href="#products" data-filter-category="Accessories">Accessories</a>
+              <a href="#products" data-filter-category="Everyday Essentials">Everyday Essentials</a>
+            </div>
+          </nav>
+        </section>
+        <section class="category-drawer-section category-drawer-help">
+          <h3>Help &amp; Settings</h3>
+          <nav class="category-drawer-list" aria-label="Help and settings">
+            <a href="#account" onclick="demoAccountNotice(event)">Your Account</a>
+            <a href="#language" onclick="demoFooterLink(event, 'Language settings')">English</a>
+            <a href="#country" onclick="demoFooterLink(event, 'Country/region settings')">Sweden</a>
+            <a href="#contact" onclick="demoFooterLink(event, 'Customer Service')">Customer Service</a>
+          </nav>
+        </section>
       </div>
     </aside>
   </div>
@@ -1135,6 +1122,7 @@
         </select>
       </div>
       <div class="products" aria-live="polite"></div>
+      <p class="category-drawer-empty" id="categoryEmptyState" role="status">Products coming soon</p>
       <div class="note">Store preview. Checkout and payments are not available.</div>
     </section>
   </main>
@@ -1767,16 +1755,34 @@
     }
     let activeProductCategory = "all";
 
+    function categoryMatchesProduct(selected, category) {
+      const normalized = String(category || "").trim().toLocaleLowerCase();
+      const aliases = {
+        "car electronics": ["car electronics"],
+        "electronics": ["electronics", "technology", "car electronics"],
+        "home & kitchen": ["home & kitchen", "home & living"],
+        "luggage & travel gear": ["luggage & travel gear", "travel"],
+        "accessories": ["accessories"],
+        "everyday essentials": ["everyday essentials", "daily essentials"]
+      };
+      if (selected === "all") return true;
+      return (aliases[String(selected).toLocaleLowerCase()] || [String(selected).toLocaleLowerCase()]).includes(normalized);
+    }
+
     function applyDemoProductFilters() {
       const input = document.getElementById("searchInput");
       const term = (input?.value || "").trim().toLocaleLowerCase();
+      let categoryHasProducts = false;
       document.querySelectorAll(".product-card").forEach(card => {
         const name = card.querySelector("h3")?.textContent.trim().toLocaleLowerCase() || "";
         const category = card.querySelector(".product-type")?.textContent.trim() || "";
-        const matchesCategory = activeProductCategory === "all" || category === activeProductCategory || (activeProductCategory === "Technology" && /electronics/i.test(category));
+        const matchesCategory = categoryMatchesProduct(activeProductCategory, category);
         const matchesSearch = !term || name.includes(term) || category.toLocaleLowerCase().includes(term);
+        if (matchesCategory) categoryHasProducts = true;
         card.style.display = matchesCategory && matchesSearch ? "" : "none";
       });
+      const emptyState = document.getElementById("categoryEmptyState");
+      if (emptyState) emptyState.classList.toggle("is-visible", activeProductCategory !== "all" && !categoryHasProducts);
     }
 
     const categoryDrawerRoot = document.getElementById("categoryDrawerRoot");
@@ -1847,6 +1853,14 @@
         if (link.closest("#categoryDrawer")) setCategoryDrawer(false);
         document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" });
       });
+    });
+
+    const categorySeeAll = document.getElementById("categorySeeAll");
+    const categoryMore = document.getElementById("categoryMore");
+    categorySeeAll?.addEventListener("click", () => {
+      const expanded = categorySeeAll.getAttribute("aria-expanded") !== "true";
+      categorySeeAll.setAttribute("aria-expanded", String(expanded));
+      if (categoryMore) categoryMore.hidden = !expanded;
     });
 
     document.getElementById("searchInput")?.addEventListener("input", applyDemoProductFilters);

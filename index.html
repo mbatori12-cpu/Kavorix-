@@ -65,32 +65,55 @@
     .logo span { color: var(--blue); }
     .search {
       display: flex;
+      align-items: center;
+      gap: 0;
       width: 100%;
-      height: 44px;
-      border: 1px solid #d1d5db;
-      border-radius: 7px;
+      height: 52px;
+      padding: 0 8px;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
       overflow: hidden;
-      background: white;
+      background: #fff;
+      box-sizing: border-box;
     }
     .search input {
       min-width: 0;
       flex: 1;
+      height: 100%;
       border: 0;
       outline: 0;
-      padding: 0 15px;
-      color: var(--ink);
-      font-size: 14px;
+      padding: 0 12px;
+      color: #222;
+      background: #fff;
+      font-size: 16px;
+      box-shadow: none;
     }
-    .search input::placeholder { color: #9ca3af; }
+    .search input::placeholder { color: #777; opacity: 1; }
     .search button {
-      width: 50px;
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
       border: 0;
-      background: var(--blue);
-      color: white;
+      border-radius: 8px;
+      background: #fff;
+      color: #777;
       cursor: pointer;
-      font-size: 18px;
     }
-    .search button:hover { background: var(--blue-dark); }
+    .search button:hover { background: #f3f4f6; }
+    .search .search-submit { order: -1; }
+    .search .search-tool:disabled {
+      color: #888;
+      background: #fff;
+      opacity: 1;
+      cursor: not-allowed;
+    }
+    .search svg { width: 25px; height: 25px; display: block; }
+    .search .search-submit svg { width: 27px; height: 27px; stroke-width: 2; }
+    .search .search-tool svg { width: 26px; height: 26px; stroke-width: 2; }
     .header-actions {
       display: flex;
       align-items: center;
@@ -806,8 +829,16 @@
     <div class="header-main">
       <a class="logo" href="#home" aria-label="Kavorix home">KAVORIX<span>.</span></a>
       <form class="search" role="search" onsubmit="event.preventDefault(); demoSearch();">
-        <input id="searchInput" type="search" placeholder="Search all products" aria-label="Search products">
-        <button type="submit" aria-label="Search">⌕</button>
+        <button class="search-submit" type="submit" aria-label="Search Kavorix">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.2"></circle><path d="m16.2 16.2 5 5"></path></svg>
+        </button>
+        <input id="searchInput" type="search" placeholder="Search Kavorix..." aria-label="Search products">
+        <button class="search-tool" type="button" aria-label="Camera and visual search unavailable" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"></path><rect x="7" y="7" width="10" height="10" rx="3"></rect><circle cx="12" cy="12" r="2.2"></circle></svg>
+        </button>
+        <button class="search-tool" type="button" aria-label="Voice search unavailable" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="13" rx="4"></rect><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3M9 22h6"></path></svg>
+        </button>
       </form>
       <div class="header-actions">
         <a class="header-link" href="#cart" id="cartToggle" aria-controls="demoCart" aria-expanded="false" onclick="toggleDemoCart(event)">Cart (0)</a>

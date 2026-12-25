@@ -984,11 +984,6 @@
     <nav class="category-nav" aria-label="Product categories">
       <div class="category-nav-inner">
         <button class="all-drawer-trigger" type="button" aria-controls="categoryDrawer" aria-expanded="false"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>All</span></button>
-        <a href="#products" data-filter-category="Technology">Electronics</a>
-        <a href="#products" data-filter-category="Home & Living">Home &amp; Kitchen</a>
-        <a href="#products" data-filter-category="Travel">Luggage &amp; Travel Gear</a>
-        <a href="#products" data-filter-category="Accessories">Accessories</a>
-        <a href="#products" data-filter-category="Daily Essentials">Everyday Essentials</a>
       </div>
     </nav>
   </header>
@@ -1003,11 +998,6 @@
       <div class="category-drawer-body">
         <nav class="category-drawer-list" aria-label="All product categories">
           <a href="#products" data-filter-category="all">All</a>
-          <a href="#products" data-filter-category="Technology">Electronics</a>
-          <a href="#products" data-filter-category="Home & Living">Home &amp; Kitchen</a>
-          <a href="#products" data-filter-category="Travel">Luggage &amp; Travel Gear</a>
-          <a href="#products" data-filter-category="Accessories">Accessories</a>
-          <a href="#products" data-filter-category="Daily Essentials">Everyday Essentials</a>
         </nav>
       </div>
     </aside>
@@ -1062,61 +1052,7 @@
         </div>
         <p>Explore popular categories</p>
       </div>
-      <div class="category-grid">
-        <a class="category-card" href="#products" data-filter-category="Technology">
-          <div class="category-image">
-            <svg viewBox="0 0 240 145" role="img" aria-label="Technology category illustration">
-              <rect width="240" height="145" fill="#eff6ff"/>
-              <circle cx="120" cy="72" r="55" fill="#dbeafe"/>
-              <rect x="91" y="24" width="58" height="96" rx="10" fill="#111827"/>
-              <rect x="96" y="31" width="48" height="82" rx="6" fill="#60a5fa"/>
-              <circle cx="120" cy="103" r="4" fill="#eff6ff"/>
-              <path d="M105 63h30M120 48v30" stroke="#eff6ff" stroke-width="4" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="category-label"><span>Technology</span><span>›</span></div>
-        </a>
-        <a class="category-card" href="#products" data-filter-category="Home & Living">
-          <div class="category-image">
-            <svg viewBox="0 0 240 145" role="img" aria-label="Home and living category illustration">
-              <rect width="240" height="145" fill="#f5f7fb"/>
-              <circle cx="120" cy="72" r="55" fill="#e5e7eb"/>
-              <path d="M72 70 120 31l48 39v48H72z" fill="#2563eb"/>
-              <path d="M103 118V82h34v36" fill="#dbeafe"/>
-              <rect x="83" y="78" width="14" height="18" rx="2" fill="#bfdbfe"/>
-              <rect x="143" y="78" width="14" height="18" rx="2" fill="#bfdbfe"/>
-            </svg>
-          </div>
-          <div class="category-label"><span>Home & Living</span><span>›</span></div>
-        </a>
-        <a class="category-card" href="#products" data-filter-category="Travel">
-          <div class="category-image">
-            <svg viewBox="0 0 240 145" role="img" aria-label="Travel category illustration">
-              <rect width="240" height="145" fill="#eff6ff"/>
-              <circle cx="120" cy="72" r="55" fill="#dbeafe"/>
-              <rect x="77" y="50" width="86" height="69" rx="10" fill="#2563eb"/>
-              <path d="M101 50V39a19 19 0 0 1 38 0v11" fill="none" stroke="#111827" stroke-width="8"/>
-              <path d="M120 63v43" stroke="#bfdbfe" stroke-width="4" stroke-linecap="round"/>
-              <circle cx="89" cy="123" r="5" fill="#111827"/>
-              <circle cx="151" cy="123" r="5" fill="#111827"/>
-            </svg>
-          </div>
-          <div class="category-label"><span>Travel</span><span>›</span></div>
-        </a>
-        <a class="category-card" href="#products" data-filter-category="Accessories">
-          <div class="category-image">
-            <svg viewBox="0 0 240 145" role="img" aria-label="Accessories category illustration">
-              <rect width="240" height="145" fill="#f5f7fb"/>
-              <circle cx="120" cy="72" r="55" fill="#e5e7eb"/>
-              <path d="M83 51h74l-7 67H90z" fill="#2563eb"/>
-              <path d="M101 51V40a19 19 0 0 1 38 0v11" fill="none" stroke="#111827" stroke-width="7"/>
-              <path d="M104 79h32" stroke="#dbeafe" stroke-width="4" stroke-linecap="round"/>
-              <circle cx="120" cy="96" r="5" fill="#dbeafe"/>
-            </svg>
-          </div>
-          <div class="category-label"><span>Accessories</span><span>›</span></div>
-        </a>
-      </div>
+      <div class="category-grid"></div>
     </section>
 
     <section class="section products-section" id="products">
@@ -1178,7 +1114,7 @@
           : "";
         const oldPrice = Number.isFinite(Number(product.oldPrice)) && Number(product.oldPrice) > Number(product.price) ? Number(product.oldPrice) : null;
         return `
-          <article class="product-card" data-product-id="${escapeProductText(product.id)}">
+          <article class="product-card" data-product-id="${escapeProductText(product.id)}" data-category="${escapeProductText(product.category || "")}">
             <div class="product-visual" role="button" tabindex="0" aria-label="View ${escapeProductText(product.name)}">
               <span class="demo-tag">Kavorix Choice</span>
               ${product.image ? `<img class="product-photo" src="${escapeProductText(product.image)}" alt="${escapeProductText(product.name)}" loading="lazy">` : ""}
@@ -1198,6 +1134,56 @@
       }).join("");
     }
     renderProductCatalog();
+    // Build category navigation and cards only from categories with catalog products.
+    function renderProductCategories() {
+      const categories = [];
+      const seen = new Set();
+      KAVORIX_PRODUCTS.forEach(product => {
+        const category = typeof product.category === "string" ? product.category.trim() : "";
+        const key = category.toLocaleLowerCase();
+        if (category && !seen.has(key)) {
+          seen.add(key);
+          categories.push(category);
+        }
+      });
+
+      const nav = document.querySelector(".category-nav-inner");
+      if (nav) {
+        const allTrigger = nav.querySelector(".all-drawer-trigger");
+        const triggerMarkup = allTrigger ? allTrigger.outerHTML : "";
+        nav.innerHTML = triggerMarkup + categories.map(category =>
+          `<a href="#products" data-filter-category="${escapeProductText(category)}">${escapeProductText(category)}</a>`
+        ).join("");
+      }
+
+      const drawerList = document.querySelector(".category-drawer-list");
+      if (drawerList) {
+        drawerList.innerHTML = '<a href="#products" data-filter-category="all">All</a>' + categories.map(category =>
+          `<a href="#products" data-filter-category="${escapeProductText(category)}">${escapeProductText(category)}</a>`
+        ).join("");
+      }
+
+      const categoryGrid = document.querySelector(".category-grid");
+      if (categoryGrid) {
+        categoryGrid.innerHTML = categories.map(category => {
+          const safeCategory = escapeProductText(category);
+          const initial = escapeProductText(category.slice(0, 1).toLocaleUpperCase());
+          return `<a class="category-card" href="#products" data-filter-category="${safeCategory}">
+            <div class="category-image" aria-hidden="true">
+              <svg viewBox="0 0 240 145" focusable="false">
+                <rect width="240" height="145" fill="#eff6ff"/>
+                <circle cx="120" cy="72" r="52" fill="#dbeafe"/>
+                <circle cx="120" cy="72" r="36" fill="#2563eb"/>
+                <text x="120" y="86" text-anchor="middle" font-size="40" font-weight="800" fill="#ffffff">${initial}</text>
+              </svg>
+            </div>
+            <div class="category-label"><span>${safeCategory}</span><span>›</span></div>
+          </a>`;
+        }).join("");
+      }
+    }
+
+    renderProductCategories();
 
     const productSortSelect = document.getElementById("productSort");
     if (productSortSelect && productsGridElement) {
@@ -1772,8 +1758,8 @@
       const term = (input?.value || "").trim().toLocaleLowerCase();
       document.querySelectorAll(".product-card").forEach(card => {
         const name = card.querySelector("h3")?.textContent.trim().toLocaleLowerCase() || "";
-        const category = card.querySelector(".product-type")?.textContent.trim() || "";
-        const matchesCategory = activeProductCategory === "all" || category === activeProductCategory || (activeProductCategory === "Technology" && /electronics/i.test(category));
+        const category = card.dataset.category || "";
+        const matchesCategory = activeProductCategory === "all" || category === activeProductCategory;
         const matchesSearch = !term || name.includes(term) || category.toLocaleLowerCase().includes(term);
         card.style.display = matchesCategory && matchesSearch ? "" : "none";
       });

@@ -1166,7 +1166,7 @@
           : "";
         const oldPrice = Number.isFinite(Number(product.oldPrice)) && Number(product.oldPrice) > Number(product.price) ? Number(product.oldPrice) : null;
         return `
-          <article class="product-card" data-product-id="${escapeProductText(product.id)}">
+          <article class="product-card" data-product-id="${escapeProductText(product.id)}" data-product-category="${escapeProductText(product.category || "")}">
             <div class="product-visual" role="button" tabindex="0" aria-label="View ${escapeProductText(product.name)}">
               <span class="demo-tag">Kavorix Choice</span>
               ${product.image ? `<img class="product-photo" src="${escapeProductText(product.image)}" alt="${escapeProductText(product.name)}" loading="lazy">` : ""}
@@ -1775,7 +1775,7 @@
       let categoryHasProducts = false;
       document.querySelectorAll(".product-card").forEach(card => {
         const name = card.querySelector("h3")?.textContent.trim().toLocaleLowerCase() || "";
-        const category = card.querySelector(".product-type")?.textContent.trim() || "";
+        const category = card.dataset.productCategory || card.querySelector(".product-type")?.textContent.trim() || "";
         const matchesCategory = categoryMatchesProduct(activeProductCategory, category);
         const matchesSearch = !term || name.includes(term) || category.toLocaleLowerCase().includes(term);
         if (matchesCategory) categoryHasProducts = true;

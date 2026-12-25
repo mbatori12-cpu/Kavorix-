@@ -314,8 +314,11 @@
     .products-section { padding-top: 16px; }
     .products {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #111;
     }
     .product-sort {
       display: flex;
@@ -352,21 +355,27 @@
       font-size: 12px;
     }
     .product-card {
+      min-width: 0;
       overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      background: white;
+      border: 1px solid #343434;
+      border-radius: 11px;
+      background: #1c1c1c;
+      color: #f5f5f5;
       transition: transform .2s, box-shadow .2s;
     }
     .product-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(17,24,39,.07);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,.24);
     }
     .product-visual {
-      min-height: 190px;
+      min-height: 0;
+      height: 150px;
+      margin: 8px 8px 0;
       display: grid;
       place-items: center;
-      background: var(--soft);
+      overflow: hidden;
+      border-radius: 8px;
+      background: #e5e7eb;
       position: relative;
     }
     .product-visual svg { width: 125px; height: 125px; pointer-events: none; }
@@ -402,28 +411,39 @@
       font-weight: 850;
       letter-spacing: .1em;
     }
-    .product-info { padding: 14px; }
-    .product-type {
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 750;
-      letter-spacing: .09em;
-      text-transform: uppercase;
+    .product-info { min-width: 0; padding: 10px; }
+    .product-type, .stock-label, .product-data-description { display: none; }
+    .product-info h3 {
+      display: -webkit-box;
+      min-height: 2.7em;
+      margin: 0 0 6px;
+      overflow: hidden;
+      color: #f5f5f5;
+      font-size: 13px;
+      line-height: 1.35;
+      font-weight: 650;
+      cursor: pointer;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
     }
-    .product-info h3 { margin: 7px 0 6px; font-size: 15px; cursor: pointer; }
-    .product-data-description { margin: 7px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
-    .not-for-sale { color: #6b7280; font-size: 12px; font-weight: 700; }
-    .product-reviews { margin-top: 8px; color: var(--muted); font-size: 12px; }
+    .product-data-description { margin: 7px 0 0; color: #c8c8c8; font-size: 12px; line-height: 1.55; }
+    .not-for-sale { color: #c7c7c7; font-size: 11px; font-weight: 700; }
+    .product-reviews { margin: 0 0 7px; color: #ddd; font-size: 11px; }
     .product-reviews p { margin: 5px 0; }
+    .product-rating-row { display: flex; align-items: center; gap: 5px; min-height: 16px; margin: 0 0 7px; color: #d7d7d7; font-size: 11px; }
+    .product-rating-stars { display: inline-flex; gap: 1px; color: #f59e0b; }
+    .product-rating-stars svg { width: 12px; height: 12px; fill: currentColor; }
     .product-bought { margin-top: 2px; }
     .product-bottom {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 13px;
+      align-items: baseline;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 0;
     }
-    .price { font-size: 14px; font-weight: 800; }
+    .product-price-old { color: #aaa; font-size: 11px; text-decoration: line-through; }
+    .price { color: #fff; font-size: 15px; font-weight: 800; }
     .demo-button {
       padding: 8px 10px;
       border: 1px solid var(--blue);
@@ -1057,23 +1077,28 @@
         const stockKnown = Boolean(product.stockStatus);
         const notForSale = product.notForSale === true || /not for sale/i.test(product.description || "");
         const reviewCount = Number.isInteger(Number(product.reviewCount)) ? Number(product.reviewCount) : 0;
+        const rating = Number.isFinite(Number(product.rating)) && Number(product.rating) > 0 ? Math.max(0, Math.min(5, Number(product.rating))) : 0;
         const reviews = Array.isArray(product.reviews) ? product.reviews.filter(review => review && review.text) : [];
         const reviewMarkup = reviews.length
           ? `<div class="product-reviews">${reviews.map(review => `<p>${escapeProductText(review.text)}</p>`).join("")}</div>`
           : "";
+        const ratingMarkup = rating > 0 && reviewCount > 0
+          ? `<div class="product-rating-row" aria-label="${rating} out of 5 stars, ${reviewCount} reviews"><span class="product-rating-stars" aria-hidden="true">${Array.from({length:5},(_,i)=>`<svg viewBox="0 0 20 20"><path d="M10 1.5l2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.52l-5.1 2.68.97-5.68L1.75 7.5l5.7-.83L10 1.5z" opacity="${i < Math.round(rating) ? 1 : .28}"/></svg>`).join("")}</span><span>${reviewCount.toLocaleString("en-US")} reviews</span></div>`
+          : "";
+        const oldPrice = Number.isFinite(Number(product.oldPrice)) && Number(product.oldPrice) > Number(product.price) ? Number(product.oldPrice) : null;
         return `
           <article class="product-card" data-product-id="${escapeProductText(product.id)}">
             <div class="product-visual" role="button" tabindex="0" aria-label="View ${escapeProductText(product.name)}">
-              <span class="demo-tag">PREVIEW ITEM</span>
+              <span class="demo-tag">Kavorix Choice</span>
               ${product.image ? `<img class="product-photo" src="${escapeProductText(product.image)}" alt="${escapeProductText(product.name)}" loading="lazy">` : ""}
             </div>
             <div class="product-info">
-              ${product.category ? `<span class="product-type">${escapeProductText(product.category)}</span>` : ""}
-              ${stockKnown ? `<span class="stock-label">${escapeProductText(product.stockStatus)}</span>` : ""}
               <h3 role="button" tabindex="0">${escapeProductText(product.name)}</h3>
+              ${ratingMarkup}
               ${reviewMarkup}
               ${product.description ? `<p class="product-data-description">${escapeProductText(product.description)}</p>` : ""}
               <div class="product-bottom">
+                ${oldPrice !== null ? `<span class="product-price-old">${formatCurrency(oldPrice)}</span>` : ""}
                 ${priceKnown ? `<span class="price" data-eur-price="${Number(product.price).toFixed(2)}">${formatCurrency(Number(product.price))}</span>` : ""}
                 ${notForSale ? `<span class="not-for-sale">Not for sale</span>` : `<button class="demo-button" type="button" onclick="addDemoCart(this)">Add to cart</button>`}
               </div>

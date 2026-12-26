@@ -7,6 +7,7 @@
   const isSwedish = language === "sv";
 
   const translations = {
+    "Themes": "Teman",
     "Kavorix | Everyday Essentials": "Kavorix | Vardagliga produkter",
     "Welcome to Kavorix": "Välkommen till Kavorix",
     "Search Kavorix": "Sök på Kavorix",

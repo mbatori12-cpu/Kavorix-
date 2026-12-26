@@ -99,19 +99,6 @@ body {
   background: #031b0e !important;
   color: #fff !important;
 }
-.hero {
-  background: linear-gradient(118deg, rgba(240,249,239,.82), rgba(207,231,210,.76));
-  border: 1px solid var(--glass-border);
-  box-shadow: 0 12px 34px rgba(18,73,37,.09);
-}
-.hero-products:before { background: rgba(255,255,255,.44); }
-.hero-product {
-  background: rgba(249,255,249,.58);
-  border-color: rgba(255,255,255,.86);
-  box-shadow: 0 14px 32px rgba(17,79,39,.14);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-}
 .primary-button, .demo-button {
   background: var(--sage);
   border-color: var(--sage);
@@ -143,7 +130,7 @@ body {
   backdrop-filter: blur(14px);
 }
 .product-info h3, .price { color: #173324; }
-.product-reviews, .product-rating-row { color: #4f6656; }
+.product-reviews { color: #4f6656; }
 .product-data-description, .not-for-sale { color: #52685a; }
 .product-visual { background: rgba(226,239,226,.82); }
 .product-sort select, .cart-close, .cart-qty-button, .cart-remove, .cart-continue {
@@ -224,7 +211,7 @@ body {
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
   }
-  .product-card, .category-card, .hero-product {
+  .product-card, .category-card {
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
   }
@@ -534,27 +521,16 @@ html:is(.theme-ocean,.theme-light,.theme-lavender) #categoryDrawerRoot .category
 html:is(.theme-ocean,.theme-light,.theme-lavender) #categoryDrawerRoot .category-drawer-welcome span {
   color: var(--preset-border) !important;
 }
-html:is(.theme-ocean,.theme-light,.theme-lavender) .hero {
-  background: linear-gradient(118deg, var(--preset-glass-strong), var(--preset-soft)) !important;
-  border: 1px solid var(--preset-border) !important;
-  color: var(--preset-ink);
-  box-shadow: 0 12px 34px var(--preset-shadow);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-}
 html:is(.theme-ocean,.theme-light,.theme-lavender) .eyebrow,
 html:is(.theme-ocean,.theme-light,.theme-lavender) .logo span,
 html:is(.theme-ocean,.theme-light,.theme-lavender) .back-to-top {
   color: var(--preset-primary) !important;
 }
-html:is(.theme-ocean,.theme-light,.theme-lavender) .hero-copy p,
 html:is(.theme-ocean,.theme-light,.theme-lavender) .product-reviews,
-html:is(.theme-ocean,.theme-light,.theme-lavender) .product-rating-row,
 html:is(.theme-ocean,.theme-light,.theme-lavender) .product-data-description,
 html:is(.theme-ocean,.theme-light,.theme-lavender) .not-for-sale {
   color: var(--preset-muted) !important;
 }
-html:is(.theme-ocean,.theme-light,.theme-lavender) .hero-product,
 html:is(.theme-ocean,.theme-light,.theme-lavender) .category-card,
 html:is(.theme-ocean,.theme-light,.theme-lavender) .product-card {
   background: var(--preset-glass) !important;

@@ -276,19 +276,6 @@
       height: 190px;
       max-width: 100%;
     }
-    .demo-tag {
-      pointer-events: none;
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      padding: 5px 8px;
-      border-radius: 4px;
-      background: white;
-      color: var(--blue);
-      font-size: 9px;
-      font-weight: 850;
-      letter-spacing: .1em;
-    }
     .product-info { min-width: 0; padding: 10px; }
     .product-type, .stock-label, .product-data-description { display: none; }
     .product-info h3 {
@@ -308,9 +295,6 @@
     .not-for-sale { color: #c7c7c7; font-size: 11px; font-weight: 700; }
     .product-reviews { margin: 0 0 7px; color: #ddd; font-size: 11px; }
     .product-reviews p { margin: 5px 0; }
-    .product-rating-row { display: flex; align-items: center; gap: 5px; min-height: 16px; margin: 0 0 7px; color: #d7d7d7; font-size: 11px; }
-    .product-rating-stars { display: inline-flex; gap: 1px; color: #f59e0b; }
-    .product-rating-stars svg { width: 12px; height: 12px; fill: currentColor; }
     .product-bought { margin-top: 2px; }
     .product-bottom {
       display: flex;
@@ -748,18 +732,6 @@
       object-position: center;
     }
     .product-visual > svg.product-photo { object-fit: contain; }
-    .demo-tag {
-      top: 12px;
-      left: 0;
-      padding: 6px 10px;
-      border-radius: 0 4px 4px 0;
-      background: #173b45;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0;
-      text-transform: none;
-    }
     .product-info {
       min-width: 0;
       padding: 9px 0 2px;
@@ -777,15 +749,6 @@
       -webkit-box-orient: vertical;
       -webkit-line-clamp: 2;
     }
-    .product-rating-row {
-      min-height: 19px;
-      margin: 0 0 7px;
-      gap: 8px;
-      color: #666;
-      font-size: 12px;
-    }
-    .product-rating-stars { gap: 1px; color: #f2a900; }
-    .product-rating-stars svg { width: 17px; height: 17px; }
     .product-bottom {
       display: flex;
       flex-direction: row;
@@ -807,8 +770,6 @@
       .product-visual .product-photo { height: 100%; }
       .product-info { padding: 8px 0 2px; }
       .product-info h3 { min-height: 2.55em; font-size: 14px; }
-      .product-rating-row { gap: 5px; font-size: 11px; }
-      .product-rating-stars svg { width: 15px; height: 15px; }
       .product-bottom { flex-direction: row; align-items: baseline; gap: 5px; }
       .price { font-size: 17px; }
       .product-price-old { font-size: 11px; }
@@ -1033,31 +994,34 @@
     const escapeProductText = value => String(value).replace(/[&<>"']/g, char => ({
       "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
     })[char]);
+    const safeHttpsImageUrl = value => {
+      try {
+        const url = new URL(String(value));
+        return url.protocol === "https:" && !url.username && !url.password ? url.href : "";
+      } catch (error) {
+        return "";
+      }
+    };
     function renderProductCatalog() {
       if (!productsGridElement) return;
       productsGridElement.innerHTML = KAVORIX_PRODUCTS.map(product => {
         const priceKnown = Number.isFinite(Number(product.price));
         const stockKnown = Boolean(product.stockStatus);
         const notForSale = product.notForSale === true || /not for sale/i.test(product.description || "");
-        const reviewCount = Number.isInteger(Number(product.reviewCount)) ? Number(product.reviewCount) : 0;
-        const rating = Number.isFinite(Number(product.rating)) && Number(product.rating) > 0 ? Math.max(0, Math.min(5, Number(product.rating))) : 0;
+        const imageUrl = safeHttpsImageUrl(product.image);
         const reviews = Array.isArray(product.reviews) ? product.reviews.filter(review => review && review.text) : [];
         const reviewMarkup = reviews.length
           ? `<div class="product-reviews">${reviews.map(review => `<p>${escapeProductText(review.text)}</p>`).join("")}</div>`
           : "";
-        const ratingMarkup = rating > 0 && reviewCount > 0
-          ? `<div class="product-rating-row" aria-label="${rating} out of 5 stars, ${reviewCount} reviews"><span class="product-rating-stars" aria-hidden="true">${Array.from({length:5},(_,i)=>`<svg viewBox="0 0 20 20"><path d="M10 1.5l2.55 5.17 5.7.83-4.12 4.02.97 5.68L10 14.52l-5.1 2.68.97-5.68L1.75 7.5l5.7-.83L10 1.5z" opacity="${i < Math.round(rating) ? 1 : .28}"/></svg>`).join("")}</span><span>${reviewCount.toLocaleString("en-US")}</span></div>`
-          : "";
+
         const oldPrice = Number.isFinite(Number(product.oldPrice)) && Number(product.oldPrice) > Number(product.price) ? Number(product.oldPrice) : null;
         return `
           <article class="product-card" data-product-id="${escapeProductText(product.id)}" data-product-category="${escapeProductText(product.category || "")}">
             <div class="product-visual" role="button" tabindex="0" aria-label="View ${escapeProductText(product.name)}">
-              <span class="demo-tag">Kavorix Choice</span>
-              ${product.image ? `<img class="product-photo" src="${escapeProductText(product.image)}" alt="${escapeProductText(product.name)}" loading="lazy">` : ""}
+              ${imageUrl ? `<img class="product-photo" src="${escapeProductText(imageUrl)}" alt="${escapeProductText(product.name)}" loading="lazy">` : ""}
             </div>
             <div class="product-info">
               <h3 role="button" tabindex="0">${escapeProductText(product.name)}</h3>
-              ${ratingMarkup}
               ${reviewMarkup}
               ${product.description ? `<p class="product-data-description">${escapeProductText(product.description)}</p>` : ""}
               <div class="product-bottom">
@@ -1100,7 +1064,7 @@
               id: String(product.id),
               name: product.name,
               price: Number(product.price),
-              image: product.image || "",
+              image: safeHttpsImageUrl(product.image),
               quantity
             });
           });
@@ -1158,7 +1122,7 @@
         id: key,
         name: product.name,
         price: Number(product.price),
-        image: product.image || "",
+        image: safeHttpsImageUrl(product.image),
         quantity: amount
       });
       saveDemoCart();
@@ -1215,7 +1179,8 @@
           if (item.image) {
             const itemImage = document.createElement("img");
             itemImage.className = "cart-item-image";
-            itemImage.src = item.image;
+            itemImage.src = safeHttpsImageUrl(item.image);
+            if (!itemImage.src) return;
             itemImage.alt = item.name;
             itemImage.loading = "lazy";
             row.appendChild(itemImage);
@@ -1512,7 +1477,7 @@
       } else {
         const notice = document.createElement("p");
         notice.className = "not-for-sale";
-        notice.textContent = "This test product is not for sale.";
+        notice.textContent = "This product is not for sale.";
         actions.appendChild(notice);
       }
       const back = document.createElement("button");

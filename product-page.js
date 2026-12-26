@@ -39,6 +39,15 @@
     return node;
   }
 
+  function safeHttpsImageUrl(value) {
+    try {
+      const url = new URL(String(value));
+      return url.protocol === "https:" && !url.username && !url.password ? url.href : "";
+    } catch (error) {
+      return "";
+    }
+  }
+
   function section(parent, title, value) {
     if (!value || (Array.isArray(value) && !value.length)) return;
     parent.appendChild(el("h3", title));
@@ -77,20 +86,22 @@
     const layout = el("div", "", "pp");
 
     const gallery = el("div");
-    if (product.image) {
+    const imageUrls = [...new Set([product.image, ...(Array.isArray(product.images) ? product.images : [])]
+      .map(safeHttpsImageUrl).filter(Boolean))];
+    if (imageUrls.length) {
       const image = el("img");
-      image.src = product.image;
+      image.src = imageUrls[0];
       image.alt = product.name;
       gallery.appendChild(image);
       const thumbs = el("div", "", "pp-thumbs");
-      [...new Set(product.images || [product.image])].forEach(url => {
+      imageUrls.forEach(url => {
         const thumb = el("img");
         thumb.src = url;
         thumb.alt = "";
         thumb.onclick = () => { image.src = url; };
         thumbs.appendChild(thumb);
       });
-      gallery.appendChild(thumbs);
+      if (imageUrls.length > 1) gallery.appendChild(thumbs);
     }
 
     const info = el("div");
@@ -133,7 +144,7 @@
     now.type = "button";
     now.disabled = true;
     buy.append(label, add, now);
-    buy.appendChild(el("p", notForSale ? "This test product is not for sale." : "Checkout is not available yet.", "not-for-sale"));
+    buy.appendChild(el("p", notForSale ? "This product is not for sale." : "Checkout is not available yet.", "not-for-sale"));
     section(buy, "Returns", product.returnsInfo);
     const back = el("button", "Continue shopping", "pp-back");
     back.type = "button";

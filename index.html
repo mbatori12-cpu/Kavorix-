@@ -529,17 +529,60 @@
       font-size: 13px;
     }
     @media (max-width: 640px) {
-      .footer { padding: 24px 18px 14px; }
+      .footer { padding: 20px 16px 12px; }
       .footer-inner {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 18px;
-        row-gap: 18px;
+        column-gap: 14px;
+        row-gap: 10px;
       }
       .footer-brand { grid-column: 1 / -1; }
-      .footer-brand .logo { font-size: 28px; }
-      .footer-links { gap: 7px; }
-      .footer-links a { font-size: 14px; }
-      .footer-bottom { margin-top: 18px; }
+      .footer-brand .logo { font-size: 27px; }
+      .footer-links { gap: 5px; }
+      .footer-links a { font-size: 13px; min-height: 23px; }
+      .footer-bottom { margin-top: 12px; padding-top: 9px; }
+    }
+    @media (min-width: 375px) and (max-width: 430px) {
+      .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-inner > .footer-links { display: contents; }
+      .footer-inner > .footer-links[aria-label="Customer Service"] a:nth-child(1) {
+        grid-column: 1; grid-row: 2;
+      }
+      .footer-inner > .footer-links[aria-label="Customer Service"] a:nth-child(2) {
+        grid-column: 1; grid-row: 3;
+      }
+      .footer-inner > .footer-links[aria-label="Customer Service"] a:nth-child(3) {
+        grid-column: 2; grid-row: 2;
+      }
+      .footer-inner > .footer-links[aria-label="Information"] a {
+        grid-column: 2; grid-row: 3;
+      }
+      .footer-bottom { grid-column: 1 / -1; }
+    }
+    .account-notice {
+      position: fixed;
+      z-index: 120;
+      top: max(16px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      max-width: calc(100vw - 32px);
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #202d3d;
+      color: #fff;
+      box-shadow: 0 8px 28px rgba(0,0,0,.22);
+      font-size: 14px;
+    }
+    .account-notice[hidden] { display: none; }
+    .account-notice-close {
+      border: 0;
+      background: transparent;
+      color: #fff;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
     }
     .cart-backdrop {
       position: fixed;
@@ -1973,13 +2016,25 @@
     }
     function demoAccountNotice(event) {
       event.preventDefault();
-      alert("Account features are not available in this preview yet.");
+      var notice = document.getElementById("accountNotice");
+      if (notice) {
+        notice.hidden = false;
+        notice.focus();
+      }
+    }
+    function closeAccountNotice() {
+      var notice = document.getElementById("accountNotice");
+      if (notice) notice.hidden = true;
     }
     function demoFooterLink(event, section) {
       event.preventDefault();
       alert(section + " information is not available in this preview yet.");
     }
   </script>
+  <div id="accountNotice" class="account-notice" role="status" aria-live="polite" tabindex="-1" hidden>
+    <span>Sign in is coming soon</span>
+    <button type="button" class="account-notice-close" aria-label="Close notice" onclick="closeAccountNotice()">×</button>
+  </div>
   <script src="./product-page.js"></script>
 </body>
 </html>

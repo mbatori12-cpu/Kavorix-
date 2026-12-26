@@ -25,6 +25,8 @@
     "Kavorix menu": "Kavorix meny",
     "Hello, sign in": "Hej! Logga in",
     "Coming soon": "Kommer snart",
+    "Sign in is coming soon": "Inloggning kommer snart",
+    "Close notice": "Stäng meddelandet",
     "Close menu": "Stäng menyn",
     "Shop by Department": "Handla efter kategori",
     "Car Electronics": "Bilelektronik",

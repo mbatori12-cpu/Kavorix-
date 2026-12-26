@@ -320,21 +320,6 @@
       border-radius: 12px;
       background: #111;
     }
-    .product-sort {
-      display: flex;
-      justify-content: flex-end;
-      margin: 0 0 16px;
-    }
-    .product-sort select {
-      min-height: 40px;
-      max-width: 100%;
-      padding: 8px 34px 8px 11px;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      background: #fff;
-      color: var(--ink);
-      font-size: 12px;
-    }
     .stock-label {
       display: inline-flex;
       align-items: center;
@@ -1061,6 +1046,10 @@
       background: #fff; text-align: center; font-size: 14px;
     }
     .category-drawer-empty.is-visible { display: block; }
+    .products-section.is-empty .section-heading,
+    .products-section.is-empty .products,
+    .products-section.is-empty #showMoreProducts,
+    .products-section.is-empty .note { display: none; }
     #categoryDrawerRoot.is-open .category-drawer-backdrop {
       opacity: 1; visibility: visible; pointer-events: auto;
     }
@@ -1141,7 +1130,6 @@
           <span class="eyebrow">Everyday essentials, made simple.</span>
           <h1>Find something useful for every day.</h1>
           <p>Shop practical finds and everyday essentials picked to make life a little easier.</p>
-          <a class="primary-button" href="#products">Shop now</a>
         </div>
       </section>
     </div>
@@ -1153,13 +1141,6 @@
           <h2>Featured products</h2>
         </div>
         <p>Preview products</p>
-      </div>
-      <div class="product-sort">
-        <label for="productSort" class="sr-only">Sort products</label>
-        <select id="productSort" aria-label="Sort products">
-          <option value="featured">Featured</option>
-          <option value="price-low-high">Price: low to high</option>
-        </select>
       </div>
       <div class="products" aria-live="polite"></div>
       <button class="show-more-button" id="showMoreProducts" type="button" hidden>Show more</button>
@@ -1230,28 +1211,9 @@
             </div>
           </article>`;
       }).join("");
+      document.querySelector(".products-section")?.classList.toggle("is-empty", KAVORIX_PRODUCTS.length === 0);
     }
     renderProductCatalog();
-
-    const productSortSelect = document.getElementById("productSort");
-    if (productSortSelect && productsGridElement) {
-      productsGridElement.querySelectorAll(".product-card").forEach((card, index) => {
-        card.dataset.featuredIndex = String(index);
-      });
-      productSortSelect.addEventListener("change", () => {
-        const cards = [...productsGridElement.querySelectorAll(".product-card")];
-        const mode = productSortSelect.value;
-        cards.sort((a, b) => {
-          if (mode === "price-low-high") {
-            const priceA = Number(a.querySelector(".price")?.dataset.eurPrice || 0);
-            const priceB = Number(b.querySelector(".price")?.dataset.eurPrice || 0);
-            return priceA - priceB || Number(a.dataset.featuredIndex) - Number(b.dataset.featuredIndex);
-          }
-          return Number(a.dataset.featuredIndex) - Number(b.dataset.featuredIndex);
-        });
-        cards.forEach(card => productsGridElement.appendChild(card));
-      });
-    }
 
     // Product prices are stored and displayed in EUR. No sample exchange rates are used.
     function formatCurrency(eurAmount) {
@@ -1844,13 +1806,16 @@
       }
       const emptyState = document.getElementById("categoryEmptyState");
       if (emptyState) {
+        const noCatalogProducts = KAVORIX_PRODUCTS.length === 0;
         const noSearchResults = Boolean(term) && matchingCards.length === 0;
         const noCategoryProducts = activeProductCategory !== "all" && !categoryHasProducts;
         const isSwedish = window.KavorixLocale?.language === "sv";
-        emptyState.textContent = noSearchResults
-          ? (isSwedish ? "Inga produkter hittades. Prova en annan sökning." : "No products found. Try a different search.")
-          : (isSwedish ? "Produkter kommer snart" : "Products coming soon");
-        emptyState.classList.toggle("is-visible", noSearchResults || noCategoryProducts);
+        emptyState.textContent = noCatalogProducts || noCategoryProducts
+          ? (isSwedish ? "Produkter kommer snart" : "Products coming soon")
+          : (noSearchResults
+            ? (isSwedish ? "Inga produkter hittades. Prova en annan sökning." : "No products found. Try a different search.")
+            : (isSwedish ? "Produkter kommer snart" : "Products coming soon"));
+        emptyState.classList.toggle("is-visible", noCatalogProducts || noSearchResults || noCategoryProducts);
       }
     }
 

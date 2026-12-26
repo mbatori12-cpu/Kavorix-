@@ -465,61 +465,61 @@
       line-height: 1.6;
     }
     .footer {
-      border-top: 1px solid var(--line);
-      padding: 42px 28px 18px;
-      background: #f8fafc;
-      color: var(--muted);
+      padding: 28px 28px 16px;
+      background: #202d3d;
+      color: #fff;
     }
     .footer-inner {
       max-width: 1224px;
       margin: auto;
       display: grid;
-      grid-template-columns: minmax(220px, 1.35fr) minmax(190px, 1fr) minmax(150px, .8fr);
-      gap: 42px;
+      grid-template-columns: minmax(180px, 1.15fr) minmax(210px, 1fr) minmax(180px, .8fr);
+      gap: 28px;
       align-items: start;
     }
     .footer-brand .logo {
       display: inline-block;
-      margin-bottom: 12px;
-      color: #6b7280;
-      font-size: 32px;
+      margin: 2px 0 0;
+      color: #fff;
+      font-size: 30px;
       line-height: 1;
-    }
-    .footer-tagline {
-      max-width: 260px;
-      margin: 0;
-      color: #6b7280;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-    .footer-group h2 {
-      margin: 0 0 14px;
-      color: #232f3e;
-      font-size: 15px;
-      font-weight: 750;
     }
     .footer-links {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 11px;
+      gap: 8px;
     }
     .footer-links a {
       display: inline-flex;
       align-items: center;
-      min-height: 28px;
-      color: #596273;
-      font-size: 14px;
-      line-height: 1.5;
+      min-height: 27px;
+      color: rgba(255,255,255,.9);
+      font-size: 15px;
+      line-height: 1.4;
+      text-decoration: none;
     }
-    .footer-links a:hover { color: var(--blue); text-decoration: underline; }
+    .footer-links a:hover { color: #fff; text-decoration: underline; }
     .footer-bottom {
       max-width: 1224px;
-      margin: 30px auto 0;
-      padding-top: 16px;
-      border-top: 1px solid #dfe3e8;
-      color: #6b7280;
+      margin: 20px auto 0;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,.22);
+      color: rgba(255,255,255,.82);
       font-size: 13px;
+    }
+    @media (max-width: 640px) {
+      .footer { padding: 24px 18px 14px; }
+      .footer-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 18px;
+        row-gap: 18px;
+      }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-brand .logo { font-size: 28px; }
+      .footer-links { gap: 7px; }
+      .footer-links a { font-size: 14px; }
+      .footer-bottom { margin-top: 18px; }
     }
     .cart-backdrop {
       position: fixed;
@@ -1170,22 +1170,15 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <a class="logo" href="#home" aria-label="Kavorix home">KAVORIX<span>.</span></a>
-        <p class="footer-tagline">Everyday essentials, made simple.</p>
       </div>
-      <section class="footer-group" aria-labelledby="footer-customer-service">
-        <h2 id="footer-customer-service">Customer Service</h2>
-        <nav class="footer-links" aria-label="Customer Service">
-          <a href="./contact.html">Contact</a>
-          <a href="./shipping.html">Shipping Policy</a>
-          <a href="./returns.html">Returns &amp; Refunds</a>
-        </nav>
-      </section>
-      <section class="footer-group" aria-labelledby="footer-information">
-        <h2 id="footer-information">Information</h2>
-        <nav class="footer-links" aria-label="Information">
-          <a href="./privacy.html">Privacy Policy</a>
-        </nav>
-      </section>
+      <nav class="footer-links" aria-label="Customer Service">
+        <a href="./contact.html">Contact</a>
+        <a href="./shipping.html">Shipping Policy</a>
+        <a href="./returns.html">Returns &amp; Refunds</a>
+      </nav>
+      <nav class="footer-links" aria-label="Information">
+        <a href="./privacy.html">Privacy Policy</a>
+      </nav>
     </div>
     <div class="footer-bottom">© 2026 Kavorix.</div>
   </footer>

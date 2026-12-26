@@ -374,3 +374,282 @@ body {
     color: #fff !important;
   }
 }
+
+
+/* Kavorix theme presets. Change only the word in index.html:
+   <html lang="en" class="theme-forest">
+   Available: forest (default), ocean, light, lavender.
+   The forest rules above are intentionally left unchanged. */
+:root.theme-forest {
+  --preset-page: #edf5ed;
+  --preset-ink: #173324;
+  --preset-muted: #52685a;
+  --preset-primary: #247a43;
+  --preset-primary-hover: #0f512b;
+  --preset-glass: rgba(245,252,246,.58);
+  --preset-glass-strong: rgba(248,253,248,.82);
+  --preset-border: rgba(255,255,255,.72);
+  --preset-header: rgba(5,35,18,.96);
+  --preset-nav: rgba(8,43,24,.94);
+  --preset-footer: rgba(8,43,24,.96);
+  --preset-panel: rgba(241,250,242,.86);
+  --preset-soft: rgba(224,239,224,.82);
+  --preset-shadow: rgba(18,73,37,.12);
+  --preset-on-dark: #f5fff6;
+}
+:root.theme-ocean {
+  --preset-page: #e8f1f8;
+  --preset-ink: #102a43;
+  --preset-muted: #526b82;
+  --preset-primary: #1769aa;
+  --preset-primary-hover: #0b4778;
+  --preset-glass: rgba(229,242,252,.62);
+  --preset-glass-strong: rgba(241,248,255,.86);
+  --preset-border: rgba(255,255,255,.78);
+  --preset-header: rgba(7,28,49,.96);
+  --preset-nav: rgba(8,39,66,.96);
+  --preset-footer: rgba(7,28,49,.97);
+  --preset-panel: rgba(232,243,252,.88);
+  --preset-soft: rgba(210,230,245,.82);
+  --preset-shadow: rgba(12,48,78,.15);
+  --preset-on-dark: #f3f9ff;
+}
+:root.theme-light {
+  --preset-page: #f3f4f4;
+  --preset-ink: #252b30;
+  --preset-muted: #626b72;
+  --preset-primary: #58636b;
+  --preset-primary-hover: #3e484f;
+  --preset-glass: rgba(255,255,255,.66);
+  --preset-glass-strong: rgba(255,255,255,.88);
+  --preset-border: rgba(255,255,255,.9);
+  --preset-header: rgba(248,249,249,.94);
+  --preset-nav: rgba(67,77,84,.96);
+  --preset-footer: rgba(58,67,73,.97);
+  --preset-panel: rgba(250,251,251,.9);
+  --preset-soft: rgba(232,236,238,.86);
+  --preset-shadow: rgba(31,41,48,.09);
+  --preset-on-dark: #ffffff;
+}
+:root.theme-lavender {
+  --preset-page: #f1edf8;
+  --preset-ink: #302544;
+  --preset-muted: #685b7d;
+  --preset-primary: #7954a6;
+  --preset-primary-hover: #59377f;
+  --preset-glass: rgba(246,239,255,.64);
+  --preset-glass-strong: rgba(251,247,255,.88);
+  --preset-border: rgba(255,255,255,.82);
+  --preset-header: rgba(42,27,65,.96);
+  --preset-nav: rgba(55,35,82,.96);
+  --preset-footer: rgba(42,27,65,.97);
+  --preset-panel: rgba(246,239,255,.9);
+  --preset-soft: rgba(231,219,247,.86);
+  --preset-shadow: rgba(55,34,83,.13);
+  --preset-on-dark: #fbf8ff;
+}
+
+/* Shared variable-driven glass styling for the three alternate presets. */
+html:is(.theme-ocean,.theme-light,.theme-lavender) {
+  color-scheme: light;
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) body {
+  background: linear-gradient(135deg, var(--preset-page), var(--preset-soft));
+  background-attachment: fixed;
+  color: var(--preset-ink);
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .announcement,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .footer,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .category-nav {
+  background: var(--preset-nav) !important;
+  color: var(--preset-on-dark) !important;
+  border-color: var(--preset-border) !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .footer {
+  background: var(--preset-footer) !important;
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .site-header {
+  background: var(--preset-header) !important;
+  color: var(--preset-on-dark) !important;
+  border-color: var(--preset-border) !important;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .site-header::before,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .footer::before,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .announcement::before {
+  display: none;
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .site-header .logo,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .site-header .logo span,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .site-header .header-link,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .category-nav a,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .footer-brand .logo,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .footer-links a {
+  color: var(--preset-on-dark) !important;
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .site-header .header-link {
+  background: var(--preset-glass) !important;
+  border-color: var(--preset-border) !important;
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .site-header .search {
+  background: var(--preset-glass-strong) !important;
+  border-color: var(--preset-border) !important;
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .site-header .search input {
+  background: var(--preset-glass-strong) !important;
+  color: var(--preset-ink) !important;
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .site-header .search button {
+  background: transparent !important;
+  color: var(--preset-primary) !important;
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .category-nav a:hover,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .footer-links a:hover {
+  color: var(--preset-border) !important;
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .all-drawer-trigger,
+html:is(.theme-ocean,.theme-light,.theme-lavender) #categoryDrawerRoot .category-drawer-panel,
+html:is(.theme-ocean,.theme-light,.theme-lavender) #categoryDrawerRoot .category-drawer-header,
+html:is(.theme-ocean,.theme-light,.theme-lavender) #categoryDrawerRoot .category-drawer-body,
+html:is(.theme-ocean,.theme-light,.theme-lavender) #categoryDrawerRoot .category-drawer-section,
+html:is(.theme-ocean,.theme-light,.theme-lavender) #categoryDrawerRoot .category-drawer-list,
+html:is(.theme-ocean,.theme-light,.theme-lavender) #categoryDrawerRoot #categoryMore {
+  background: var(--preset-nav) !important;
+  color: var(--preset-on-dark) !important;
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) #categoryDrawerRoot .category-drawer-list a,
+html:is(.theme-ocean,.theme-light,.theme-lavender) #categoryDrawerRoot .category-drawer-action,
+html:is(.theme-ocean,.theme-light,.theme-lavender) #categoryDrawerRoot .category-drawer-close {
+  background: var(--preset-glass) !important;
+  color: var(--preset-on-dark) !important;
+  border: 1px solid var(--preset-border) !important;
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) #categoryDrawerRoot .category-drawer-welcome strong,
+html:is(.theme-ocean,.theme-light,.theme-lavender) #categoryDrawerRoot .category-drawer-section h3 {
+  color: var(--preset-on-dark) !important;
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) #categoryDrawerRoot .category-drawer-welcome span {
+  color: var(--preset-border) !important;
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .hero {
+  background: linear-gradient(118deg, var(--preset-glass-strong), var(--preset-soft)) !important;
+  border: 1px solid var(--preset-border) !important;
+  color: var(--preset-ink);
+  box-shadow: 0 12px 34px var(--preset-shadow);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .eyebrow,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .logo span,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .back-to-top {
+  color: var(--preset-primary) !important;
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .hero-copy p,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .product-reviews,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .product-rating-row,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .product-data-description,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .not-for-sale {
+  color: var(--preset-muted) !important;
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .hero-product,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .category-card,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .product-card {
+  background: var(--preset-glass) !important;
+  color: var(--preset-ink) !important;
+  border: 1px solid var(--preset-border) !important;
+  box-shadow: 0 8px 24px var(--preset-shadow);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .products {
+  background: var(--preset-soft) !important;
+  border: 1px solid var(--preset-border) !important;
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .product-info h3,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .price,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .product-card {
+  color: var(--preset-ink) !important;
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .product-visual,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .category-image,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .cart-item-image {
+  background: var(--preset-soft) !important;
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .primary-button,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .demo-button {
+  background: var(--preset-primary) !important;
+  border-color: var(--preset-primary) !important;
+  color: #fff !important;
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .primary-button:hover,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .demo-button:hover {
+  background: var(--preset-primary-hover) !important;
+  border-color: var(--preset-primary-hover) !important;
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .stock-label,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .note,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .back-to-top-wrap {
+  background: var(--preset-soft) !important;
+  color: var(--preset-ink) !important;
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .product-sort select,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .cart-close,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .cart-qty-button,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .cart-remove,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .cart-continue {
+  background: var(--preset-glass-strong) !important;
+  color: var(--preset-ink) !important;
+  border-color: var(--preset-border) !important;
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .cart-backdrop,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .product-detail-backdrop,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .product-image-backdrop,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .category-drawer-backdrop {
+  background: rgba(10,25,40,.38) !important;
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .cart-panel,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .category-drawer-panel,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .product-detail-panel,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .product-image-panel {
+  background: var(--preset-panel) !important;
+  color: var(--preset-ink) !important;
+  border-color: var(--preset-border) !important;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .cart-heading,
+html:is(.theme-ocean,.theme-light,.theme-lavender) .cart-summary {
+  border-color: var(--preset-border) !important;
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .account-notice {
+  background: var(--preset-nav) !important;
+  color: var(--preset-on-dark) !important;
+  border-color: var(--preset-border) !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+html:is(.theme-ocean,.theme-light,.theme-lavender) .footer-bottom {
+  color: var(--preset-on-dark) !important;
+  border-color: var(--preset-border) !important;
+}
+@media (max-width: 760px) {
+  html:is(.theme-ocean,.theme-light,.theme-lavender) body { background-attachment: scroll; }
+}
+
+
+/* Light preset: keep the pale glass header readable without changing dark navigation/footer text. */
+html.theme-light .site-header .logo,
+html.theme-light .site-header .logo span,
+html.theme-light .site-header .header-link {
+  color: var(--preset-ink) !important;
+}
+html.theme-light .site-header .header-link {
+  background: var(--preset-glass) !important;
+  border-color: var(--preset-border) !important;
+}
+html.theme-light .site-header .search button {
+  color: var(--preset-primary) !important;
+}

@@ -31,6 +31,7 @@
     "Your Account": "Ditt konto",
     "English": "English",
     "Customer Service": "Kundservice",
+    "Information": "Information",
     "Help and settings": "Hjälp och inställningar",
     "Shop by department": "Handla efter kategori",
     "Everyday essentials, made simple.": "Vardagliga produkter, enkelt utvalda.",

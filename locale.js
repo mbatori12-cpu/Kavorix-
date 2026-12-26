@@ -246,7 +246,7 @@
     if (!languageLink) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    setLanguage("en");
+    setLanguage(isSwedish ? "en" : "sv");
   }, true);
 
   if (isSwedish) {
@@ -283,6 +283,12 @@
     });
   } else {
     document.documentElement.lang = "en";
+  }
+
+  const languageLink = document.querySelector('a[href="#language"]');
+  if (languageLink) {
+    languageLink.textContent = isSwedish ? "English" : "Svenska";
+    languageLink.setAttribute("aria-label", isSwedish ? "Switch to English" : "Byt till svenska");
   }
 
   window.KavorixLocale = {

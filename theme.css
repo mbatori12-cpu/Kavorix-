@@ -1,0 +1,167 @@
+/* Kavorix soft sage glass theme. Visual overrides only. */
+:root {
+  --ink: #343a35;
+  --muted: #737a72;
+  --blue: #8eaa91;
+  --blue-dark: #718d75;
+  --line: rgba(255,255,255,.78);
+  --soft: #f1f3eb;
+  --white: #fbfaf6;
+  --sage: #91ad96;
+  --sage-deep: #58765e;
+  --cream: #fbf8f0;
+  --glass: rgba(255,255,255,.64);
+  --glass-strong: rgba(255,255,255,.78);
+  --glass-border: rgba(255,255,255,.82);
+}
+html { background: var(--cream); }
+body {
+  background: linear-gradient(135deg, #fbf8f0 0%, #f5f5ec 52%, #edf4ed 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+}
+.announcement {
+  background: rgba(250,248,241,.72);
+  color: var(--ink);
+  border-bottom: 1px solid rgba(255,255,255,.8);
+}
+.site-header {
+  background: rgba(250,250,246,.68);
+  border-bottom: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.logo span, .category-label span:last-child, .eyebrow { color: var(--sage-deep); }
+.search {
+  background: rgba(255,255,255,.58);
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow: 0 5px 18px rgba(67,83,68,.06);
+}
+.search input { background: rgba(255,255,255,.82); color: var(--ink); }
+.search button { background: transparent; color: var(--sage-deep); }
+.search button:hover { background: rgba(145,173,150,.16); }
+.header-link {
+  background: var(--glass);
+  border-color: var(--glass-border);
+  color: var(--ink);
+}
+.category-nav {
+  background: rgba(224,234,222,.58);
+  border-top: 1px solid rgba(255,255,255,.72);
+  border-bottom: 1px solid rgba(255,255,255,.8);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.category-nav a { color: #414b42; }
+.category-nav a:hover { color: var(--sage-deep); }
+.hero {
+  background: linear-gradient(118deg, rgba(251,248,240,.76), rgba(232,242,231,.72));
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 12px 34px rgba(76,93,76,.06);
+}
+.hero-products:before { background: rgba(255,255,255,.52); }
+.hero-product {
+  background: rgba(255,255,255,.62);
+  border-color: rgba(255,255,255,.9);
+  box-shadow: 0 14px 32px rgba(80,104,82,.10);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.primary-button, .demo-button {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: #203126;
+}
+.primary-button:hover, .demo-button:hover {
+  background: #a4bca6;
+  border-color: #a4bca6;
+  color: #203126;
+}
+.category-card {
+  background: rgba(255,255,255,.66);
+  border-color: var(--glass-border);
+  box-shadow: 0 5px 20px rgba(71,86,71,.045);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.category-image { background: rgba(239,242,232,.72); }
+.products {
+  background: rgba(237,241,232,.52);
+  border: 1px solid rgba(255,255,255,.82);
+}
+.product-card {
+  background: rgba(255,255,255,.76);
+  color: var(--ink);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 5px 18px rgba(71,86,71,.045);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.product-info h3, .price { color: var(--ink); }
+.product-reviews, .product-rating-row { color: #697269; }
+.product-data-description, .not-for-sale { color: #6d756c; }
+.product-visual { background: rgba(239,242,232,.8); }
+.product-sort select, .cart-close, .cart-qty-button, .cart-remove, .cart-continue {
+  background: rgba(255,255,255,.78);
+  border-color: var(--glass-border);
+  color: var(--ink);
+}
+.stock-label { background: #e8f1e7; color: #416448; }
+.note { background: rgba(233,241,229,.76); color: #405d45; }
+.back-to-top-wrap {
+  background: rgba(229,237,226,.7);
+  border-top: 1px solid var(--glass-border);
+}
+.back-to-top { color: #405d45; }
+.footer {
+  background: rgba(225,235,224,.72);
+  color: var(--ink);
+  border-top: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.footer-brand .logo { color: var(--ink); }
+.footer-links a { color: #465248; }
+.footer-links a:hover { color: #263d2b; }
+.footer-bottom {
+  border-top-color: rgba(93,117,94,.22);
+  color: #626d62;
+}
+.cart-backdrop, .product-detail-backdrop, .product-image-backdrop,
+.category-drawer-backdrop {
+  background: rgba(53,65,54,.22);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.cart-panel, .category-drawer-panel,
+.product-detail-panel, .product-image-panel {
+  background: rgba(250,250,246,.88);
+  border-left: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.cart-heading { border-bottom-color: rgba(116,137,116,.2); }
+.cart-summary { border-top-color: rgba(116,137,116,.2); }
+.cart-item-image { background: rgba(239,242,232,.8); }
+.cart-remove { color: var(--sage-deep); }
+.account-notice {
+  background: rgba(65,84,67,.94);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.5);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+@media (max-width: 760px) {
+  body { background-attachment: scroll; }
+  .site-header, .category-nav, .footer { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .product-card, .category-card, .hero-product { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .cart-panel, .category-drawer-panel, .product-detail-panel { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-header, .category-nav, .category-card, .product-card, .footer,
+  .cart-panel, .category-drawer-panel, .product-detail-panel {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: #f8f8f2;
+  }
+}

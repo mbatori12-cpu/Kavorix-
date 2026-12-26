@@ -129,6 +129,7 @@
     "Your email address": "Din e-postadress",
     "Write your message": "Skriv ditt meddelande",
     "No products found. Try a different search.": "Inga produkter hittades. Prova en annan sökning.",
+    "Show more": "Visa fler",
     "Send message": "Skicka meddelandet",
     "This form is a preview only and does not send messages. Please email us directly to reach support.": "Formuläret är endast en förhandsvisning och skickar inga meddelanden. Mejla oss direkt för att få hjälp.",
     "Shipping Policy": "Leveransvillkor",

@@ -314,7 +314,7 @@
     .products-section { padding-top: 16px; }
     .products {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
       padding: 12px;
       border-radius: 12px;
@@ -382,8 +382,8 @@
     .product-photo {
       display: block;
       width: 100%;
-      height: 190px;
-      object-fit: cover;
+      height: 100%;
+      object-fit: contain;
       object-position: center;
       touch-action: manipulation;
       -webkit-user-drag: none;
@@ -779,6 +779,32 @@
       }
     }
 
+    @media (min-width: 761px) and (max-width: 1100px) {
+      .products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1367px) {
+      .products { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+    /* Keep iPhone at two columns in both portrait and landscape. */
+    @media (hover: none) and (pointer: coarse) and (max-device-width: 500px) {
+      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .show-more-button {
+      display: block;
+      min-height: 42px;
+      margin: 18px auto 0;
+      padding: 9px 22px;
+      border: 1px solid var(--blue);
+      border-radius: 6px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .show-more-button[hidden] { display: none; }
+    .show-more-button:hover { background: var(--blue-dark); }
+
     @media (max-width: 760px) {
       .announcement { font-size: 10px; }
       .header-main {
@@ -934,6 +960,11 @@
       .product-bottom { flex-direction: row; align-items: baseline; gap: 5px; }
       .price { font-size: 17px; }
       .product-price-old { font-size: 11px; }
+    }
+
+    /* Small iPads in portrait need three product columns, not the phone layout. */
+    @media (min-width: 700px) and (max-width: 760px) and (hover: none) and (pointer: coarse) {
+      .products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     /* Compact SearchBar on narrow phones; tablet and desktop sizing stays unchanged. */
@@ -1131,6 +1162,7 @@
         </select>
       </div>
       <div class="products" aria-live="polite"></div>
+      <button class="show-more-button" id="showMoreProducts" type="button" hidden>Show more</button>
       <p class="category-drawer-empty" id="categoryEmptyState" role="status">Products coming soon</p>
       <div class="note">Store preview. Checkout and payments are not available.</div>
     </section>
@@ -1768,11 +1800,14 @@
       alert("This item is part of the store preview. Checkout is not available yet.");
     }
     let activeProductCategory = "all";
+    let visibleProductLimit = 20;
+    const PRODUCTS_PER_PAGE = 20;
 
     function categoryMatchesProduct(selected, category) {
       const normalized = String(category || "").trim().toLocaleLowerCase();
       const aliases = {
         "car electronics": ["car electronics"],
+        "technology": ["technology", "electronics", "car electronics"],
         "electronics": ["electronics", "technology", "car electronics"],
         "home & kitchen": ["home & kitchen", "home & living"],
         "luggage & travel gear": ["luggage & travel gear", "travel"],
@@ -1783,11 +1818,12 @@
       return (aliases[String(selected).toLocaleLowerCase()] || [String(selected).toLocaleLowerCase()]).includes(normalized);
     }
 
-    function applyDemoProductFilters() {
+    function applyDemoProductFilters(resetLimit = true) {
+      if (resetLimit) visibleProductLimit = PRODUCTS_PER_PAGE;
       const input = document.getElementById("searchInput");
       const term = (input?.value || "").trim().toLocaleLowerCase();
       let categoryHasProducts = false;
-      let matchingProducts = 0;
+      const matchingCards = [];
       document.querySelectorAll(".product-card").forEach(card => {
         const name = card.querySelector("h3")?.textContent.trim().toLocaleLowerCase() || "";
         const category = card.dataset.productCategory || card.querySelector(".product-type")?.textContent.trim() || "";
@@ -1795,12 +1831,20 @@
         const matchesCategory = categoryMatchesProduct(activeProductCategory, category);
         const matchesSearch = !term || searchableText.includes(term) || name.includes(term) || category.toLocaleLowerCase().includes(term);
         if (matchesCategory) categoryHasProducts = true;
-        if (matchesCategory && matchesSearch) matchingProducts++;
-        card.style.display = matchesCategory && matchesSearch ? "" : "none";
+        if (matchesCategory && matchesSearch) matchingCards.push(card);
       });
+      matchingCards.forEach((card, index) => {
+        card.style.display = index < visibleProductLimit ? "" : "none";
+      });
+      const showMore = document.getElementById("showMoreProducts");
+      if (showMore) {
+        showMore.hidden = matchingCards.length <= visibleProductLimit;
+        const isSwedish = window.KavorixLocale?.language === "sv";
+        showMore.textContent = isSwedish ? "Visa fler" : "Show more";
+      }
       const emptyState = document.getElementById("categoryEmptyState");
       if (emptyState) {
-        const noSearchResults = Boolean(term) && matchingProducts === 0;
+        const noSearchResults = Boolean(term) && matchingCards.length === 0;
         const noCategoryProducts = activeProductCategory !== "all" && !categoryHasProducts;
         const isSwedish = window.KavorixLocale?.language === "sv";
         emptyState.textContent = noSearchResults
@@ -1888,7 +1932,12 @@
       if (categoryMore) categoryMore.hidden = !expanded;
     });
 
-    document.getElementById("searchInput")?.addEventListener("input", applyDemoProductFilters);
+    document.getElementById("searchInput")?.addEventListener("input", () => applyDemoProductFilters());
+    document.getElementById("showMoreProducts")?.addEventListener("click", () => {
+      visibleProductLimit += PRODUCTS_PER_PAGE;
+      applyDemoProductFilters(false);
+    });
+    applyDemoProductFilters();
 
     function demoSearch() {
       applyDemoProductFilters();

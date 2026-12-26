@@ -150,113 +150,6 @@
       font-weight: 650;
     }
     .category-nav a:hover { color: var(--blue); }
-    .hero-wrap {
-      max-width: 1280px;
-      margin: 26px auto 0;
-      padding: 0 28px;
-    }
-    .hero {
-      min-height: 255px;
-      overflow: hidden;
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr;
-      align-items: center;
-      border-radius: 13px;
-      background: linear-gradient(110deg, #eff6ff 0%, #e6efff 56%, #dbeafe 100%);
-    }
-    .hero-copy {
-      position: relative;
-      z-index: 2;
-      padding: 34px 56px;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--blue);
-      font-size: 11px;
-      font-weight: 850;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-    .eyebrow:before {
-      content: "";
-      width: 21px;
-      height: 2px;
-      background: var(--blue);
-    }
-    h1 {
-      max-width: 520px;
-      margin: 17px 0 13px;
-      font-size: clamp(38px, 4.7vw, 61px);
-      line-height: 1.01;
-      letter-spacing: -.065em;
-    }
-    .hero-copy p {
-      max-width: 420px;
-      margin: 0;
-      color: #596579;
-      font-size: 15px;
-      line-height: 1.7;
-    }
-    .primary-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 22px;
-      padding: 13px 20px;
-      border: 0;
-      border-radius: 6px;
-      background: var(--blue);
-      color: white;
-      font-size: 13px;
-      font-weight: 750;
-      transition: background .2s, transform .2s;
-    }
-    .primary-button:hover { background: var(--blue-dark); transform: translateY(-2px); }
-    .hero-products {
-      min-height: 365px;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      padding: 25px 35px 25px 0;
-    }
-    .hero-products:before {
-      content: "";
-      position: absolute;
-      width: 330px;
-      height: 330px;
-      border-radius: 50%;
-      background: rgba(255,255,255,.44);
-    }
-    .hero-product {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      place-items: center;
-      width: 142px;
-      height: 190px;
-      border: 1px solid rgba(255,255,255,.8);
-      border-radius: 13px;
-      background: rgba(255,255,255,.82);
-      box-shadow: 0 18px 38px rgba(37,99,235,.13);
-      transform: rotate(-7deg);
-    }
-    .hero-product:nth-child(2) {
-      width: 155px;
-      height: 220px;
-      transform: translateY(-13px) rotate(3deg);
-    }
-    .hero-product:nth-child(3) {
-      width: 126px;
-      height: 170px;
-      transform: rotate(9deg);
-    }
-    .product-art { width: 100px; height: 115px; }
-    .hero-product:nth-child(2) .product-art { width: 112px; height: 132px; }
     .section {
       max-width: 1280px;
       margin: auto;
@@ -311,7 +204,7 @@
       font-weight: 750;
     }
     .category-label span:last-child { color: var(--blue); font-size: 18px; }
-    .products-section { padding-top: 16px; }
+    .products-section { padding-top: 0; }
     .products {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -746,11 +639,6 @@
     }
     @media (min-width: 761px) and (max-width: 1100px) {
       .header-main { gap: 20px; }
-      .hero-copy { padding-left: 35px; }
-      .hero-products { gap: 8px; padding-right: 18px; }
-      .hero-product { width: 112px; height: 165px; }
-      .hero-product:nth-child(2) { width: 130px; height: 195px; }
-      .hero-product:nth-child(3) { width: 105px; height: 150px; }
       .category-image { height: 125px; }
       .product-visual { min-height: 165px; }
     }
@@ -805,27 +693,6 @@
       .header-actions { gap: 7px; }
       .category-nav-inner { padding: 0 16px; gap: 22px; min-height: 40px; }
       .category-nav a { font-size: 11px; }
-      .hero-wrap { margin-top: 15px; padding: 0 14px; }
-      .hero {
-        grid-template-columns: 1fr;
-        min-height: 0;
-        border-radius: 10px;
-      }
-      .hero-copy { padding: 25px 24px 28px; }
-      h1 { margin: 13px 0 10px; font-size: clamp(36px, 10vw, 49px); }
-      .hero-copy p { font-size: 13px; }
-      .primary-button { min-height: 44px; margin-top: 16px; padding: 12px 16px; }
-      .hero-products {
-        min-height: 190px;
-        padding: 7px 12px 24px;
-        gap: 10px;
-      }
-      .hero-products:before { width: 220px; height: 180px; }
-      .hero-product { width: 92px; height: 120px; border-radius: 9px; }
-      .hero-product:nth-child(2) { width: 105px; height: 140px; }
-      .hero-product:nth-child(3) { width: 83px; height: 110px; }
-      .product-art { width: 68px; height: 78px; }
-      .hero-product:nth-child(2) .product-art { width: 76px; height: 88px; }
       .section { padding: 34px 14px 45px; }
       .section-heading { align-items: start; flex-direction: column; margin-bottom: 17px; }
       .section-heading h2 { font-size: 25px; }
@@ -1123,17 +990,7 @@
     </aside>
   </div>
 
-  <main>
-    <div class="hero-wrap" id="home">
-      <section class="hero">
-        <div class="hero-copy">
-          <span class="eyebrow">Everyday essentials, made simple.</span>
-          <h1>Find something useful for every day.</h1>
-          <p>Shop practical finds and everyday essentials picked to make life a little easier.</p>
-        </div>
-      </section>
-    </div>
-
+  <main id="home">
     <section class="section products-section" id="products">
       <div class="section-heading">
         <div>

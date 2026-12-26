@@ -156,11 +156,11 @@
       padding: 0 28px;
     }
     .hero {
-      min-height: 365px;
+      min-height: 255px;
       overflow: hidden;
       position: relative;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
       align-items: center;
       border-radius: 13px;
       background: linear-gradient(110deg, #eff6ff 0%, #e6efff 56%, #dbeafe 100%);
@@ -168,7 +168,7 @@
     .hero-copy {
       position: relative;
       z-index: 2;
-      padding: 48px 0 48px 56px;
+      padding: 34px 56px;
     }
     .eyebrow {
       display: inline-flex;
@@ -800,7 +800,7 @@
         min-height: 0;
         border-radius: 10px;
       }
-      .hero-copy { padding: 30px 24px 8px; }
+      .hero-copy { padding: 25px 24px 28px; }
       h1 { margin: 13px 0 10px; font-size: clamp(36px, 10vw, 49px); }
       .hero-copy p { font-size: 13px; }
       .primary-button { min-height: 44px; margin-top: 16px; padding: 12px 16px; }
@@ -1112,129 +1112,8 @@
           <p>Shop practical finds and everyday essentials picked to make life a little easier.</p>
           <a class="primary-button" href="#products">Shop now</a>
         </div>
-        <div class="hero-products" aria-label="Illustrated demo product collection">
-          <div class="hero-product">
-            <svg class="product-art" viewBox="0 0 120 140" role="img" aria-label="Blue wireless speaker illustration">
-              <rect x="22" y="12" width="76" height="116" rx="18" fill="#1d4ed8"/>
-              <rect x="29" y="20" width="62" height="100" rx="13" fill="#2563eb"/>
-              <circle cx="60" cy="69" r="25" fill="#dbeafe"/>
-              <circle cx="60" cy="69" r="15" fill="#93c5fd"/>
-              <circle cx="60" cy="69" r="5" fill="#1d4ed8"/>
-              <circle cx="60" cy="30" r="3" fill="#bfdbfe"/>
-            </svg>
-          </div>
-          <div class="hero-product">
-            <svg class="product-art" viewBox="0 0 120 140" role="img" aria-label="Modern smart device illustration">
-              <rect x="28" y="7" width="64" height="126" rx="13" fill="#111827"/>
-              <rect x="33" y="14" width="54" height="112" rx="9" fill="#eff6ff"/>
-              <rect x="39" y="26" width="42" height="62" rx="5" fill="#bfdbfe"/>
-              <circle cx="60" cy="105" r="8" fill="#2563eb"/>
-              <path d="M47 58h26M60 45v26" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="hero-product">
-            <svg class="product-art" viewBox="0 0 120 140" role="img" aria-label="Travel bottle illustration">
-              <path d="M45 15h30v18l9 12v78a9 9 0 0 1-9 9H45a9 9 0 0 1-9-9V45l9-12z" fill="#2563eb"/>
-              <rect x="47" y="7" width="26" height="12" rx="3" fill="#111827"/>
-              <rect x="42" y="58" width="36" height="42" rx="7" fill="#dbeafe"/>
-              <path d="M49 78h22" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
-            </svg>
-          </div>
-        </div>
       </section>
     </div>
-
-    <section class="section" id="categories">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">Shop your way</span>
-          <h2>Shop by category</h2>
-        </div>
-        <p>Explore popular categories</p>
-      </div>
-      <div class="category-grid">
-        <a class="category-card" href="#products" data-filter-category="Car Electronics">
-          <div class="category-image">
-            <svg viewBox="0 0 240 145" role="img" aria-label="Car electronics category illustration">
-              <rect width="240" height="145" fill="#eff6ff"/>
-              <circle cx="120" cy="72" r="55" fill="#dbeafe"/>
-              <path d="M66 91 78 61q4-10 15-10h54q11 0 15 10l12 30v22H66z" fill="#2563eb"/>
-              <rect x="91" y="62" width="58" height="34" rx="5" fill="#111827"/>
-              <rect x="97" y="68" width="46" height="22" rx="3" fill="#60a5fa"/>
-              <circle cx="104" cy="102" r="4" fill="#dbeafe"/>
-              <circle cx="136" cy="102" r="4" fill="#dbeafe"/>
-            </svg>
-          </div>
-          <div class="category-label"><span>Car Electronics</span><span>›</span></div>
-        </a>
-        <a class="category-card" href="#products" data-filter-category="Electronics">
-          <div class="category-image">
-            <svg viewBox="0 0 240 145" role="img" aria-label="Electronics category illustration">
-              <rect width="240" height="145" fill="#eff6ff"/>
-              <circle cx="120" cy="72" r="55" fill="#dbeafe"/>
-              <rect x="91" y="24" width="58" height="96" rx="10" fill="#111827"/>
-              <rect x="96" y="31" width="48" height="82" rx="6" fill="#60a5fa"/>
-              <circle cx="120" cy="103" r="4" fill="#eff6ff"/>
-              <path d="M105 63h30M120 48v30" stroke="#eff6ff" stroke-width="4" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="category-label"><span>Electronics</span><span>›</span></div>
-        </a>
-        <a class="category-card" href="#products" data-filter-category="Home & Kitchen">
-          <div class="category-image">
-            <svg viewBox="0 0 240 145" role="img" aria-label="Home and kitchen category illustration">
-              <rect width="240" height="145" fill="#f5f7fb"/>
-              <circle cx="120" cy="72" r="55" fill="#e5e7eb"/>
-              <path d="M72 70 120 31l48 39v48H72z" fill="#2563eb"/>
-              <path d="M103 118V82h34v36" fill="#dbeafe"/>
-              <rect x="83" y="78" width="14" height="18" rx="2" fill="#bfdbfe"/>
-              <rect x="143" y="78" width="14" height="18" rx="2" fill="#bfdbfe"/>
-            </svg>
-          </div>
-          <div class="category-label"><span>Home &amp; Kitchen</span><span>›</span></div>
-        </a>
-        <a class="category-card" href="#products" data-filter-category="Luggage & Travel Gear">
-          <div class="category-image">
-            <svg viewBox="0 0 240 145" role="img" aria-label="Luggage and travel gear category illustration">
-              <rect width="240" height="145" fill="#eff6ff"/>
-              <circle cx="120" cy="72" r="55" fill="#dbeafe"/>
-              <rect x="77" y="50" width="86" height="69" rx="10" fill="#2563eb"/>
-              <path d="M101 50V39a19 19 0 0 1 38 0v11" fill="none" stroke="#111827" stroke-width="8"/>
-              <path d="M120 63v43" stroke="#bfdbfe" stroke-width="4" stroke-linecap="round"/>
-              <circle cx="89" cy="123" r="5" fill="#111827"/>
-              <circle cx="151" cy="123" r="5" fill="#111827"/>
-            </svg>
-          </div>
-          <div class="category-label"><span>Luggage &amp; Travel Gear</span><span>›</span></div>
-        </a>
-        <a class="category-card" href="#products" data-filter-category="Accessories">
-          <div class="category-image">
-            <svg viewBox="0 0 240 145" role="img" aria-label="Accessories category illustration">
-              <rect width="240" height="145" fill="#f5f7fb"/>
-              <circle cx="120" cy="72" r="55" fill="#e5e7eb"/>
-              <path d="M83 51h74l-7 67H90z" fill="#2563eb"/>
-              <path d="M101 51V40a19 19 0 0 1 38 0v11" fill="none" stroke="#111827" stroke-width="7"/>
-              <path d="M104 79h32" stroke="#dbeafe" stroke-width="4" stroke-linecap="round"/>
-              <circle cx="120" cy="96" r="5" fill="#dbeafe"/>
-            </svg>
-          </div>
-          <div class="category-label"><span>Accessories</span><span>›</span></div>
-        </a>
-        <a class="category-card" href="#products" data-filter-category="Everyday Essentials">
-          <div class="category-image">
-            <svg viewBox="0 0 240 145" role="img" aria-label="Everyday essentials category illustration">
-              <rect width="240" height="145" fill="#eff6ff"/>
-              <circle cx="120" cy="72" r="55" fill="#dbeafe"/>
-              <path d="M76 65h88l-8 54H84z" fill="#2563eb"/>
-              <path d="M91 65V54a13 13 0 0 1 26 0v11M123 65V49a13 13 0 0 1 26 0v16" fill="none" stroke="#111827" stroke-width="6"/>
-              <rect x="96" y="79" width="18" height="26" rx="4" fill="#bfdbfe"/>
-              <rect x="124" y="76" width="22" height="29" rx="4" fill="#60a5fa"/>
-            </svg>
-          </div>
-          <div class="category-label"><span>Everyday Essentials</span><span>›</span></div>
-        </a>
-      </div>
-    </section>
 
     <section class="section products-section" id="products">
       <div class="section-heading">

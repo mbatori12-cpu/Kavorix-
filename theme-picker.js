@@ -1,19 +1,190 @@
-(function(){
-"use strict";
-const themes=[["forest","Forest","#246b3d"],["ocean","Ocean","#1769aa"],["sunset","Sunset","#c45c3d"],["aurora","Aurora","#087e78"],["lavender","Lavender","#7954a6"],["rose","Rose","#b74770"],["midnight","Midnight","#5969bd"],["desert","Desert","#a66b2d"],["snow","Snow","#8aaebe"],["cherry","Cherry","#a52d4a"],["gold","Gold","#99751d"],["emerald","Emerald","#16805a"],["sky","Sky","#2786bd"],["coral","Coral","#d26755"],["graphite","Graphite","#46545d"],["light","Light","#89949b"],["japan","Japan","#a93650"],["yosemite","Yosemite","#477d78"]];
-const css = ':root.theme-sunset{--tp:#fff0e7;--ti:#49251f;--tm:#76534b;--ta:#c45c3d;--th:#51251f;--tn:#603027}:root.theme-aurora{--tp:#e7f2ef;--ti:#123b3b;--tm:#4c6b68;--ta:#087e78;--th:#103b3b;--tn:#164d4b}:root.theme-rose{--tp:#f9eaf0;--ti:#51283a;--tm:#80586a;--ta:#b74770;--th:#4b2035;--tn:#642942}:root.theme-midnight{--tp:#e8eaf2;--ti:#1d2337;--tm:#59627b;--ta:#5969bd;--th:#151a30;--tn:#202945}:root.theme-desert{--tp:#f7eddb;--ti:#49351e;--tm:#786348;--ta:#a66b2d;--th:#4c351d;--tn:#624524}:root.theme-snow{--tp:#edf4f8;--ti:#263c4b;--tm:#5e7481;--ta:#537f9a;--th:#263e50;--tn:#36566b}:root.theme-cherry{--tp:#f7e9eb;--ti:#4a1f2c;--tm:#79505b;--ta:#a52d4a;--th:#481b2a;--tn:#632236}:root.theme-gold{--tp:#f6f0df;--ti:#40351b;--tm:#71613a;--ta:#99751d;--th:#443817;--tn:#5c4a1e}:root.theme-emerald{--tp:#e5f2eb;--ti:#123a2a;--tm:#4c6d5b;--ta:#16805a;--th:#103b2a;--tn:#17533b}:root.theme-sky{--tp:#e9f4fc;--ti:#18374e;--tm:#55758d;--ta:#2786bd;--th:#173a53;--tn:#205474}:root.theme-coral{--tp:#fff0e9;--ti:#4d2c28;--tm:#80605a;--ta:#d26755;--th:#4e2a26;--tn:#6b3932}:root.theme-graphite{--tp:#eceeef;--ti:#252a2e;--tm:#5d666c;--ta:#46545d;--th:#252d32;--tn:#39444b}:root.theme-japan{--tp:#f8e9ed;--ti:#42232c;--tm:#76505c;--ta:#a93650;--th:#43202c;--tn:#642b3b}:root.theme-yosemite{--tp:#e9eef0;--ti:#26363b;--tm:#596d72;--ta:#477d78;--th:#23383d;--tn:#355257}html[class*=theme-]:not(.theme-forest){--preset-page:var(--tp,#f3f4f4);--preset-ink:var(--ti,#252b30);--preset-muted:var(--tm,#626b72);--preset-primary:var(--ta,#58636b);--preset-primary-hover:var(--ta);--preset-glass:rgba(255,255,255,.72);--preset-glass-strong:rgba(255,255,255,.94);--preset-border:rgba(255,255,255,.84);--preset-header:var(--th,#303840);--preset-nav:var(--tn,#414c54);--preset-footer:var(--th,#303840);--preset-panel:rgba(250,252,252,.96);--preset-soft:color-mix(in srgb,var(--tp,#f3f4f4),#000 7%);--preset-on-dark:#fff}html[class*=theme-]:not(.theme-forest) body{background:linear-gradient(135deg,var(--preset-page),var(--preset-soft));color:var(--preset-ink)}html[class*=theme-]:not(.theme-forest) .announcement,html[class*=theme-]:not(.theme-forest) .footer,html[class*=theme-]:not(.theme-forest) .category-nav{background:var(--preset-nav)!important;color:#fff!important}html[class*=theme-]:not(.theme-forest) .footer{background:var(--preset-footer)!important}html[class*=theme-]:not(.theme-forest) .site-header{background:var(--preset-header)!important;color:#fff!important}html[class*=theme-]:not(.theme-forest) .site-header:before,html[class*=theme-]:not(.theme-forest) .footer:before,html[class*=theme-]:not(.theme-forest) .announcement:before{display:none}html[class*=theme-]:not(.theme-forest) .site-header .logo,html[class*=theme-]:not(.theme-forest) .site-header .logo span,html[class*=theme-]:not(.theme-forest) .site-header .header-link,html[class*=theme-]:not(.theme-forest) .category-nav a,html[class*=theme-]:not(.theme-forest) .footer-links a{color:#fff!important}html[class*=theme-]:not(.theme-forest) .product-reviews,html[class*=theme-]:not(.theme-forest) .product-data-description{color:var(--preset-muted)!important}html[class*=theme-]:not(.theme-forest) .product-card,html[class*=theme-]:not(.theme-forest) .category-card{background:var(--preset-glass)!important;color:var(--preset-ink)!important;border-color:var(--preset-border)!important}html[class*=theme-]:not(.theme-forest) .product-info h3,html[class*=theme-]:not(.theme-forest) .price{color:var(--preset-ink)!important}html[class*=theme-]:not(.theme-forest) .primary-button,html[class*=theme-]:not(.theme-forest) .demo-button{background:var(--preset-primary)!important;color:white!important}html[class*=theme-]:not(.theme-forest) .cart-panel,html[class*=theme-]:not(.theme-forest) .product-detail-panel{background:var(--preset-panel)!important;color:var(--preset-ink)!important}.kavorix-theme-launch{display:flex!important;justify-content:space-between;width:100%;min-height:50px;padding:0 20px;border:0;background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:700;text-align:left}.kavorix-theme-modal{position:fixed;inset:0;z-index:180;display:none;align-items:center;justify-content:center;padding:16px;background:#07140dbb;backdrop-filter:blur(8px)}.kavorix-theme-modal.open{display:flex}.kavorix-theme-dialog{width:min(620px,100%);max-height:86dvh;overflow:auto;padding:18px;border:1px solid #fff;border-radius:16px;background:#f8fbf8;color:#182b21}.kavorix-theme-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:14px}.kavorix-theme-option{display:flex;align-items:center;gap:8px;min-height:48px;padding:7px;border:1px solid #d5ded8;border-radius:10px;background:#fff;color:#1c2b23;font-size:12px;font-weight:700}.kavorix-theme-option[aria-pressed=true]{outline:3px solid #247a43}.kavorix-theme-swatch{width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:var(--swatch);border:1px solid #0002}@media(max-width:520px){.kavorix-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kavorix-theme-dialog{padding:14px}}';
-const st=document.createElement("style");st.textContent=css+"html[class*=theme-] body{background:radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.82),transparent 42%),linear-gradient(145deg,var(--scene-page),var(--scene-soft) 62%,rgba(255,255,255,.55))!important;color:var(--scene-ink)}html[class*=theme-] .announcement,html[class*=theme-] .category-nav,html[class*=theme-] .footer,html[class*=theme-] .site-header{background:linear-gradient(115deg,var(--scene-dark),var(--scene-deep))!important;color:#fff!important}html[class*=theme-] .site-header:before,html[class*=theme-] .footer:before,html[class*=theme-] .announcement:before{display:none!important}html[class*=theme-] .site-header .logo,html[class*=theme-] .site-header .logo span,html[class*=theme-] .site-header .header-link,html[class*=theme-] .category-nav a,html[class*=theme-] .footer-links a,html[class*=theme-] .footer-brand .logo{color:#fff!important}html[class*=theme-] .product-info h3,html[class*=theme-] .price{color:var(--scene-ink)!important}html[class*=theme-] .product-reviews,html[class*=theme-] .product-data-description,html[class*=theme-] .not-for-sale{color:var(--scene-muted)!important}html[class*=theme-] .eyebrow,html[class*=theme-] .back-to-top{color:var(--scene-accent)!important}html[class*=theme-] .product-card,html[class*=theme-] .category-card{background:rgba(255,255,255,.76)!important;color:var(--scene-ink)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 8px 24px rgba(30,50,40,.08)}html[class*=theme-] .primary-button,html[class*=theme-] .demo-button{background:var(--scene-accent)!important;border-color:var(--scene-accent)!important;color:#fff!important}:root.theme-forest{--scene-page:#eaf1e7;--scene-ink:#243c2d;--scene-muted:#637568;--scene-accent:#477b51;--scene-dark:#173c2a;--scene-deep:#214c35;--scene-soft:#dce8d9}:root.theme-ocean{--scene-page:#e7f1f4;--scene-ink:#203d4b;--scene-muted:#5e7780;--scene-accent:#397d9a;--scene-dark:#102f40;--scene-deep:#17475a;--scene-soft:#d5e7eb}:root.theme-sunset{--scene-page:#f6ece4;--scene-ink:#49352e;--scene-muted:#80675a;--scene-accent:#b96c4b;--scene-dark:#492c27;--scene-deep:#654033;--scene-soft:#ead9ca}:root.theme-aurora{--scene-page:#e8f1ec;--scene-ink:#29453f;--scene-muted:#647b70;--scene-accent:#43877b;--scene-dark:#1d3935;--scene-deep:#28564d;--scene-soft:#d8e8df}:root.theme-lavender{--scene-page:#f0edf4;--scene-ink:#3d3549;--scene-muted:#766b7e;--scene-accent:#8a78a8;--scene-dark:#352b46;--scene-deep:#514263;--scene-soft:#e4ddec}:root.theme-rose{--scene-page:#f5e9e9;--scene-ink:#4c3438;--scene-muted:#80676a;--scene-accent:#b96f83;--scene-dark:#4a2d37;--scene-deep:#673e4b;--scene-soft:#ead8dc}:root.theme-midnight{--scene-page:#e9edf2;--scene-ink:#293346;--scene-muted:#657084;--scene-accent:#596783;--scene-dark:#202b40;--scene-deep:#35435a;--scene-soft:#dbe1e9}:root.theme-desert{--scene-page:#f3ecdf;--scene-ink:#493d2d;--scene-muted:#796c56;--scene-accent:#a98250;--scene-dark:#493a27;--scene-deep:#655037;--scene-soft:#e8dcc8}:root.theme-snow{--scene-page:#edf3f5;--scene-ink:#2f424b;--scene-muted:#667b84;--scene-accent:#648fa3;--scene-dark:#263e4a;--scene-deep:#385c6b;--scene-soft:#dce8ec}:root.theme-cherry{--scene-page:#f4e9e8;--scene-ink:#4a3035;--scene-muted:#7b6265;--scene-accent:#a75c69;--scene-dark:#482a34;--scene-deep:#633b46;--scene-soft:#e9d8d8}:root.theme-gold{--scene-page:#f2eee2;--scene-ink:#49412c;--scene-muted:#776e52;--scene-accent:#a58a4d;--scene-dark:#494027;--scene-deep:#625633;--scene-soft:#e7dfc9}:root.theme-emerald{--scene-page:#e8f0e9;--scene-ink:#294237;--scene-muted:#65796c;--scene-accent:#43836b;--scene-dark:#1d3c31;--scene-deep:#2c5948;--scene-soft:#d9e7dc}:root.theme-sky{--scene-page:#eaf2f6;--scene-ink:#2e4351;--scene-muted:#657d8b;--scene-accent:#6599b5;--scene-dark:#263e4d;--scene-deep:#385a70;--scene-soft:#d9e7ee}:root.theme-coral{--scene-page:#f5ece6;--scene-ink:#4b3934;--scene-muted:#7b6961;--scene-accent:#c47e6d;--scene-dark:#4a302b;--scene-deep:#69443b;--scene-soft:#eadbd1}:root.theme-graphite{--scene-page:#ecefef;--scene-ink:#303b3e;--scene-muted:#687477;--scene-accent:#69777b;--scene-dark:#293437;--scene-deep:#414f52;--scene-soft:#dde3e3}:root.theme-light{--scene-page:#f2f3ef;--scene-ink:#343d39;--scene-muted:#6b756e;--scene-accent:#82918a;--scene-dark:#303a35;--scene-deep:#4a5650;--scene-soft:#e5e9e2}:root.theme-japan{--scene-page:#f4e9e7;--scene-ink:#493039;--scene-muted:#80646a;--scene-accent:#a75e70;--scene-dark:#482b36;--scene-deep:#633d49;--scene-soft:#e9d7d6}:root.theme-yosemite{--scene-page:#e9efed;--scene-ink:#30423e;--scene-muted:#657770;--scene-accent:#63877d;--scene-dark:#293d38;--scene-deep:#3d5a50;--scene-soft:#d9e5df}";document.head.appendChild(st);
-function boot(){
- const root=document.documentElement;let saved=null;try{saved=localStorage.getItem("kavorix-theme")}catch(e){}
- const start=themes.some(t=>t[0]===saved)?saved:"forest";
- function apply(id){if(!themes.some(t=>t[0]===id))id="forest";themes.forEach(t=>root.classList.remove("theme-"+t[0]));root.classList.add("theme-"+id);try{localStorage.setItem("kavorix-theme",id)}catch(e){}document.querySelectorAll(".kavorix-theme-option").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.theme===id)))}
- apply(start);
- const drawer=document.querySelector(".category-drawer-body");if(!drawer||document.getElementById("kavorixThemesLink"))return;
- const launch=document.createElement("button");launch.type="button";launch.id="kavorixThemesLink";launch.className="kavorix-theme-launch";launch.textContent="Themes";drawer.appendChild(launch);
- const modal=document.createElement("div");modal.className="kavorix-theme-modal";modal.innerHTML='<section class="kavorix-theme-dialog" role="dialog" aria-modal="true" aria-label="Choose your theme"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Choose your theme</h2><button type="button" class="kavorix-close" aria-label="Close themes">×</button></div><p style="font-size:12px">Your choice is saved on this device.</p><div class="kavorix-theme-grid"></div></section>';document.body.appendChild(modal);
- const grid=modal.querySelector(".kavorix-theme-grid");themes.forEach(([id,name,color])=>{const b=document.createElement("button");b.type="button";b.className="kavorix-theme-option";b.dataset.theme=id;b.setAttribute("aria-pressed",String(id===start));b.innerHTML='<span class="kavorix-theme-swatch" style="--swatch:'+color+'"></span><span>'+name+'</span>';b.addEventListener("click",()=>{apply(id);modal.classList.remove("open");launch.focus()});grid.appendChild(b)});
- const close=()=>{modal.classList.remove("open");launch.focus()};launch.addEventListener("click",()=>{modal.classList.add("open");modal.querySelector(".kavorix-close").focus()});modal.querySelector(".kavorix-close").addEventListener("click",close);modal.addEventListener("click",e=>{if(e.target===modal)close()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))close()});
+(() => {
+  "use strict";
 
-}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
+  const themes = [
+    { id: "forest", name: "Forest", color: "#245b38", photo: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Landscape_of_a_wild_forest.jpg/960px-Landscape_of_a_wild_forest.jpg", author: "SpessiG", license: "CC0 1.0", page: "https://commons.wikimedia.org/wiki/File:Landscape_of_a_wild_forest.jpg", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" } },
+    { id: "ocean", name: "Ocean", color: "#176b86", photo: { url: "https://upload.wikimedia.org/wikipedia/commons/5/55/Ocean_Waves.jpg", author: "4clovelly", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Ocean_Waves.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" } },
+    { id: "midnight", name: "Midnight", color: "#263451" },
+    { id: "minimal", name: "Minimal", color: "#6d777e" },
+    { id: "sand", name: "Sand", color: "#9b7952" },
+    { id: "graphite", name: "Graphite", color: "#4b5962" },
+    { id: "alpine", name: "Alpine", color: "#537b8c", photo: { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Landscape-mountains-nature-clouds_%2824326664915%29.jpg/1280px-Landscape-mountains-nature-clouds_%2824326664915%29.jpg", author: "www.Pixel.la Free Stock Photos", license: "CC0 1.0", page: "https://commons.wikimedia.org/wiki/File:Landscape-mountains-nature-clouds_(24326664915).jpg", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" } },
+    { id: "nordic", name: "Nordic", color: "#627d91" },
+    { id: "royal", name: "Royal", color: "#51417c" },
+    { id: "burgundy", name: "Burgundy", color: "#713b4b" },
+    { id: "copper", name: "Copper", color: "#9a6040" },
+    { id: "olive", name: "Olive", color: "#697044" },
+    { id: "arctic", name: "Arctic", color: "#5797ad" },
+    { id: "emerald", name: "Emerald", color: "#167453" },
+    { id: "slate", name: "Slate", color: "#526575" },
+    { id: "desert", name: "Desert", color: "#ad8253" },
+    { id: "charcoal", name: "Charcoal", color: "#34383c" },
+    { id: "lavender", name: "Lavender", color: "#8b78aa" },
+    { id: "obsidian", name: "Obsidian", color: "#24272b" },
+    { id: "sapphire", name: "Sapphire", color: "#2459a4" }
+  ];
+
+  const root = document.documentElement;
+  const isSwedish = root.lang === "sv-SE" || window.KavorixLocale?.language === "sv";
+  const labels = isSwedish
+    ? { themes: "Teman", title: "Välj tema", hint: "Ditt val sparas på den här enheten.", close: "Stäng teman" }
+    : { themes: "Themes", title: "Choose your theme", hint: "Your choice is saved on this device.", close: "Close themes" };
+
+  function readSavedTheme() {
+    try {
+      const value = localStorage.getItem("kavorix-theme");
+      return themes.some(theme => theme.id === value) ? value : "forest";
+    } catch (error) {
+      return "forest";
+    }
+  }
+
+  let activeTheme = "forest";
+  let photoRequest = 0;
+
+  function updatePhotoCredit(theme) {
+    const footerBottom = document.querySelector(".footer-bottom");
+    if (!footerBottom) return;
+    footerBottom.querySelector(".theme-photo-credit")?.remove();
+    if (!theme.photo) return;
+
+    const credit = document.createElement("span");
+    credit.className = "theme-photo-credit";
+    const author = document.createElement("a");
+    author.href = theme.photo.page;
+    author.target = "_blank";
+    author.rel = "noopener noreferrer";
+    author.textContent = theme.photo.author;
+    const license = document.createElement("a");
+    license.href = theme.photo.licenseUrl;
+    license.target = "_blank";
+    license.rel = "noopener noreferrer";
+    license.textContent = theme.photo.license;
+    credit.append(document.createTextNode("Photo: "), author, document.createTextNode(" · "), license);
+    footerBottom.appendChild(credit);
+  }
+
+  function applyTheme(id) {
+    const theme = themes.find(item => item.id === id) || themes[0];
+    activeTheme = theme.id;
+    themes.forEach(item => root.classList.remove("theme-" + item.id));
+    root.classList.remove("theme-photo-ready", "theme-photo-fallback");
+    root.classList.add("theme-" + theme.id);
+
+    try {
+      localStorage.setItem("kavorix-theme", theme.id);
+    } catch (error) {
+      // Theme still applies for this page view when storage is unavailable.
+    }
+
+    document.querySelectorAll(".kavorix-theme-option").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.theme === theme.id));
+    });
+
+    updatePhotoCredit(theme);
+
+    const requestId = ++photoRequest;
+    if (theme.photo) {
+      const image = new Image();
+      image.onload = () => {
+        if (requestId === photoRequest && activeTheme === theme.id) {
+          root.classList.add("theme-photo-ready");
+        }
+      };
+      image.onerror = () => {
+        if (requestId === photoRequest && activeTheme === theme.id) {
+          root.classList.add("theme-photo-fallback");
+        }
+      };
+      image.src = theme.photo.url;
+    }
+  }
+
+  function buildPicker(drawer) {
+    if (!drawer || document.getElementById("kavorixThemesLink")) return;
+
+    const launch = document.createElement("button");
+    launch.type = "button";
+    launch.id = "kavorixThemesLink";
+    launch.className = "kavorix-theme-launch";
+    launch.textContent = labels.themes;
+    launch.setAttribute("aria-haspopup", "dialog");
+    drawer.appendChild(launch);
+
+    const modal = document.createElement("div");
+    modal.className = "kavorix-theme-modal";
+    modal.innerHTML =
+      '<section class="kavorix-theme-dialog" role="dialog" aria-modal="true" aria-labelledby="kavorixThemeTitle">' +
+        '<div class="kavorix-theme-heading"><h2 id="kavorixThemeTitle"></h2><button type="button" class="kavorix-close" aria-label="' + labels.close + '">×</button></div>' +
+        '<p class="kavorix-theme-hint"></p><div class="kavorix-theme-grid"></div>' +
+      '</section>';
+    document.body.appendChild(modal);
+    modal.querySelector("#kavorixThemeTitle").textContent = labels.title;
+    modal.querySelector(".kavorix-theme-hint").textContent = labels.hint;
+
+    const grid = modal.querySelector(".kavorix-theme-grid");
+    themes.forEach(theme => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "kavorix-theme-option";
+      button.dataset.theme = theme.id;
+      button.setAttribute("aria-pressed", String(theme.id === activeTheme));
+
+      const swatch = document.createElement("span");
+      swatch.className = "kavorix-theme-swatch";
+      swatch.style.setProperty("--swatch", theme.color);
+      const name = document.createElement("span");
+      name.className = "kavorix-theme-name";
+      name.textContent = theme.name;
+      button.append(swatch, name);
+      button.addEventListener("click", () => {
+        applyTheme(theme.id);
+        closeModal();
+      });
+      grid.appendChild(button);
+    });
+
+    function closeModal() {
+      modal.classList.remove("open");
+      launch.focus();
+    }
+
+    launch.addEventListener("click", () => {
+      modal.classList.add("open");
+      modal.querySelector(".kavorix-close").focus();
+    });
+    modal.querySelector(".kavorix-close").addEventListener("click", closeModal);
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closeModal();
+    });
+    modal.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusable = Array.from(modal.querySelectorAll("button:not([disabled])"));
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+  }
+
+  function boot() {
+    applyTheme(readSavedTheme());
+    buildPicker(document.querySelector(".category-drawer-body"));
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot, { once: true });
+  } else {
+    boot();
+  }
 })();

@@ -629,3 +629,325 @@ html.theme-light .site-header .header-link {
 html.theme-light .site-header .search button {
   color: var(--preset-primary) !important;
 }
+
+
+/* Kavorix Theme System v2: solid surfaces, distinct visual identities, no glass effects. */
+html[class*="theme-"] {
+  --theme-page: #f0f4ee;
+  --theme-ink: #26372c;
+  --theme-muted: #637267;
+  --theme-accent: #477b51;
+  --theme-dark: #183d2a;
+  --theme-nav: #214c35;
+  --theme-surface: #ffffff;
+  --theme-panel: #ffffff;
+  --theme-soft: #e5eee4;
+  --theme-line: #d7e1d6;
+  --theme-card-radius: 14px;
+  --theme-button-radius: 8px;
+  --theme-shadow: 0 5px 16px rgba(24, 55, 34, .07);
+  color-scheme: light;
+}
+:root.theme-forest { --theme-page:#eef3ec;--theme-ink:#26392c;--theme-muted:#647568;--theme-accent:#3f784c;--theme-dark:#173d29;--theme-nav:#214d35;--theme-surface:#fff;--theme-panel:#fff;--theme-soft:#e2ecdf;--theme-line:#d2dfd0;--theme-card-radius:14px;--theme-button-radius:8px;--theme-shadow:0 5px 16px rgba(24,55,34,.08); }
+:root.theme-ocean { --theme-page:#eaf2f5;--theme-ink:#1d3946;--theme-muted:#58727e;--theme-accent:#19718d;--theme-dark:#123746;--theme-nav:#194e62;--theme-surface:#fff;--theme-panel:#f8fcfd;--theme-soft:#dcebf0;--theme-line:#c7dce4;--theme-card-radius:20px;--theme-button-radius:20px;--theme-shadow:0 8px 20px rgba(20,73,92,.10); }
+:root.theme-midnight { --theme-page:#151d2b;--theme-ink:#edf1f7;--theme-muted:#aab5c5;--theme-accent:#8298d8;--theme-dark:#101827;--theme-nav:#202d43;--theme-surface:#222d40;--theme-panel:#202b3e;--theme-soft:#29374d;--theme-line:#3b4a61;--theme-card-radius:10px;--theme-button-radius:6px;--theme-shadow:0 8px 22px rgba(0,0,0,.24);color-scheme:dark; }
+:root.theme-minimal { --theme-page:#f7f8f8;--theme-ink:#252c31;--theme-muted:#69737a;--theme-accent:#465d6c;--theme-dark:#26343e;--theme-nav:#34434d;--theme-surface:#fff;--theme-panel:#fff;--theme-soft:#eef1f2;--theme-line:#d9dfe2;--theme-card-radius:3px;--theme-button-radius:3px;--theme-shadow:none; }
+:root.theme-sand { --theme-page:#f4efe5;--theme-ink:#473b2e;--theme-muted:#786b59;--theme-accent:#9b7447;--theme-dark:#51402e;--theme-nav:#69543b;--theme-surface:#fffaf1;--theme-panel:#fffaf1;--theme-soft:#eae0cf;--theme-line:#dfd1bb;--theme-card-radius:12px;--theme-button-radius:5px;--theme-shadow:0 4px 12px rgba(75,57,34,.08); }
+:root.theme-graphite { --theme-page:#e9edef;--theme-ink:#29343a;--theme-muted:#68757c;--theme-accent:#4d626d;--theme-dark:#29343a;--theme-nav:#3c4b53;--theme-surface:#f9fbfb;--theme-panel:#f9fbfb;--theme-soft:#dce3e6;--theme-line:#c5d0d5;--theme-card-radius:7px;--theme-button-radius:4px;--theme-shadow:0 3px 9px rgba(25,40,48,.09); }
+:root.theme-alpine { --theme-page:#edf3f5;--theme-ink:#263d49;--theme-muted:#657b85;--theme-accent:#4c8195;--theme-dark:#1e3d4b;--theme-nav:#31596a;--theme-surface:#fff;--theme-panel:#fff;--theme-soft:#dfeaf0;--theme-line:#cadbe2;--theme-card-radius:10px;--theme-button-radius:10px;--theme-shadow:0 5px 15px rgba(35,70,85,.08); }
+:root.theme-nordic { --theme-page:#f1f4f6;--theme-ink:#2e3b46;--theme-muted:#74818b;--theme-accent:#69899d;--theme-dark:#344956;--theme-nav:#4a6472;--theme-surface:#fff;--theme-panel:#fff;--theme-soft:#e5ebef;--theme-line:#d9e1e6;--theme-card-radius:18px;--theme-button-radius:18px;--theme-shadow:0 7px 22px rgba(49,75,91,.07); }
+:root.theme-royal { --theme-page:#f0edf6;--theme-ink:#352d4a;--theme-muted:#716883;--theme-accent:#7660a5;--theme-dark:#302546;--theme-nav:#493665;--theme-surface:#fff;--theme-panel:#fff;--theme-soft:#e5def0;--theme-line:#d3c8e3;--theme-card-radius:12px;--theme-button-radius:2px;--theme-shadow:0 6px 18px rgba(53,38,78,.10); }
+:root.theme-burgundy { --theme-page:#f4ebec;--theme-ink:#492f36;--theme-muted:#80666d;--theme-accent:#9a4d62;--theme-dark:#482b35;--theme-nav:#623947;--theme-surface:#fffafa;--theme-panel:#fffafa;--theme-soft:#eadadd;--theme-line:#dec6cd;--theme-card-radius:6px;--theme-button-radius:3px;--theme-shadow:0 4px 13px rgba(75,39,50,.09); }
+:root.theme-copper { --theme-page:#f3ece6;--theme-ink:#49372e;--theme-muted:#806b5e;--theme-accent:#a76643;--theme-dark:#4b3329;--theme-nav:#684532;--theme-surface:#fffaf6;--theme-panel:#fffaf6;--theme-soft:#eadbd0;--theme-line:#ddc8b9;--theme-card-radius:10px;--theme-button-radius:5px;--theme-shadow:0 5px 15px rgba(86,53,35,.10); }
+:root.theme-olive { --theme-page:#f0f1e8;--theme-ink:#3d432d;--theme-muted:#73785e;--theme-accent:#747b43;--theme-dark:#3c442b;--theme-nav:#555e37;--theme-surface:#fbfcf5;--theme-panel:#fbfcf5;--theme-soft:#e4e7d6;--theme-line:#d3d9bd;--theme-card-radius:14px;--theme-button-radius:8px;--theme-shadow:0 5px 14px rgba(60,68,39,.08); }
+:root.theme-arctic { --theme-page:#edf6f8;--theme-ink:#24414c;--theme-muted:#68838d;--theme-accent:#4d9bb2;--theme-dark:#1c4554;--theme-nav:#32697c;--theme-surface:#fff;--theme-panel:#fff;--theme-soft:#dff0f4;--theme-line:#c9e2e9;--theme-card-radius:20px;--theme-button-radius:20px;--theme-shadow:0 8px 20px rgba(42,112,132,.09); }
+:root.theme-emerald { --theme-page:#e9f2ec;--theme-ink:#203d30;--theme-muted:#60786b;--theme-accent:#16805a;--theme-dark:#123e2d;--theme-nav:#1d5b42;--theme-surface:#fff;--theme-panel:#fff;--theme-soft:#d9eade;--theme-line:#c5dfcf;--theme-card-radius:8px;--theme-button-radius:4px;--theme-shadow:0 5px 15px rgba(20,83,57,.09); }
+:root.theme-slate { --theme-page:#edf0f3;--theme-ink:#303d49;--theme-muted:#6d7a86;--theme-accent:#647f94;--theme-dark:#2c3d4b;--theme-nav:#455969;--theme-surface:#fff;--theme-panel:#fff;--theme-soft:#e0e6eb;--theme-line:#ccd5dc;--theme-card-radius:6px;--theme-button-radius:6px;--theme-shadow:0 3px 10px rgba(42,61,76,.08); }
+:root.theme-desert { --theme-page:#f5eee3;--theme-ink:#4b3b2b;--theme-muted:#80705d;--theme-accent:#b27d49;--theme-dark:#59412c;--theme-nav:#775638;--theme-surface:#fffaf2;--theme-panel:#fffaf2;--theme-soft:#eddfca;--theme-line:#e0ccb0;--theme-card-radius:18px;--theme-button-radius:8px;--theme-shadow:0 7px 18px rgba(93,64,35,.08); }
+:root.theme-charcoal { --theme-page:#202326;--theme-ink:#f0f1f1;--theme-muted:#b2b8bb;--theme-accent:#a4adb2;--theme-dark:#171a1d;--theme-nav:#30363b;--theme-surface:#2d3338;--theme-panel:#292f34;--theme-soft:#394147;--theme-line:#4a5359;--theme-card-radius:2px;--theme-button-radius:2px;--theme-shadow:0 8px 20px rgba(0,0,0,.28);color-scheme:dark; }
+:root.theme-lavender { --theme-page:#f1eef6;--theme-ink:#40384d;--theme-muted:#7a7187;--theme-accent:#8873ad;--theme-dark:#3e3454;--theme-nav:#5b4b76;--theme-surface:#fff;--theme-panel:#fff;--theme-soft:#e7e0f0;--theme-line:#d9cfe8;--theme-card-radius:16px;--theme-button-radius:12px;--theme-shadow:0 7px 20px rgba(71,55,96,.09); }
+:root.theme-obsidian { --theme-page:#17191c;--theme-ink:#f1eee8;--theme-muted:#b7b0a5;--theme-accent:#c2a56b;--theme-dark:#111315;--theme-nav:#272a2e;--theme-surface:#24272b;--theme-panel:#222529;--theme-soft:#30343a;--theme-line:#4b463b;--theme-card-radius:4px;--theme-button-radius:2px;--theme-shadow:0 10px 24px rgba(0,0,0,.32);color-scheme:dark; }
+:root.theme-sapphire { --theme-page:#eaf0fa;--theme-ink:#203653;--theme-muted:#637995;--theme-accent:#2864b5;--theme-dark:#17345c;--theme-nav:#234c80;--theme-surface:#fff;--theme-panel:#fff;--theme-soft:#dce7f7;--theme-line:#c6d6ee;--theme-card-radius:12px;--theme-button-radius:7px;--theme-shadow:0 6px 18px rgba(35,75,130,.10); }
+
+html[class*="theme-"] body {
+  background: var(--theme-page) !important;
+  background-image: none !important;
+  background-attachment: scroll !important;
+  color: var(--theme-ink) !important;
+}
+html[class*="theme-"] .announcement {
+  background: var(--theme-nav) !important;
+  background-image: none !important;
+  color: #fff !important;
+  border: 0 !important;
+}
+html[class*="theme-"] .site-header {
+  background-color: var(--theme-dark) !important;
+  background-image: none !important;
+  color: #fff !important;
+  border-bottom: 1px solid var(--theme-line) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[class*="theme-"] .category-nav {
+  background: var(--theme-nav) !important;
+  color: #fff !important;
+  border-color: var(--theme-line) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[class*="theme-"] .footer {
+  background-color: var(--theme-dark) !important;
+  background-image: none !important;
+  color: #fff !important;
+  border-top: 1px solid var(--theme-line) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[class*="theme-"] .site-header::before,
+html[class*="theme-"] .footer::before,
+html[class*="theme-"] .announcement::before {
+  display: none !important;
+  content: none !important;
+  background-image: none !important;
+}
+html[class*="theme-"] .site-header .logo,
+html[class*="theme-"] .site-header .logo span,
+html[class*="theme-"] .site-header .header-link,
+html[class*="theme-"] .category-nav a,
+html[class*="theme-"] .footer-links a,
+html[class*="theme-"] .footer-brand .logo,
+html[class*="theme-"] .footer-bottom {
+  color: #fff !important;
+}
+html[class*="theme-"] .site-header .header-link {
+  background: var(--theme-nav) !important;
+  border: 1px solid rgba(255,255,255,.22) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[class*="theme-"] .product-card,
+html[class*="theme-"] .category-card {
+  background: var(--theme-surface) !important;
+  color: var(--theme-ink) !important;
+  border: 1px solid var(--theme-line) !important;
+  border-radius: var(--theme-card-radius) !important;
+  box-shadow: var(--theme-shadow) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[class*="theme-"] .products {
+  background: var(--theme-soft) !important;
+  border: 1px solid var(--theme-line) !important;
+  border-radius: var(--theme-card-radius) !important;
+}
+html[class*="theme-"] .product-info h3,
+html[class*="theme-"] .price,
+html[class*="theme-"] .product-card {
+  color: var(--theme-ink) !important;
+}
+html[class*="theme-"] .product-reviews,
+html[class*="theme-"] .product-data-description,
+html[class*="theme-"] .not-for-sale {
+  color: var(--theme-muted) !important;
+}
+html[class*="theme-"] .product-visual,
+html[class*="theme-"] .category-image,
+html[class*="theme-"] .cart-item-image {
+  background: var(--theme-soft) !important;
+}
+html[class*="theme-"] .primary-button,
+html[class*="theme-"] .demo-button {
+  background: var(--theme-accent) !important;
+  border: 1px solid var(--theme-accent) !important;
+  border-radius: var(--theme-button-radius) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+html[class*="theme-"] .primary-button:hover,
+html[class*="theme-"] .demo-button:hover {
+  filter: brightness(.92);
+}
+html[class*="theme-"] .stock-label,
+html[class*="theme-"] .note,
+html[class*="theme-"] .back-to-top-wrap {
+  background: var(--theme-soft) !important;
+  color: var(--theme-ink) !important;
+  border-color: var(--theme-line) !important;
+}
+html[class*="theme-"] .back-to-top,
+html[class*="theme-"] .eyebrow {
+  color: var(--theme-accent) !important;
+}
+html[class*="theme-"] .product-sort select,
+html[class*="theme-"] .cart-close,
+html[class*="theme-"] .cart-qty-button,
+html[class*="theme-"] .cart-remove,
+html[class*="theme-"] .cart-continue {
+  background: var(--theme-surface) !important;
+  color: var(--theme-ink) !important;
+  border-color: var(--theme-line) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[class*="theme-"] .cart-panel,
+html[class*="theme-"] .category-drawer-panel,
+html[class*="theme-"] .product-detail-panel,
+html[class*="theme-"] .product-image-panel {
+  background: var(--theme-panel) !important;
+  color: var(--theme-ink) !important;
+  border-color: var(--theme-line) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[class*="theme-"] .cart-backdrop,
+html[class*="theme-"] .product-detail-backdrop,
+html[class*="theme-"] .product-image-backdrop,
+html[class*="theme-"] .category-drawer-backdrop {
+  background: rgba(8, 15, 20, .58) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[class*="theme-"] .cart-heading,
+html[class*="theme-"] .cart-summary {
+  border-color: var(--theme-line) !important;
+}
+html[class*="theme-"] .account-notice {
+  background: var(--theme-nav) !important;
+  color: #fff !important;
+  border-color: var(--theme-line) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[class*="theme-"] .footer-bottom {
+  border-color: rgba(255,255,255,.22) !important;
+}
+
+/* Individual visual identities: geometry and hierarchy vary, not just the palette. */
+html.theme-minimal .product-card, html.theme-minimal .category-card { border-radius: 3px !important; box-shadow: none !important; }
+html.theme-minimal .primary-button, html.theme-minimal .demo-button { text-transform: uppercase; letter-spacing: .04em; }
+html.theme-midnight .product-card, html.theme-midnight .category-card { background: #222d40 !important; }
+html.theme-midnight .product-info h3, html.theme-midnight .price { color: #edf1f7 !important; }
+html.theme-midnight .product-reviews, html.theme-midnight .product-data-description { color: #aab5c5 !important; }
+html.theme-midnight .product-visual, html.theme-midnight .category-image { background: #29374d !important; }
+html.theme-charcoal .product-card, html.theme-charcoal .category-card { background: #2d3338 !important; }
+html.theme-charcoal .product-info h3, html.theme-charcoal .price { color: #f0f1f1 !important; }
+html.theme-charcoal .product-visual, html.theme-charcoal .category-image { background: #394147 !important; }
+html.theme-obsidian .product-card, html.theme-obsidian .category-card { background: #24272b !important; border-color: #6f6043 !important; }
+html.theme-obsidian .product-info h3, html.theme-obsidian .price { color: #f1eee8 !important; }
+html.theme-obsidian .product-visual, html.theme-obsidian .category-image { background: #30343a !important; }
+html.theme-royal .product-card, html.theme-royal .category-card { border-top: 3px solid #a68bcb !important; }
+html.theme-burgundy .product-info h3 { font-family: Georgia, serif; letter-spacing: .01em; }
+html.theme-copper .product-card, html.theme-copper .category-card { border-top: 3px solid #b77a55 !important; }
+html.theme-arctic .product-card, html.theme-arctic .category-card { border-radius: 20px !important; }
+html.theme-sapphire .primary-button, html.theme-sapphire .demo-button { font-weight: 800; letter-spacing: .02em; }
+html.theme-desert .product-card, html.theme-desert .category-card { border-bottom: 3px solid #d6b58c !important; }
+html.theme-emerald .primary-button, html.theme-emerald .demo-button { font-weight: 800; }
+html.theme-sand .product-info h3 { font-family: Georgia, serif; }
+html.theme-graphite .product-card, html.theme-graphite .category-card { border-width: 2px !important; }
+html.theme-nordic .product-card, html.theme-nordic .category-card { border-radius: 18px !important; }
+html.theme-slate .product-card, html.theme-slate .category-card { border-left: 4px solid #8da1b0 !important; }
+html.theme-olive .product-card, html.theme-olive .category-card { border-left: 3px solid #92985c !important; }
+html.theme-alpine .product-card, html.theme-alpine .category-card { border-radius: 10px !important; border-top: 2px solid #9dbbc7 !important; }
+html.theme-lavender .product-card, html.theme-lavender .category-card { border-radius: 16px !important; }
+html.theme-ocean .product-card, html.theme-ocean .category-card { border-bottom: 3px solid #7db7c7 !important; }
+html.theme-forest .product-card, html.theme-forest .category-card { border-bottom: 2px solid #a8c6a5 !important; }
+
+/* Real landscape images are limited to the site header and footer of three themes. */
+html.theme-photo-ready.theme-forest .site-header,
+html.theme-photo-ready.theme-forest .footer {
+  background-image: linear-gradient(90deg, rgba(13,43,27,.91), rgba(20,63,38,.68)), url("https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Landscape_of_a_wild_forest.jpg/960px-Landscape_of_a_wild_forest.jpg") !important;
+}
+html.theme-photo-ready.theme-ocean .site-header,
+html.theme-photo-ready.theme-ocean .footer {
+  background-image: linear-gradient(90deg, rgba(11,42,57,.92), rgba(15,67,86,.68)), url("https://upload.wikimedia.org/wikipedia/commons/5/55/Ocean_Waves.jpg") !important;
+}
+html.theme-photo-ready.theme-alpine .site-header,
+html.theme-photo-ready.theme-alpine .footer {
+  background-image: linear-gradient(90deg, rgba(24,52,65,.92), rgba(34,75,91,.68)), url("https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Landscape-mountains-nature-clouds_%2824326664915%29.jpg/1280px-Landscape-mountains-nature-clouds_%2824326664915%29.jpg") !important;
+}
+html.theme-photo-ready.theme-forest .site-header,
+html.theme-photo-ready.theme-forest .footer,
+html.theme-photo-ready.theme-ocean .site-header,
+html.theme-photo-ready.theme-ocean .footer,
+html.theme-photo-ready.theme-alpine .site-header,
+html.theme-photo-ready.theme-alpine .footer {
+  background-position: center 48% !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
+html.theme-photo-fallback.theme-forest .site-header,
+html.theme-photo-fallback.theme-forest .footer { background-color: #173d29 !important; }
+html.theme-photo-fallback.theme-ocean .site-header,
+html.theme-photo-fallback.theme-ocean .footer { background-color: #123746 !important; }
+html.theme-photo-fallback.theme-alpine .site-header,
+html.theme-photo-fallback.theme-alpine .footer { background-color: #1e3d4b !important; }
+
+.kavorix-theme-launch {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 50px;
+  padding: 0 20px;
+  border: 0;
+  border-top: 1px solid var(--theme-line, #d7e1d6);
+  background: var(--theme-panel, #fff);
+  color: var(--theme-ink, #26372c);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+}
+.kavorix-theme-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  background: rgba(10, 17, 22, .66);
+}
+.kavorix-theme-modal.open { display: flex; }
+.kavorix-theme-dialog {
+  width: min(680px, 100%);
+  max-height: 86dvh;
+  overflow: auto;
+  padding: 20px;
+  border: 1px solid var(--theme-line, #d7e1d6);
+  border-radius: 12px;
+  background: var(--theme-panel, #fff);
+  color: var(--theme-ink, #26372c);
+  box-shadow: 0 18px 48px rgba(0,0,0,.24);
+}
+.kavorix-theme-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.kavorix-theme-heading h2 { margin:0; font-size:20px; }
+.kavorix-theme-heading .kavorix-close {
+  width:38px; height:38px; border:1px solid var(--theme-line); border-radius:8px;
+  background:var(--theme-soft); color:var(--theme-ink); font-size:24px;
+}
+.kavorix-theme-hint { margin:8px 0 14px; color:var(--theme-muted); font-size:13px; }
+.kavorix-theme-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.kavorix-theme-option {
+  display:flex; align-items:center; gap:9px; min-height:54px; padding:8px;
+  border:1px solid var(--theme-line); border-radius:9px; background:var(--theme-surface);
+  color:var(--theme-ink); font-size:13px; font-weight:700; text-align:left;
+}
+.kavorix-theme-option[aria-pressed="true"] { outline:3px solid var(--theme-accent); outline-offset:1px; }
+.kavorix-theme-swatch { width:28px; height:28px; flex:0 0 28px; border-radius:7px; background:var(--swatch); border:1px solid rgba(0,0,0,.14); }
+.kavorix-theme-name { min-width:0; }
+.theme-photo-credit { display:inline-block; margin-inline-start:12px; font-size:11px; opacity:.88; }
+.theme-photo-credit a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
+@media (max-width: 760px) {
+  .kavorix-theme-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .kavorix-theme-dialog { padding:15px; max-height:84dvh; }
+  .theme-photo-credit { display:block; margin:6px 0 0; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .kavorix-theme-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kavorix-theme-modal, .kavorix-theme-dialog { scroll-behavior:auto; }
+}

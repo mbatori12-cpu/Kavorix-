@@ -8,6 +8,7 @@
     #productDetailBackdrop .product-detail-panel { padding-top:16px; }
     #productDetailBackdrop .product-detail-close { display:none; }
     .pp-buy button:disabled { opacity:.55; cursor:default; }
+    .pp-test-badge { display:inline-block; margin:0 0 8px; padding:4px 9px; border-radius:4px; background:#fff1b8; color:#624600; font-size:11px; font-weight:800; text-transform:uppercase; }
     .pp-buy .pp-cart { background:#ffd814; border-color:#e8c200; color:#111; }
     .pp-buy .pp-now { background:#ffa41c; border-color:#e8900c; color:#111; }
     .pp-buy select { min-height:40px; border-radius:8px; padding:0 10px; }
@@ -106,6 +107,7 @@
 
     const info = el("div");
     info.appendChild(el("h2", product.name));
+    if (product.testOnly) info.appendChild(el("span", "Test", "pp-test-badge"));
     section(info, "About this item", [].concat(product.aboutThisItem || product.description || []));
     if (product.aboutThisItem) section(info, "Description", product.description);
     const specs = Object.assign({ Category: product.category }, product.specifications);

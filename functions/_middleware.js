@@ -12,7 +12,13 @@ export async function onRequest(context) {
 
   if (!contentType.toLowerCase().includes("text/html")) return response;
 
+  const isPreviewBranch = context.env && context.env.CF_PAGES_BRANCH === "preview-products";
   response = new HTMLRewriter()
+    .on("head", {
+      element(element) {
+        element.append('<script>window.KAVORIX_IS_PREVIEW=' + (isPreviewBranch ? "true" : "false") + ';</script>', { html: true });
+      }
+    })
     .on("body", {
       element(element) {
         element.append(

@@ -256,6 +256,9 @@
       background: #e5e7eb;
       position: relative;
     }
+    .product-test-badge { display:inline-block; margin:0 0 7px; padding:3px 8px; border-radius:4px; background:#fff1b8; color:#624600; font-size:10px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
+    .cart-checkout-button { width:100%; min-height:46px; margin-top:12px; border:1px solid #e8c200; border-radius:6px; background:#ffd814; color:#111; font-weight:800; cursor:pointer; }
+    .cart-checkout-button:disabled { opacity:.55; cursor:wait; }
     .product-visual svg { width: 125px; height: 125px; pointer-events: none; }
     .product-photo {
       display: block;
@@ -990,6 +993,11 @@
   <script>
     // Render the catalog exclusively from products.js.
     const KAVORIX_PRODUCTS = window.KAVORIX_PRODUCTS || [];
+    const KAVORIX_IS_PREVIEW = window.KAVORIX_IS_PREVIEW === true;
+    const storeNote = document.querySelector(".products-section .note");
+    if (storeNote) storeNote.textContent = KAVORIX_IS_PREVIEW
+      ? "Test checkout only. No real payments are processed."
+      : "Store preview. Checkout is not available.";
     const productsGridElement = document.querySelector(".products");
     const escapeProductText = value => String(value).replace(/[&<>"']/g, char => ({
       "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
@@ -1021,6 +1029,7 @@
               ${imageUrl ? `<img class="product-photo" src="${escapeProductText(imageUrl)}" alt="${escapeProductText(product.name)}" loading="lazy">` : ""}
             </div>
             <div class="product-info">
+              ${product.testOnly ? '<span class="product-test-badge">Test</span>' : ""}
               <h3 role="button" tabindex="0">${escapeProductText(product.name)}</h3>
               ${reviewMarkup}
               ${product.description ? `<p class="product-data-description">${escapeProductText(product.description)}</p>` : ""}
@@ -1065,7 +1074,7 @@
               name: product.name,
               price: Number(product.price),
               image: safeHttpsImageUrl(product.image),
-              quantity
+              quantity: product.testOnly ? Math.min(10, quantity) : quantity
             });
           });
         }
@@ -1114,10 +1123,11 @@
       const product = card && productsById.get(String(card.dataset.productId));
       if (!product || product.notForSale === true || /not for sale/i.test(product.description || "")) return;
       const requested = Number(quantity);
-      const amount = Number.isInteger(requested) ? Math.max(1, Math.min(999, requested)) : 1;
+      const maxQuantity = product.testOnly ? 10 : 999;
+      const amount = Number.isInteger(requested) ? Math.max(1, Math.min(maxQuantity, requested)) : 1;
       const key = String(product.id);
       const existing = demoCart.get(key);
-      if (existing) existing.quantity = Math.min(999, existing.quantity + amount);
+      if (existing) existing.quantity = Math.min(maxQuantity, existing.quantity + amount);
       else demoCart.set(key, {
         id: key,
         name: product.name,
@@ -1133,7 +1143,9 @@
     function changeDemoQuantity(productId, change) {
       const item = demoCart.get(String(productId));
       if (!item) return;
-      item.quantity = Math.min(999, item.quantity + change);
+      const product = productsById.get(String(productId));
+      const maxQuantity = product && product.testOnly ? 10 : 999;
+      item.quantity = Math.max(0, Math.min(maxQuantity, item.quantity + change));
       if (item.quantity <= 0) demoCart.delete(String(productId));
       saveDemoCart();
       renderDemoCart();
@@ -1187,7 +1199,7 @@
           }
           const itemName = document.createElement("div");
           itemName.className = "cart-item-name";
-          itemName.textContent = item.name;
+          itemName.textContent = item.name + (productsById.get(productId)?.testOnly ? " · Test" : "");
           const unitPrice = document.createElement("div");
           unitPrice.className = "cart-item-price";
           unitPrice.textContent = `${formatCurrency(item.price)} each`;
@@ -1244,14 +1256,57 @@
       totalLine.append(totalLabel, totalValue);
       const note = document.createElement("p");
       note.className = "cart-demo-note";
-      note.textContent = "Preview cart only. Checkout and payments are not available.";
+      note.textContent = KAVORIX_IS_PREVIEW
+        ? "Test checkout only. No real payments are processed."
+        : "Checkout is not available in this environment.";
+      let checkoutButton = null;
+      if (KAVORIX_IS_PREVIEW) {
+        checkoutButton = document.createElement("button");
+        checkoutButton.className = "cart-checkout-button";
+        checkoutButton.type = "button";
+        checkoutButton.textContent = "Checkout";
+        checkoutButton.disabled = demoCart.size === 0;
+        checkoutButton.addEventListener("click", () => startDemoCheckout(checkoutButton));
+      }
       const continueShopping = document.createElement("button");
       continueShopping.className = "cart-continue";
       continueShopping.type = "button";
       continueShopping.textContent = "Continue shopping";
       continueShopping.addEventListener("click", closeDemoCart);
-      summary.append(itemCountLine, totalLine, note, continueShopping);
+      if (checkoutButton) summary.append(itemCountLine, totalLine, checkoutButton, note, continueShopping);
+      else summary.append(itemCountLine, totalLine, note, continueShopping);
       panel.append(heading, items, summary);
+    }
+
+    async function startDemoCheckout(button) {
+      if (!KAVORIX_IS_PREVIEW || !button || button.disabled || demoCart.size === 0) return;
+      const originalLabel = button.textContent;
+      button.disabled = true;
+      button.textContent = "Connecting to Stripe…";
+      const note = document.querySelector("#demoCart .cart-demo-note");
+      try {
+        const response = await fetch("/api/checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            items: [...demoCart.values()].map(item => ({ id: item.id, quantity: item.quantity }))
+          })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.url) {
+          if (note) note.textContent = result.error === "Checkout is not configured"
+            ? "Checkout is not configured"
+            : (result.error || "Checkout is temporarily unavailable.");
+          button.disabled = false;
+          button.textContent = originalLabel;
+          return;
+        }
+        window.location.assign(result.url);
+      } catch (error) {
+        if (note) note.textContent = "Checkout is temporarily unavailable.";
+        button.disabled = false;
+        button.textContent = originalLabel;
+      }
     }
 
     // Restore the saved cart count as soon as the storefront loads.

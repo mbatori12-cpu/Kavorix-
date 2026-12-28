@@ -61,39 +61,67 @@ export async function onRequestPost(context) {
   }
   if (event.livemode !== false) return new Response("Live-mode events are not accepted", { status: 400 });
 
-  if (event.type === "checkout.session.completed") {
-    const session = event.data && event.data.object;
-    const orderId = session && session.metadata && session.metadata.order_id;
-    if (session && session.payment_status === "paid" && orderId) {
-      const existingOrder = await env.DB.prepare(
-        "SELECT total_minor, currency, stripe_session_id, payment_status FROM orders WHERE id = ?"
-      ).bind(orderId).first();
-      if (!existingOrder || existingOrder.payment_status === "paid" ||
-          existingOrder.stripe_session_id !== session.id ||
-          existingOrder.currency !== session.currency ||
-          Number(existingOrder.total_minor) !== Number(session.amount_total)) {
-        return json({ received: true });
-      }
+  const supportedEvents = new Set([
+    "checkout.session.completed",
+    "checkout.session.async_payment_succeeded"
+  ]);
+  if (!supportedEvents.has(event.type)) return json({ received: true });
 
-      const shipping = session.shipping_details ||
-        (session.collected_information && session.collected_information.shipping_details) || {};
-      const customer = session.customer_details || {};
-      const address = shipping.address || customer.address || null;
-      const customerName = shipping.name || customer.name || null;
-      const customerEmail = customer.email || session.customer_email || null;
-      const paidAt = new Date().toISOString();
+  const session = event.data && event.data.object;
+  const orderId = session && session.metadata && session.metadata.order_id;
+  if (!session || typeof session.id !== "string" || !session.id ||
+      typeof orderId !== "string" || !orderId ||
+      !Number.isSafeInteger(session.amount_total) ||
+      typeof session.currency !== "string" || !/^[a-z]{3}$/.test(session.currency)) {
+    console.error("[stripe-webhook] rejected event:", event.type, "invalid_session");
+    return json({ error: "Invalid checkout session" }, 400);
+  }
 
-      await env.DB.prepare(
-        "UPDATE orders SET stripe_payment_intent_id = ?, customer_email = ?, customer_name = ?, shipping_address_json = ?, payment_status = 'paid', order_status = 'paid', paid_at = COALESCE(paid_at, ?) WHERE id = ? AND payment_status != 'paid'"
-      ).bind(
-        typeof session.payment_intent === "string" ? session.payment_intent : null,
-        customerEmail,
-        customerName,
-        address ? JSON.stringify(address) : null,
-        paidAt,
-        orderId
-      ).run();
+  try {
+    const existingOrder = await env.DB.prepare(
+      "SELECT total_minor, currency, stripe_session_id, payment_status FROM orders WHERE id = ?"
+    ).bind(orderId).first();
+
+    if (!existingOrder) {
+      console.error("[stripe-webhook] rejected event:", event.type, "order_not_found");
+      return json({ error: "Order not found" }, 404);
     }
+
+    const matchesOrder =
+      existingOrder.stripe_session_id === session.id &&
+      existingOrder.currency === session.currency &&
+      Number(existingOrder.total_minor) === session.amount_total;
+
+    if (!matchesOrder) {
+      console.error("[stripe-webhook] rejected event:", event.type, "order_session_amount_currency_mismatch");
+      return json({ error: "Checkout session does not match order" }, 409);
+    }
+
+    if (existingOrder.payment_status === "paid") return json({ received: true });
+
+    if (session.payment_status !== "paid") return json({ received: true });
+
+    const shipping = session.shipping_details ||
+      (session.collected_information && session.collected_information.shipping_details) || {};
+    const customer = session.customer_details || {};
+    const address = shipping.address || customer.address || null;
+    const customerName = shipping.name || customer.name || null;
+    const customerEmail = customer.email || session.customer_email || null;
+    const paidAt = new Date().toISOString();
+
+    await env.DB.prepare(
+      "UPDATE orders SET stripe_payment_intent_id = ?, customer_email = ?, customer_name = ?, shipping_address_json = ?, payment_status = 'paid', order_status = 'paid', paid_at = COALESCE(paid_at, ?) WHERE id = ? AND payment_status != 'paid'"
+    ).bind(
+      typeof session.payment_intent === "string" ? session.payment_intent : null,
+      customerEmail,
+      customerName,
+      address ? JSON.stringify(address) : null,
+      paidAt,
+      orderId
+    ).run();
+  } catch {
+    console.error("[stripe-webhook] processing failed:", event.type, "database_or_update_error");
+    return json({ error: "Webhook processing failed" }, 500);
   }
 
   return json({ received: true });
